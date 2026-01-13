@@ -34,7 +34,7 @@ const Hero = () => {
               <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Button>
             <Button variant="outline" size="lg" className="font-body">
-              Află mai multe
+              Vreau să descopăr mai multe
             </Button>
           </div>
 
