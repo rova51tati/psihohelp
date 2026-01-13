@@ -1,39 +1,34 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import heroImage from "@/assets/hero-therapy.jpg";
-
 const Hero = () => {
-  return (
-    <section id="acasa" className="relative min-h-screen flex items-center overflow-hidden">
+  return <section id="acasa" className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
-        <img
-          src={heroImage}
-          alt="Cabinet de psihoterapie"
-          className="w-full h-full object-cover"
-        />
+        <img src={heroImage} alt="Cabinet de psihoterapie" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-transparent" />
       </div>
 
       {/* Content */}
       <div className="container mx-auto px-6 relative z-10 pt-20">
         <div className="max-w-2xl">
-          <p className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4 animate-fade-up">
-            Psihoterapie & Consiliere
-          </p>
+          <p className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4 animate-fade-up">PSIHOLOGIE CLINICĂ, CONSILIERE & DEZVOLTARE PERSONALĂ</p>
           
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-medium text-foreground leading-tight mb-6 animate-fade-up" style={{ animationDelay: "0.1s" }}>
+          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-medium text-foreground leading-tight mb-6 animate-fade-up" style={{
+          animationDelay: "0.1s"
+        }}>
             Călătoria ta spre
             <span className="block text-primary">vindecare</span>
             începe aici
           </h1>
           
-          <p className="font-body text-lg text-muted-foreground leading-relaxed mb-8 max-w-xl animate-fade-up" style={{ animationDelay: "0.2s" }}>
-            Într-un spațiu sigur și empatic, te ajut să descoperi resursele interioare 
-            necesare pentru a depăși provocările vieții și a trăi cu mai multă claritate.
-          </p>
+          <p className="font-body text-lg text-muted-foreground leading-relaxed mb-8 max-w-xl animate-fade-up" style={{
+          animationDelay: "0.2s"
+        }}>Într-un spațiu sigur, cald și empatic, te susținem să-ți descoperi resursele interioare, să depășești provocările vieții și să te vindeci cu mai multă claritate și încredere.</p>
 
-          <div className="flex flex-col sm:flex-row gap-4 animate-fade-up" style={{ animationDelay: "0.3s" }}>
+          <div className="flex flex-col sm:flex-row gap-4 animate-fade-up" style={{
+          animationDelay: "0.3s"
+        }}>
             <Button size="lg" className="font-body group">
               Programează o consultație
               <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -44,14 +39,16 @@ const Hero = () => {
           </div>
 
           {/* Trust Indicators */}
-          <div className="flex items-center gap-8 mt-12 pt-8 border-t border-border/50 animate-fade-up" style={{ animationDelay: "0.4s" }}>
+          <div className="flex items-center gap-8 mt-12 pt-8 border-t border-border/50 animate-fade-up" style={{
+          animationDelay: "0.4s"
+        }}>
             <div>
-              <p className="font-display text-3xl font-semibold text-foreground">10+</p>
+              <p className="font-display text-3xl font-semibold text-foreground">1+</p>
               <p className="font-body text-sm text-muted-foreground">Ani experiență</p>
             </div>
             <div className="w-px h-12 bg-border" />
             <div>
-              <p className="font-display text-3xl font-semibold text-foreground">500+</p>
+              <p className="font-display text-3xl font-semibold text-foreground">70+</p>
               <p className="font-body text-sm text-muted-foreground">Clienți ajutați</p>
             </div>
             <div className="w-px h-12 bg-border hidden sm:block" />
@@ -62,8 +59,6 @@ const Hero = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Hero;
