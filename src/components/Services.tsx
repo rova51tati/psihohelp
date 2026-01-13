@@ -10,7 +10,7 @@ const services = [{
   description: "Îmbunătățește comunicarea și reconstruiește conexiunea emoțională în relația ta."
 }, {
   icon: Users,
-  title: "Terapie de Familie",
+  title: "Consiliere 1 la 1",
   description: "Rezolvă conflictele familiale și dezvoltă relații mai sănătoase între membri."
 }, {
   icon: Sparkles,
