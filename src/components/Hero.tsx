@@ -33,8 +33,8 @@ const Hero = () => {
               Programează o consultație
               <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Button variant="outline" size="lg" className="font-body">
-              Vreau să descopăr mai multe
+            <Button variant="outline" size="lg" className="font-body whitespace-normal h-auto py-3 leading-tight">
+              Vreau să aflu<br />mai multe
             </Button>
           </div>
 
