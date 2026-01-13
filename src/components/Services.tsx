@@ -14,7 +14,7 @@ const services = [{
   description: "Îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine, organizarea timpului, pentru copii și adolescenți."
 }, {
   icon: Sparkles,
-  title: "Anxietate & Depresie",
+  title: "Grupuri Suport",
   description: "Tehnici validate științific pentru gestionarea anxietății și depresiei."
 }, {
   icon: Baby,
