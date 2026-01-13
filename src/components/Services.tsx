@@ -10,7 +10,7 @@ const services = [{
   description: "Rezolvă conflictele interioare și dezvoltă relații mai sănătoase, autocunoaștere."
 }, {
   icon: Heart,
-  title: "Terapie de Cuplu",
+  title: "Ateliere de dezvoltare personală",
   description: "Îmbunătățește comunicarea și reconstruiește conexiunea emoțională în relația ta."
 }, {
   icon: Sparkles,
