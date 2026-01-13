@@ -11,7 +11,7 @@ const services = [{
 }, {
   icon: Users,
   title: "Consiliere 1 la 1",
-  description: "Rezolvă conflictele familiale și dezvoltă relații mai sănătoase între membri."
+  description: "Rezolvă conflictele interioare și dezvoltă relații mai sănătoase, autocunoaștere."
 }, {
   icon: Sparkles,
   title: "Anxietate & Depresie",
