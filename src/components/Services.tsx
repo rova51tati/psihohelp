@@ -2,7 +2,7 @@ import { Brain, Heart, Users, Sparkles, Baby, MessageCircle } from "lucide-react
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 const services = [{
   icon: Brain,
-  title: "Psihoterapie Individuală",
+  title: "Psihologie clinică",
   description: "Explorează și înțelege tiparele de gândire, emoțiile și comportamentele care te afectează."
 }, {
   icon: Heart,
