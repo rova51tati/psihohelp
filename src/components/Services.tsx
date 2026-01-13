@@ -5,13 +5,13 @@ const services = [{
   title: "Psihologie clinică",
   description: "Explorează și înțelege tiparele de gândire, emoțiile și comportamentele care te afectează."
 }, {
-  icon: Heart,
-  title: "Terapie de Cuplu",
-  description: "Îmbunătățește comunicarea și reconstruiește conexiunea emoțională în relația ta."
-}, {
   icon: Users,
   title: "Consiliere 1 la 1",
   description: "Rezolvă conflictele interioare și dezvoltă relații mai sănătoase, autocunoaștere."
+}, {
+  icon: Heart,
+  title: "Terapie de Cuplu",
+  description: "Îmbunătățește comunicarea și reconstruiește conexiunea emoțională în relația ta."
 }, {
   icon: Sparkles,
   title: "Anxietate & Depresie",
