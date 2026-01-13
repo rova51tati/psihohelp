@@ -3,27 +3,27 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 const services = [{
   icon: Brain,
   title: "Psihologie clinică",
-  description: "Explorează și înțelege tiparele de gândire, emoțiile și comportamentele care te afectează."
+  description: "Evaluare și testare psihologică cu teste validate științific."
 }, {
   icon: Users,
   title: "Consiliere 1 la 1",
-  description: "Rezolvă conflictele interioare și dezvoltă relații mai sănătoase, autocunoaștere."
+  description: "Explorează și înțelege tiparele de gândire, emoțiile, comportamentele și conflictele interioare. Dezvoltă relații sănătoase. Autocunoaștere..."
 }, {
   icon: Heart,
   title: "Ateliere de dezvoltare personală",
   description: "Îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine, organizarea timpului, pentru copii și adolescenți."
 }, {
   icon: Sparkles,
-  title: "Grupuri Suport",
-  description: "Tehnici validate științific pentru gestionarea anxietății și depresiei."
+  title: "Grupuri Suport Adulți",
+  description: "Comunicare. Gestionarea timpului și a emoțiilor. Dezvoltarea de relații sănătoase. Găsirea vocației profesionale."
 }, {
   icon: Baby,
-  title: "Consiliere Parentală",
-  description: "Suport pentru provocările parentingului și dezvoltarea unei relații sănătoase cu copilul."
+  title: "Consiliere în dependențe",
+  description: "Consiliere în dependențele de substanțe și comportamente autodistructive."
 }, {
   icon: MessageCircle,
   title: "Ședințe Online",
-  description: "Terapie accesibilă de oriunde, cu aceeași calitate și confidențialitate."
+  description: "Consiliere accesibilă de oriunde, cu aceeași calitate și confidențialitate."
 }];
 const Services = () => {
   return <section id="servicii" className="py-24 bg-secondary/30">
