@@ -11,7 +11,7 @@ const services = [{
 }, {
   icon: Heart,
   title: "Ateliere de dezvoltare personală",
-  description: "Îmbunătățește comunicarea și reconstruiește conexiunea emoțională în relația ta."
+  description: "Îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine, organizarea timpului, pentru copii și adolescenți."
 }, {
   icon: Sparkles,
   title: "Anxietate & Depresie",
