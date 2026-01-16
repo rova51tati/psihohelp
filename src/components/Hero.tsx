@@ -29,12 +29,16 @@ const Hero = () => {
           <div className="flex flex-col sm:flex-row gap-4 animate-fade-up" style={{
           animationDelay: "0.3s"
         }}>
-            <Button size="lg" className="font-body group">
-              Programează o consultație
-              <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            <Button size="lg" className="font-body group" asChild>
+              <a href="#contact">
+                Programează o consultație
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </a>
             </Button>
-            <Button variant="outline" size="lg" className="font-body whitespace-normal h-auto py-3 leading-tight">
-              Vreau să aflu<br />mai multe
+            <Button variant="outline" size="lg" className="font-body whitespace-normal h-auto py-3 leading-tight" asChild>
+              <a href="#servicii">
+                Vreau să aflu<br />mai multe
+              </a>
             </Button>
           </div>
 

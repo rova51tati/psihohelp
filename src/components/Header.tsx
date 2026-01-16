@@ -8,7 +8,7 @@ const navItems = [{
   label: "Servicii",
   href: "#servicii"
 }, {
-  label: "Despre Mine",
+  label: "Despre Noi",
   href: "#despre"
 }, {
   label: "Abordare",
@@ -37,8 +37,8 @@ const Header = () => {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button variant="default" size="default" className="font-body">
-              Programează-te
+            <Button variant="default" size="default" className="font-body" asChild>
+              <a href="#contact">Programează-te</a>
             </Button>
           </div>
 
@@ -54,8 +54,8 @@ const Header = () => {
               {navItems.map(item => <a key={item.label} href={item.href} className="font-body text-base text-muted-foreground hover:text-primary transition-colors py-2" onClick={() => setIsOpen(false)}>
                   {item.label}
                 </a>)}
-              <Button variant="default" className="mt-4 font-body">
-                Programează-te
+              <Button variant="default" className="mt-4 font-body" asChild>
+                <a href="#contact">Programează-te</a>
               </Button>
             </nav>
           </div>}
