@@ -1,4 +1,4 @@
-import { Brain, Heart, Users, Sparkles, Baby, MessageCircle } from "lucide-react";
+import { Brain, Heart, Users, Sparkles, ShieldAlert, MessageCircle } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 const services = [{
   icon: Brain,
@@ -17,7 +17,7 @@ const services = [{
   title: "Grupuri Suport Adulți",
   description: "Comunicare. Gestionarea timpului și a emoțiilor. Dezvoltarea de relații sănătoase. Găsirea vocației profesionale."
 }, {
-  icon: Baby,
+  icon: ShieldAlert,
   title: "Consiliere în dependențe",
   description: "Consiliere în dependențele de substanțe și comportamente autodistructive."
 }, {
