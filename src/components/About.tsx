@@ -1,20 +1,53 @@
-import { CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CheckCircle2, ChevronDown } from "lucide-react";
 import therapistImage from "@/assets/therapist-portrait.jpg";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import { useState } from "react";
+
 const teamMembers = [{
   name: "Psiholog Clinician Voica Denise",
   title: "Psihoterapeut & Psiholog Clinician",
   image: therapistImage,
   experience: "1+",
-  credentials: ["Licență în Psihologie Clinică", "Master în Psihologie Clinică și Tehnici de Intervenție prin Consiliere și Psihoterapie", "Membru al Colegiului Psihologilor din România", "Curs Intensiv de Consiliere Psihologică: structură, metode eclectice, strategie de intervenție", "Tehnici Creative în Consilierea Copiilor"]
+  credentials: ["Licență în Psihologie Clinică", "Master în Psihologie Clinică și Tehnici de Intervenție prin Consiliere și Psihoterapie", "Membru al Colegiului Psihologilor din România", "Curs Intensiv de Consiliere Psihologică: structură, metode eclectice, strategie de intervenție", "Tehnici Creative în Consilierea Copiilor"],
+  bio: `Psiholog Clinician și Consilier în Dezvoltare Personală. Sunt pasionată de tot ce înseamnă evoluție umană și îmi dedic carierei mele sprijinirea celor care își doresc să se cunoască mai bine și să își atingă potențialul maxim.
+
+În timpul meu liber, îmi place să mă bucur de momente de calitate, fie prin lectură, relaxare sau plimbări în natură.
+
+Cel mai mult îmi place să petrec timp cu persoanele dragi, să împărtășim momente de autenticitate și să creștem împreună.
+
+De asemenea, în fiecare zi încerc să mă dezvolt continuu, să învăț și să aplic cunoștințele dobândite pentru a fi cea mai bună versiune a mea.`
 }, {
   name: "Psiholog Clinician Ciorean Vasile",
   title: "Psihoterapeut & Psiholog Clinician",
   image: therapistImage,
   experience: "1+",
-  credentials: ["Licență în Psihologie Clinică", "Master în Psihologie Clinică și Tehnici de Intervenție prin Consiliere și Psihoterapie", "Membru al Colegiului Psihologilor din România", "Curs Intensiv de Consiliere Psihologică: structură, metode eclectice, strategie de intervenție", "Curs Intervenţia Psihoterapeutică în Dependenţele de Substanţe şi Comportamente Autodistructive", "Formare Adicții și Adolescenți"]
+  credentials: ["Licență în Psihologie Clinică", "Master în Psihologie Clinică și Tehnici de Intervenție prin Consiliere și Psihoterapie", "Membru al Colegiului Psihologilor din România", "Curs Intensiv de Consiliere Psihologică: structură, metode eclectice, strategie de intervenție", "Curs Intervenţia Psihoterapeutică în Dependenţele de Substanţe şi Comportamente Autodistructive", "Formare Adicții și Adolescenți"],
+  bio: `Psiholog Clinician și Consilier în Dezvoltare Personală, sunt o persoană creativă, ambițioasă, îmi place să ajut oamenii, am putea spune că uneori chiar depășind așteptările acestora.
+
+În timpul liber îmi place să practic sport (volei și exerciții fizice pentru menținere), să studiez și să petrec timpul cu familia.
+
+Din experiența de viață, am observat faptul că sunt puține persoane care doresc să aducă un aport pozitiv, lucru pe care îl consideră greu de făcut și se rezumă mai degrabă la aspecte din aria de confort „De ce să fac un bine dacă pentru mine nu iese nimic?".
+
+Prin contribuția mea, doresc să ajut la conștientizarea și dezvoltarea gândirii umane și a imaginii de sine pozitivă, astfel încât să ne putem descurca mult mai ușor în viață, un minim de efort pentru maximă performanță.
+
+Vă încurajez să întrebați despre orice aspect pe care nu îl înțelegeți sau sunteți curioși să îl descoperiți.`
 }];
+
 const About = () => {
+  const [openStates, setOpenStates] = useState<boolean[]>(teamMembers.map(() => false));
+
+  const toggleOpen = (index: number) => {
+    setOpenStates(prev => {
+      const newStates = [...prev];
+      newStates[index] = !newStates[index];
+      return newStates;
+    });
+  };
+
   return <section id="despre" className="py-24">
       <div className="container mx-auto px-6">
         {/* Section Header */}
@@ -45,7 +78,7 @@ const About = () => {
                 <div className="absolute -right-4 -bottom-6 bg-card p-4 rounded-xl shadow-card border border-border/50 max-w-[200px]">
                   <p className="font-display text-3xl font-semibold text-primary mb-1">{member.experience}</p>
                   <p className="font-body text-xs text-muted-foreground">
-                    Ani de experiență în psihoterapie și consiliere
+                    Ani de experiență
                   </p>
                 </div>
               </div>
@@ -61,12 +94,27 @@ const About = () => {
                 
 
                 {/* Credentials */}
-                <div className="space-y-2">
+                <div className="space-y-2 mb-4">
                   {member.credentials.map(credential => <div key={credential} className="flex items-start gap-3">
                       <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0 mt-1" />
                       <span className="font-body text-sm text-foreground">{credential}</span>
                     </div>)}
                 </div>
+
+                {/* Mai multe dropdown */}
+                <Collapsible open={openStates[index]} onOpenChange={() => toggleOpen(index)}>
+                  <CollapsibleTrigger className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-body text-sm font-medium cursor-pointer">
+                    Mai multe...
+                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openStates[index] ? 'rotate-180' : ''}`} />
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="mt-4">
+                    <div className="bg-muted/30 rounded-lg p-4 border border-border/30">
+                      <p className="font-body text-sm text-foreground leading-relaxed whitespace-pre-line">
+                        {member.bio}
+                      </p>
+                    </div>
+                  </CollapsibleContent>
+                </Collapsible>
               </div>
             </div>)}
         </div>
