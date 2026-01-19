@@ -1,5 +1,6 @@
 import { CheckCircle2, ChevronDown } from "lucide-react";
-import therapistImage from "@/assets/therapist-portrait.jpg";
+import deniseImage from "@/assets/denise-portrait.jpeg";
+import vasileImage from "@/assets/vasile-portrait.jpeg";
 import {
   Collapsible,
   CollapsibleContent,
@@ -10,7 +11,7 @@ import { useState } from "react";
 const teamMembers = [{
   name: "Psiholog Clinician Voica Denise",
   title: "Psihoterapeut & Psiholog Clinician",
-  image: therapistImage,
+  image: deniseImage,
   experience: "1+",
   credentials: ["Licență în Psihologie Clinică", "Master în Psihologie Clinică și Tehnici de Intervenție prin Consiliere și Psihoterapie", "Membru al Colegiului Psihologilor din România", "Curs Intensiv de Consiliere Psihologică: structură, metode eclectice, strategie de intervenție", "Tehnici Creative în Consilierea Copiilor"],
   bio: `Psiholog Clinician și Consilier în Dezvoltare Personală. Sunt pasionată de tot ce înseamnă evoluție umană și îmi dedic carierei mele sprijinirea celor care își doresc să se cunoască mai bine și să își atingă potențialul maxim.
@@ -23,7 +24,7 @@ De asemenea, în fiecare zi încerc să mă dezvolt continuu, să învăț și s
 }, {
   name: "Psiholog Clinician Ciorean Vasile",
   title: "Psihoterapeut & Psiholog Clinician",
-  image: therapistImage,
+  image: vasileImage,
   experience: "1+",
   credentials: ["Licență în Psihologie Clinică", "Master în Psihologie Clinică și Tehnici de Intervenție prin Consiliere și Psihoterapie", "Membru al Colegiului Psihologilor din România", "Curs Intensiv de Consiliere Psihologică: structură, metode eclectice, strategie de intervenție", "Curs Intervenţia Psihoterapeutică în Dependenţele de Substanţe şi Comportamente Autodistructive", "Formare Adicții și Adolescenți"],
   bio: `Psiholog Clinician și Consilier în Dezvoltare Personală, sunt o persoană creativă, ambițioasă, îmi place să ajut oamenii, am putea spune că uneori chiar depășind așteptările acestora.
@@ -71,7 +72,7 @@ const About = () => {
                 <div className="absolute -inset-4 bg-primary/5 rounded-2xl -rotate-3" />
                 <div className="absolute -inset-4 bg-accent/10 rounded-2xl rotate-3" />
                 <div className="relative overflow-hidden rounded-2xl shadow-elevated">
-                  <img src={member.image} alt={member.name} className="w-full h-[400px] object-cover object-top" />
+                  <img src={member.image} alt={member.name} className="w-full h-[400px] object-cover object-[center_20%]" style={{ objectPosition: 'center 15%' }} />
                 </div>
                 
                 {/* Floating Card */}
