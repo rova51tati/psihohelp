@@ -68,6 +68,13 @@ const About = () => {
           </p>
         </div>
 
+        {/* Motto */}
+        <div className="text-center mb-12">
+          <blockquote className="font-display text-xl md:text-2xl italic text-foreground/80 max-w-3xl mx-auto border-l-4 border-primary pl-6 text-left">
+            "Comportamentele pe care nu le modifici, sunt de fapt alegeri pe care le accepți!!!"
+          </blockquote>
+        </div>
+
         {/* Team Members Grid */}
         <div className="grid lg:grid-cols-2 gap-16">
           {teamMembers.map((member, index) => <div key={member.name} className="relative">

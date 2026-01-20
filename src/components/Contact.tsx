@@ -7,22 +7,23 @@ const contactInfo = [
   {
     icon: MapPin,
     label: "Adresă",
-    value: "Str. Primăverii 42, București",
+    value: "Str. Avram Iancu nr. 7, Bistrița",
+    link: "https://share.google/J6v42EkHYrmA9Jpby",
   },
   {
     icon: Phone,
     label: "Telefon",
-    value: "+40 721 123 456",
+    value: "0755 913 803",
   },
   {
     icon: Mail,
     label: "Email",
-    value: "contact@serenitate.ro",
+    value: "psy.deni.vasi@gmail.com",
   },
   {
     icon: Clock,
     label: "Program",
-    value: "Luni - Vineri: 9:00 - 19:00",
+    value: "Luni - Vineri: 9:00 - 20:00",
   },
 ];
 
@@ -40,8 +41,8 @@ const Contact = () => {
               Să discutăm
             </h2>
             <p className="font-body text-muted-foreground leading-relaxed mb-10 max-w-md">
-              Primul pas este cel mai important. Ia legătura cu mine pentru o 
-              discuție inițială gratuită de 15 minute.
+              Primul pas este cel mai important. Rezervă ACUM o discuție gratuită, 
+              de 50 minute, să vedem dacă putem crea o compatibilitate terapeutică.
             </p>
 
             {/* Contact Info */}
@@ -55,9 +56,20 @@ const Contact = () => {
                     <p className="font-body text-sm text-muted-foreground mb-1">
                       {item.label}
                     </p>
-                    <p className="font-body font-medium text-foreground">
-                      {item.value}
-                    </p>
+                    {item.link ? (
+                      <a 
+                        href={item.link} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="font-body font-medium text-foreground hover:text-primary transition-colors"
+                      >
+                        {item.value}
+                      </a>
+                    ) : (
+                      <p className="font-body font-medium text-foreground">
+                        {item.value}
+                      </p>
+                    )}
                   </div>
                 </div>
               ))}
@@ -108,7 +120,7 @@ const Contact = () => {
                   Mesaj
                 </label>
                 <Textarea 
-                  placeholder="Spune-mi pe scurt motivul pentru care cauți ajutor..." 
+                  placeholder="Acest spațiu este pentru tine, poți începe de oriunde simți. Te invit să notezi, pe scurt, ce anume ai dori să discutăm..." 
                   className="font-body bg-background min-h-[150px]"
                 />
               </div>
