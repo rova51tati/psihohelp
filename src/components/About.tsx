@@ -12,7 +12,7 @@ const teamMembers = [{
   name: "Psiholog Clinician Voica Denise",
   title: "Psihoterapeut & Psiholog Clinician",
   image: deniseImage,
-  imagePosition: "center center",
+  imagePosition: "top center",
   imageScale: 1,
   experience: "1+",
   credentials: ["Licență în Psihologie Clinică", "Master în Psihologie Clinică și Tehnici de Intervenție prin Consiliere și Psihoterapie", "Membru al Colegiului Psihologilor din România", "Curs Intensiv de Consiliere Psihologică: structură, metode eclectice, strategie de intervenție", "Tehnici Creative în Consilierea Copiilor"],
