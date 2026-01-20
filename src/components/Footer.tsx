@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Linkedin } from "lucide-react";
+import { Facebook, Instagram } from "lucide-react";
 const Footer = () => {
   return <footer className="bg-foreground py-16">
       <div className="container mx-auto px-6">
@@ -15,14 +15,11 @@ const Footer = () => {
             </p>
             {/* Social */}
             <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="Facebook">
+              <a href="https://www.facebook.com/profile.php?id=61566326768824" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="Facebook">
                 <Facebook className="w-5 h-5" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="Instagram">
+              <a href="https://www.instagram.com/scpp.eva/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="Instagram">
                 <Instagram className="w-5 h-5" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="LinkedIn">
-                <Linkedin className="w-5 h-5" />
               </a>
             </div>
           </div>
@@ -47,7 +44,7 @@ const Footer = () => {
               Servicii
             </h4>
             <ul className="space-y-3">
-              {["Psihoterapie Individuală", "Terapie de Cuplu", "Terapie de Familie", "Ședințe Online", "Consiliere Parentală"].map(item => <li key={item}>
+              {["Psihologie clinică", "Consiliere 1 la 1", "Ateliere de dezvoltare personală", "Grupuri Suport Adulți", "Consiliere în dependențe", "Ședințe Online"].map(item => <li key={item}>
                   <a href="#servicii" className="font-body text-background/60 hover:text-primary transition-colors">
                     {item}
                   </a>
