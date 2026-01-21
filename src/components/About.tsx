@@ -70,7 +70,7 @@ const About = () => {
 
         {/* Motto */}
         <div className="text-center mb-12">
-          <blockquote className="font-display text-xl md:text-2xl italic text-foreground/80 max-w-4xl mx-auto border-l-4 border-primary pl-6 text-left">
+          <blockquote className="font-display text-xl md:text-2xl italic text-foreground/80 max-w-4xl mx-auto border-l-4 lg:border-l-4 border-transparent lg:border-primary pl-0 lg:pl-6 text-center lg:text-left">
             <span className="hidden lg:inline">"Comportamentele pe care nu le modifici, sunt de fapt alegeri pe care le accepți!!!"</span>
             <span className="hidden md:inline lg:hidden">"Comportamentele pe care nu le modifici,<br />sunt de fapt alegeri pe care le accepți!!!"</span>
             <span className="md:hidden">"Comportamentele pe care nu le modifici, sunt de fapt alegeri pe care le accepți!!!"</span>
