@@ -72,7 +72,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="pt-8 border-t border-background/10 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="font-body text-sm text-background/40">
-            © 2025 Serenitate Psihoterapie. Toate drepturile rezervate.
+            © 2025 EVA Psihologie. Toate drepturile rezervate.
           </p>
           <div className="flex gap-6">
             <a href="#" className="font-body text-sm text-background/40 hover:text-primary transition-colors">
