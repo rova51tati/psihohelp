@@ -35,9 +35,9 @@ const Hero = () => {
                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </a>
             </Button>
-            <Button variant="outline" size="lg" className="font-body whitespace-normal h-auto py-3 leading-tight" asChild>
-              <a href="#servicii">
-                Vreau să aflu<br />mai multe
+            <Button variant="outline" size="lg" className="font-body whitespace-normal h-auto py-3 leading-tight text-center flex items-center justify-center" asChild>
+              <a href="#servicii" className="text-center">
+                Vreau să aflu mai multe
               </a>
             </Button>
           </div>
