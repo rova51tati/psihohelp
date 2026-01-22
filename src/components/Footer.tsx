@@ -61,7 +61,7 @@ const Footer = () => {
             </h4>
             <ul className="space-y-3">
               {["Psihologie clinică", "Consiliere 1 la 1", "Ateliere de dezvoltare personală", "Grupuri Suport Adulți", "Consiliere în dependențe", "Ședințe Online"].map(item => <li key={item}>
-                  <a href="#servicii" className="font-body text-background/60 hover:text-primary transition-colors">
+                  <a href={item === "Ședințe Online" ? "#contact" : "#servicii"} className="font-body text-background/60 hover:text-primary transition-colors">
                     {item}
                   </a>
                 </li>)}
