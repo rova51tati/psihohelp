@@ -1,0 +1,134 @@
+import { useParams, Link } from "react-router-dom";
+import { Brain, Heart, Users, Sparkles, ShieldAlert, ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+
+const servicesData: Record<string, {
+  icon: typeof Brain;
+  title: string;
+  description: string;
+  fullDescription: string;
+}> = {
+  "psihologie-clinica": {
+    icon: Brain,
+    title: "Psihologie clinică",
+    description: "Evaluare și testare psihologică cu teste validate științific.",
+    fullDescription: "Oferim servicii complete de evaluare și testare psihologică, utilizând instrumente validate științific pentru a înțelege mai bine nevoile tale. Evaluarea psihologică clinică ajută la identificarea dificultăților emoționale, cognitive și comportamentale, oferind o bază solidă pentru un plan de intervenție personalizat."
+  },
+  "consiliere-1-la-1": {
+    icon: Users,
+    title: "Consiliere 1 la 1",
+    description: "Explorează și înțelege tiparele de gândire, emoțiile, comportamentele și conflictele interioare.",
+    fullDescription: "Consilierea individuală îți oferă un spațiu sigur și confidențial pentru a explora tiparele de gândire, emoțiile și comportamentele care îți influențează viața. Împreună, vom lucra la dezvoltarea relațiilor sănătoase, autocunoaștere și rezolvarea conflictelor interioare, într-un ritm care ți se potrivește."
+  },
+  "ateliere-dezvoltare-personala": {
+    icon: Heart,
+    title: "Ateliere de dezvoltare personală",
+    description: "Îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine.",
+    fullDescription: "Atelierele noastre de dezvoltare personală sunt concepute pentru copii și adolescenți, oferind instrumente practice pentru îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine și organizarea timpului. Într-un mediu interactiv și suportiv, participanții învață abilități esențiale pentru viață."
+  },
+  "grupuri-suport-adulti": {
+    icon: Sparkles,
+    title: "Grupuri Suport Adulți",
+    description: "Comunicare. Gestionarea timpului și a emoțiilor. Dezvoltarea de relații sănătoase.",
+    fullDescription: "Grupurile de suport pentru adulți oferă un spațiu de conectare cu alți oameni care trec prin experiențe similare. Temele abordate includ comunicarea eficientă, gestionarea timpului și a emoțiilor, dezvoltarea de relații sănătoase și găsirea vocației profesionale. Beneficiezi de puterea comunității și de suportul grupului."
+  },
+  "consiliere-dependente": {
+    icon: ShieldAlert,
+    title: "Consiliere în dependențe",
+    description: "Consiliere în dependențele de substanțe și comportamente autodistructive.",
+    fullDescription: "Oferim consiliere specializată pentru persoanele care se confruntă cu dependențe de substanțe sau comportamente autodistructive. Abordarea noastră este empatică și fără judecată, concentrându-se pe înțelegerea cauzelor profunde și dezvoltarea strategiilor de recuperare și menținere a unui stil de viață sănătos."
+  }
+};
+
+const ServicePage = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const service = slug ? servicesData[slug] : null;
+
+  if (!service) {
+    return (
+      <div className="min-h-screen bg-background flex flex-col">
+        <Header />
+        <main className="flex-1 flex items-center justify-center">
+          <div className="text-center">
+            <h1 className="font-display text-4xl font-medium text-foreground mb-4">
+              Serviciu negăsit
+            </h1>
+            <Button asChild>
+              <Link to="/">Înapoi la pagina principală</Link>
+            </Button>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  const IconComponent = service.icon;
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col">
+      <Header />
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="py-24 bg-secondary/30">
+          <div className="container mx-auto px-6">
+            <Link 
+              to="/#servicii" 
+              className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors mb-8 font-body"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Înapoi la servicii
+            </Link>
+            
+            <div className="max-w-3xl">
+              <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mb-8">
+                <IconComponent className="w-10 h-10 text-primary" />
+              </div>
+              
+              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-medium text-foreground mb-6">
+                {service.title}
+              </h1>
+              
+              <p className="font-body text-xl text-muted-foreground leading-relaxed">
+                {service.description}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Content Section */}
+        <section className="py-24">
+          <div className="container mx-auto px-6">
+            <div className="max-w-3xl">
+              <h2 className="font-display text-2xl md:text-3xl font-medium text-foreground mb-6">
+                Despre acest serviciu
+              </h2>
+              
+              <p className="font-body text-muted-foreground leading-relaxed text-lg mb-12">
+                {service.fullDescription}
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button size="lg" className="font-body" asChild>
+                  <a href="/#contact">
+                    Programează o ședință
+                  </a>
+                </Button>
+                <Button variant="outline" size="lg" className="font-body" asChild>
+                  <Link to="/#servicii">
+                    Vezi toate serviciile
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default ServicePage;
