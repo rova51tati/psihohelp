@@ -1,20 +1,24 @@
 import { useParams, Link } from "react-router-dom";
+import { useEffect } from "react";
 import { Brain, Heart, Users, Sparkles, ShieldAlert, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import psihologieClinicaImage from "@/assets/psihologie-clinica.png";
 
 const servicesData: Record<string, {
   icon: typeof Brain;
   title: string;
   description: string;
   fullDescription: string;
+  image?: string;
 }> = {
   "psihologie-clinica": {
     icon: Brain,
     title: "Psihologie clinică",
     description: "Evaluare și testare psihologică cu teste validate științific.",
-    fullDescription: "Oferim servicii complete de evaluare și testare psihologică, utilizând instrumente validate științific pentru a înțelege mai bine nevoile tale. Evaluarea psihologică clinică ajută la identificarea dificultăților emoționale, cognitive și comportamentale, oferind o bază solidă pentru un plan de intervenție personalizat."
+    fullDescription: "Oferim servicii complete de evaluare și testare psihologică, utilizând instrumente validate științific pentru a înțelege mai bine nevoile tale. Evaluarea psihologică clinică ajută la identificarea dificultăților emoționale, cognitive și comportamentale, oferind o bază solidă pentru un plan de intervenție personalizat.",
+    image: psihologieClinicaImage
   },
   "consiliere-1-la-1": {
     icon: Users,
@@ -46,6 +50,11 @@ const ServicePage = () => {
   const { slug } = useParams<{ slug: string }>();
   const service = slug ? servicesData[slug] : null;
 
+  // Scroll to top when page loads
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
+
   if (!service) {
     return (
       <div className="min-h-screen bg-background flex flex-col">
@@ -71,9 +80,25 @@ const ServicePage = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="py-24 bg-secondary/30">
-          <div className="container mx-auto px-6">
+        {/* Hero Section with Image */}
+        <section className="relative min-h-[60vh] flex items-center overflow-hidden">
+          {/* Background Image or Gradient */}
+          <div className="absolute inset-0">
+            {service.image ? (
+              <>
+                <img 
+                  src={service.image} 
+                  alt={service.title} 
+                  className="w-full h-full object-cover object-center" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-transparent" />
+              </>
+            ) : (
+              <div className="w-full h-full bg-secondary/30" />
+            )}
+          </div>
+
+          <div className="container mx-auto px-6 relative z-10 pt-24">
             <Link 
               to="/#servicii" 
               className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors mb-8 font-body"
@@ -83,7 +108,7 @@ const ServicePage = () => {
             </Link>
             
             <div className="max-w-3xl">
-              <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mb-8">
+              <div className="w-20 h-20 rounded-2xl bg-primary/10 backdrop-blur-sm flex items-center justify-center mb-8">
                 <IconComponent className="w-10 h-10 text-primary" />
               </div>
               
