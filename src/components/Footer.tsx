@@ -12,7 +12,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
           <div className="md:col-span-2">
-            <a href="#" className="flex items-center gap-2 mb-4">
+            <a href="/" className="flex items-center gap-2 mb-4">
               <span className="font-display text-2xl font-semibold text-background tracking-wide">EVA</span>
               <span className="font-display text-lg text-primary">Psihologie</span>
             </a>
@@ -41,11 +41,11 @@ const Footer = () => {
             </h4>
             <ul className="space-y-3">
               {[
-                { label: "Acasă", href: "#acasa" },
-                { label: "Servicii", href: "#servicii" },
-                { label: "Despre Noi", href: "#despre" },
-                { label: "Abordare", href: "#abordare" },
-                { label: "Contact", href: "#contact" }
+                { label: "Acasă", href: "/#acasa" },
+                { label: "Servicii", href: "/#servicii" },
+                { label: "Despre Noi", href: "/#despre" },
+                { label: "Abordare", href: "/#abordare" },
+                { label: "Contact", href: "/#contact" }
               ].map(item => <li key={item.label}>
                   <a href={item.href} className="font-body text-background/60 hover:text-primary transition-colors">
                     {item.label}
@@ -60,9 +60,16 @@ const Footer = () => {
               Servicii
             </h4>
             <ul className="space-y-3">
-              {["Psihologie clinică", "Consiliere 1 la 1", "Ateliere de dezvoltare personală", "Grupuri Suport Adulți", "Consiliere în dependențe", "Ședințe Online"].map(item => <li key={item}>
-                  <a href={item === "Ședințe Online" ? "#contact" : "#servicii"} className="font-body text-background/60 hover:text-primary transition-colors">
-                    {item}
+              {[
+                { label: "Psihologie clinică", href: "/servicii/psihologie-clinica" },
+                { label: "Consiliere 1 la 1", href: "/servicii/consiliere-1-la-1" },
+                { label: "Ateliere de dezvoltare personală", href: "/servicii/ateliere-dezvoltare-personala" },
+                { label: "Grupuri Suport Adulți", href: "/servicii/grupuri-suport-adulti" },
+                { label: "Consiliere în dependențe", href: "/servicii/consiliere-dependente" },
+                { label: "Ședințe Online", href: "/#contact" }
+              ].map(item => <li key={item.label}>
+                  <a href={item.href} className="font-body text-background/60 hover:text-primary transition-colors">
+                    {item.label}
                   </a>
                 </li>)}
             </ul>
