@@ -99,13 +99,13 @@ const ServicePage = () => {
           </div>
 
           <div className="container mx-auto px-6 relative z-10 pt-24">
-            <Link 
-              to="/#servicii" 
+            <a 
+              href="/#servicii" 
               className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors mb-8 font-body"
             >
               <ArrowLeft className="w-4 h-4" />
               Înapoi la servicii
-            </Link>
+            </a>
             
             <div className="max-w-3xl">
               <div className="w-20 h-20 rounded-2xl bg-primary/10 backdrop-blur-sm flex items-center justify-center mb-8">
@@ -142,9 +142,9 @@ const ServicePage = () => {
                   </a>
                 </Button>
                 <Button variant="outline" size="lg" className="font-body" asChild>
-                  <Link to="/#servicii">
+                  <a href="/#servicii">
                     Vezi toate serviciile
-                  </Link>
+                  </a>
                 </Button>
               </div>
             </div>
