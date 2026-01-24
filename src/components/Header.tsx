@@ -3,19 +3,19 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 const navItems = [{
   label: "Acasă",
-  href: "#acasa"
+  href: "/#acasa"
 }, {
   label: "Servicii",
-  href: "#servicii"
+  href: "/#servicii"
 }, {
   label: "Despre Noi",
-  href: "#despre"
+  href: "/#despre"
 }, {
   label: "Abordare",
-  href: "#abordare"
+  href: "/#abordare"
 }, {
   label: "Contact",
-  href: "#contact"
+  href: "/#contact"
 }];
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,7 +23,7 @@ const Header = () => {
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2">
+          <a href="/" className="flex items-center gap-2">
             <span className="font-display text-2xl font-semibold text-foreground tracking-wide">EVA</span>
             <span className="font-display text-lg text-primary">Psihologie</span>
           </a>
@@ -38,7 +38,7 @@ const Header = () => {
           {/* CTA Button */}
           <div className="hidden md:block">
             <Button variant="default" size="default" className="font-body" asChild>
-              <a href="#contact">Programează-te</a>
+              <a href="/#contact">Programează-te</a>
             </Button>
           </div>
 
@@ -55,7 +55,7 @@ const Header = () => {
                   {item.label}
                 </a>)}
               <Button variant="default" className="mt-4 font-body" asChild>
-                <a href="#contact">Programează-te</a>
+                <a href="/#contact">Programează-te</a>
               </Button>
             </nav>
           </div>}
