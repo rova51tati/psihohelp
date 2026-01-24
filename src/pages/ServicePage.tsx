@@ -5,6 +5,10 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import psihologieClinicaImage from "@/assets/psihologie-clinica.png";
+import ateliereDezvolareImage from "@/assets/ateliere-dezvoltare.png";
+import consiliere1la1Image from "@/assets/consiliere-1-la-1.png";
+import grupuriSuportImage from "@/assets/grupuri-suport.png";
+import consiliereDependenteImage from "@/assets/consiliere-dependente.png";
 
 const servicesData: Record<string, {
   icon: typeof Brain;
@@ -24,25 +28,29 @@ const servicesData: Record<string, {
     icon: Users,
     title: "Consiliere 1 la 1",
     description: "Explorează și înțelege tiparele de gândire, emoțiile, comportamentele și conflictele interioare.",
-    fullDescription: "Consilierea individuală îți oferă un spațiu sigur și confidențial pentru a explora tiparele de gândire, emoțiile și comportamentele care îți influențează viața. Împreună, vom lucra la dezvoltarea relațiilor sănătoase, autocunoaștere și rezolvarea conflictelor interioare, într-un ritm care ți se potrivește."
+    fullDescription: "Consilierea individuală îți oferă un spațiu sigur și confidențial pentru a explora tiparele de gândire, emoțiile și comportamentele care îți influențează viața. Împreună, vom lucra la dezvoltarea relațiilor sănătoase, autocunoaștere și rezolvarea conflictelor interioare, într-un ritm care ți se potrivește.",
+    image: consiliere1la1Image
   },
   "ateliere-dezvoltare-personala": {
     icon: Heart,
     title: "Ateliere de dezvoltare personală",
     description: "Îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine.",
-    fullDescription: "Atelierele noastre de dezvoltare personală sunt concepute pentru copii și adolescenți, oferind instrumente practice pentru îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine și organizarea timpului. Într-un mediu interactiv și suportiv, participanții învață abilități esențiale pentru viață."
+    fullDescription: "Atelierele noastre de dezvoltare personală sunt concepute pentru copii și adolescenți, oferind instrumente practice pentru îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine și organizarea timpului. Într-un mediu interactiv și suportiv, participanții învață abilități esențiale pentru viață.",
+    image: ateliereDezvolareImage
   },
   "grupuri-suport-adulti": {
     icon: Sparkles,
     title: "Grupuri Suport Adulți",
     description: "Comunicare. Gestionarea timpului și a emoțiilor. Dezvoltarea de relații sănătoase.",
-    fullDescription: "Grupurile de suport pentru adulți oferă un spațiu de conectare cu alți oameni care trec prin experiențe similare. Temele abordate includ comunicarea eficientă, gestionarea timpului și a emoțiilor, dezvoltarea de relații sănătoase și găsirea vocației profesionale. Beneficiezi de puterea comunității și de suportul grupului."
+    fullDescription: "Grupurile de suport pentru adulți oferă un spațiu de conectare cu alți oameni care trec prin experiențe similare. Temele abordate includ comunicarea eficientă, gestionarea timpului și a emoțiilor, dezvoltarea de relații sănătoase și găsirea vocației profesionale. Beneficiezi de puterea comunității și de suportul grupului.",
+    image: grupuriSuportImage
   },
   "consiliere-dependente": {
     icon: ShieldAlert,
     title: "Consiliere în dependențe",
     description: "Consiliere în dependențele de substanțe și comportamente autodistructive.",
-    fullDescription: "Oferim consiliere specializată pentru persoanele care se confruntă cu dependențe de substanțe sau comportamente autodistructive. Abordarea noastră este empatică și fără judecată, concentrându-se pe înțelegerea cauzelor profunde și dezvoltarea strategiilor de recuperare și menținere a unui stil de viață sănătos."
+    fullDescription: "Oferim consiliere specializată pentru persoanele care se confruntă cu dependențe de substanțe sau comportamente autodistructive. Abordarea noastră este empatică și fără judecată, concentrându-se pe înțelegerea cauzelor profunde și dezvoltarea strategiilor de recuperare și menținere a unui stil de viață sănătos.",
+    image: consiliereDependenteImage
   }
 };
 
