@@ -82,11 +82,11 @@ const Footer = () => {
             © 2025 EVA Psihologie. Toate drepturile rezervate.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="font-body text-sm text-background/40 hover:text-primary transition-colors">
+            <a href="/politica-confidentialitate" className="font-body text-sm text-background/40 hover:text-primary transition-colors">
               Politica de confidențialitate
             </a>
-            <a href="#" className="font-body text-sm text-background/40 hover:text-primary transition-colors">
-              Termeni și condiții
+            <a href="/politica-confidentialitate#gdpr" className="font-body text-sm text-background/40 hover:text-primary transition-colors">
+              GDPR
             </a>
           </div>
         </div>
