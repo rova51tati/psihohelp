@@ -29,8 +29,9 @@ const PrivacyPolicy = () => {
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
                   1. Introducere
                 </h2>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  S.C.P.P. EVA (CIF: 51420807), cu sediul în Str. Avram Iancu nr. 7, Bistrița, România, 
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                  Societate Civilă Profesională de Psihologie Voica și Ciorean (EVA Psihologie. Servicii Profesionale de Psihologie), 
+                  CIF: 51420807, cu sediul în Str. Avram Iancu nr. 7, Bistrița, România, 
                   se angajează să protejeze confidențialitatea și securitatea datelor dumneavoastră personale. 
                   Această politică de confidențialitate descrie modul în care colectăm, utilizăm și protejăm 
                   informațiile dumneavoastră, în conformitate cu Regulamentul General privind Protecția Datelor 
@@ -45,7 +46,7 @@ const PrivacyPolicy = () => {
                 </h2>
                 <div className="bg-secondary/30 rounded-lg p-6 mb-4">
                   <p className="text-muted-foreground leading-relaxed mb-2">
-                    <strong className="text-foreground">Denumire:</strong> S.C.P.P. EVA
+                    <strong className="text-foreground">Denumire:</strong> Societate Civilă Profesională de Psihologie Voica și Ciorean (EVA Psihologie. Servicii Profesionale de Psihologie)
                   </p>
                   <p className="text-muted-foreground leading-relaxed mb-2">
                     <strong className="text-foreground">CIF:</strong> 51420807

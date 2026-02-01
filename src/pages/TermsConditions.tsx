@@ -29,14 +29,15 @@ const TermsConditions = () => {
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
                   1. Informații Generale
                 </h2>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  Prezentele Termeni și Condiții reglementează relația dintre S.C.P.P. EVA (denumit în continuare 
-                  "Cabinet", "noi" sau "furnizorul de servicii") și persoanele care utilizează serviciile noastre 
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                  Prezentele Termeni și Condiții reglementează relația dintre Societate Civilă Profesională de Psihologie 
+                  Voica și Ciorean (EVA Psihologie. Servicii Profesionale de Psihologie), denumit în continuare 
+                  "Cabinet", "noi" sau "furnizorul de servicii", și persoanele care utilizează serviciile noastre 
                   de psihologie și consiliere psihologică (denumite în continuare "client", "beneficiar" sau "dumneavoastră").
                 </p>
                 <div className="bg-secondary/30 rounded-lg p-6 mb-4">
                   <p className="text-muted-foreground leading-relaxed mb-2">
-                    <strong className="text-foreground">Denumire:</strong> S.C.P.P. EVA
+                    <strong className="text-foreground">Denumire:</strong> Societate Civilă Profesională de Psihologie Voica și Ciorean (EVA Psihologie. Servicii Profesionale de Psihologie)
                   </p>
                   <p className="text-muted-foreground leading-relaxed mb-2">
                     <strong className="text-foreground">CIF:</strong> 51420807
@@ -303,7 +304,8 @@ const TermsConditions = () => {
                   13. Proprietate Intelectuală
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  Toate materialele de pe acest site (texte, imagini, logo-uri) sunt proprietatea S.C.P.P. EVA 
+                  Toate materialele de pe acest site (texte, imagini, logo-uri) sunt proprietatea Societății Civile Profesionale 
+                  de Psihologie Voica și Ciorean (EVA Psihologie. Servicii Profesionale de Psihologie) 
                   și sunt protejate de legile privind drepturile de autor. Reproducerea, copierea sau utilizarea 
                   acestor materiale fără acordul scris al Cabinetului este interzisă.
                 </p>
