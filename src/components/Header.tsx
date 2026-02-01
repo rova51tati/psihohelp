@@ -11,9 +11,6 @@ const navItems = [{
   label: "Despre Noi",
   href: "/#despre"
 }, {
-  label: "Abordare",
-  href: "/#abordare"
-}, {
   label: "Contact",
   href: "/#contact"
 }];

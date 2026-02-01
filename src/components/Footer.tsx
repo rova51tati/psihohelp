@@ -44,7 +44,6 @@ const Footer = () => {
                 { label: "Acasă", href: "/#acasa" },
                 { label: "Servicii", href: "/#servicii" },
                 { label: "Despre Noi", href: "/#despre" },
-                { label: "Abordare", href: "/#abordare" },
                 { label: "Contact", href: "/#contact" }
               ].map(item => <li key={item.label}>
                   <a href={item.href} className="font-body text-background/60 hover:text-primary transition-colors">
