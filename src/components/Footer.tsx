@@ -1,4 +1,5 @@
 import { Facebook, Instagram } from "lucide-react";
+import logoEva from "@/assets/logo-eva.png";
 
 const TikTokIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -12,7 +13,8 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
           <div className="md:col-span-2">
-            <a href="/" className="flex items-center gap-2 mb-4">
+            <a href="/" className="flex items-center gap-3 mb-4">
+              <img src={logoEva} alt="EVA Logo" className="h-12 w-auto" />
               <span className="font-display text-2xl font-semibold text-background tracking-wide">EVA</span>
               <span className="font-display text-lg text-primary">Psihologie</span>
             </a>
