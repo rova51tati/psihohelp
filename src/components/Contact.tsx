@@ -32,11 +32,11 @@ const Contact = () => {
   return (
     <section id="contact" className="py-24 relative overflow-hidden">
       {/* Background Logo */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div className="absolute inset-0 flex items-center justify-center lg:justify-start lg:items-center pointer-events-none">
         <img 
           src={logoEva} 
           alt="" 
-          className="w-[600px] md:w-[800px] opacity-[0.03]"
+          className="w-[400px] md:w-[500px] lg:w-[700px] lg:ml-[5%] lg:translate-x-0 opacity-[0.03]"
         />
       </div>
       

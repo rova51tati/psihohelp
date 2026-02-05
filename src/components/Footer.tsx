@@ -12,27 +12,29 @@ const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
-          <div className="md:col-span-2">
-            <a href="/" className="flex items-center gap-3 mb-4">
-              <img src={logoEva} alt="EVA Logo" className="h-12 w-auto" />
-              <span className="font-display text-2xl font-semibold text-background tracking-wide">EVA</span>
-              <span className="font-display text-lg text-primary">Psihologie</span>
-            </a>
-            <p className="font-body text-background/60 leading-relaxed max-w-sm mb-6">
-              Un spațiu sigur pentru vindecare, creștere personală și descoperirea 
-              resurselor tale interioare.
-            </p>
-            {/* Social */}
-            <div className="flex gap-4">
-              <a href="https://www.facebook.com/profile.php?id=61566326768824" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="Facebook">
-                <Facebook className="w-5 h-5" />
+          <div className="md:col-span-2 flex items-start gap-4">
+            <img src={logoEva} alt="EVA Logo" className="h-24 w-auto flex-shrink-0" />
+            <div>
+              <a href="/" className="flex items-center gap-2 mb-2">
+                <span className="font-display text-2xl font-semibold text-background tracking-wide">EVA</span>
+                <span className="font-display text-lg text-primary">Psihologie</span>
               </a>
-              <a href="https://www.instagram.com/scpp.eva/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="Instagram">
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a href="https://www.tiktok.com/@scpp.eva" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="TikTok">
-                <TikTokIcon className="w-5 h-5" />
-              </a>
+              <p className="font-body text-background/60 leading-relaxed max-w-sm mb-4">
+                Un spațiu sigur pentru vindecare, creștere personală și descoperirea 
+                resurselor tale interioare.
+              </p>
+              {/* Social */}
+              <div className="flex gap-4">
+                <a href="https://www.facebook.com/profile.php?id=61566326768824" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="Facebook">
+                  <Facebook className="w-5 h-5" />
+                </a>
+                <a href="https://www.instagram.com/scpp.eva/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="Instagram">
+                  <Instagram className="w-5 h-5" />
+                </a>
+                <a href="https://www.tiktok.com/@scpp.eva" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="TikTok">
+                  <TikTokIcon className="w-5 h-5" />
+                </a>
+              </div>
             </div>
           </div>
 
