@@ -2,6 +2,7 @@ import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import logoEva from "@/assets/logo-eva.png";
 
 const contactInfo = [
   {
@@ -29,8 +30,17 @@ const contactInfo = [
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-24">
-      <div className="container mx-auto px-6">
+    <section id="contact" className="py-24 relative overflow-hidden">
+      {/* Background Logo */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <img 
+          src={logoEva} 
+          alt="" 
+          className="w-[600px] md:w-[800px] opacity-[0.03]"
+        />
+      </div>
+      
+      <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16">
           {/* Left Side - Info */}
           <div>
