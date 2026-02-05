@@ -1,6 +1,7 @@
 import { CheckCircle2, ChevronDown } from "lucide-react";
 import deniseImage from "@/assets/denise-portrait.jpeg";
 import vasileImage from "@/assets/vasile-portrait.jpeg";
+import logoEva from "@/assets/logo-eva.png";
 import {
   Collapsible,
   CollapsibleContent,
@@ -55,6 +56,11 @@ const About = () => {
 
   return <section id="despre" className="py-24">
       <div className="container mx-auto px-6">
+        {/* Logo */}
+        <div className="flex justify-center mb-8">
+          <img src={logoEva} alt="EVA Logo" className="h-24 md:h-32" />
+        </div>
+
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4">
