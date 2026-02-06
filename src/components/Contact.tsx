@@ -32,18 +32,20 @@ const Contact = () => {
   return (
     <section id="contact" className="py-24 relative overflow-hidden">
       {/* Background Logo */}
-      <div className="absolute inset-0 flex items-center justify-center lg:justify-start lg:items-center pointer-events-none">
-        <img 
-          src={logoEva} 
-          alt="" 
-          className="w-[400px] md:w-[500px] lg:w-[700px] lg:ml-[5%] lg:translate-x-0 opacity-[0.03]"
-        />
-      </div>
+      {/* Background logo is now inside the contact info column */}
       
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16">
           {/* Left Side - Info */}
-          <div>
+          <div className="relative">
+            {/* Background Logo - centered in contact info */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <img 
+                src={logoEva} 
+                alt="" 
+                className="w-[300px] md:w-[400px] opacity-[0.05]"
+              />
+            </div>
             <p className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4">
               Contact
             </p>
