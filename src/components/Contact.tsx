@@ -39,11 +39,11 @@ const Contact = () => {
           {/* Left Side - Info */}
           <div className="relative overflow-hidden">
             {/* Background Logo - centered in contact info */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <img 
                 src={logoEva} 
                 alt="" 
-                className="w-full max-w-full opacity-[0.05]"
+                className="w-[80%] max-h-[90%] object-contain opacity-[0.05]"
               />
             </div>
             <p className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4">
