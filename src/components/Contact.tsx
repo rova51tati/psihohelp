@@ -43,7 +43,7 @@ const Contact = () => {
               <img 
                 src={logoEva} 
                 alt="" 
-                className="w-[300px] md:w-[400px] opacity-[0.05]"
+                className="w-full max-w-full opacity-[0.05]"
               />
             </div>
             <p className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4">
