@@ -37,9 +37,9 @@ const Contact = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16">
           {/* Left Side - Info */}
-          <div className="relative">
+          <div className="relative overflow-hidden">
             {/* Background Logo - centered in contact info */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
               <img 
                 src={logoEva} 
                 alt="" 
