@@ -31,7 +31,7 @@ const Hero = () => {
         }}>
             <Button size="lg" className="font-body group" asChild>
               <a href="#contact">
-                Programează o consultație
+                Rezervă o ședință
                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </a>
             </Button>
