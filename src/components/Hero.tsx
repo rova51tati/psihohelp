@@ -30,7 +30,7 @@ const Hero = () => {
           animationDelay: "0.3s"
         }}>
             <Button size="lg" className="font-body group" asChild>
-              <a href="#contact">
+              <a href="/rezervare">
                 Rezervă o ședință
                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </a>

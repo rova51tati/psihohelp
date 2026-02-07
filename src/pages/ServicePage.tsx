@@ -145,7 +145,7 @@ const ServicePage = () => {
 
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" className="font-body" asChild>
-                  <a href="/#contact">
+                  <a href={`/rezervare?serviciu=${slug}`}>
                     Rezervă o ședință
                   </a>
                 </Button>

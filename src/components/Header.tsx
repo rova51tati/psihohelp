@@ -35,7 +35,7 @@ const Header = () => {
           {/* CTA Button */}
           <div className="hidden md:block">
             <Button variant="default" size="default" className="font-body" asChild>
-              <a href="/#contact">Rezervă o ședință</a>
+              <a href="/rezervare">Rezervă o ședință</a>
             </Button>
           </div>
 
@@ -52,7 +52,7 @@ const Header = () => {
                   {item.label}
                 </a>)}
               <Button variant="default" className="mt-4 font-body" asChild>
-                <a href="/#contact">Rezervă o ședință</a>
+                <a href="/rezervare">Rezervă o ședință</a>
               </Button>
             </nav>
           </div>}
