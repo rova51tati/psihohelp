@@ -1,12 +1,14 @@
 import { useState, useMemo } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { format, addDays, startOfWeek, isWeekend, isBefore, startOfDay, isToday } from "date-fns";
+import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { format, addDays, startOfWeek, isBefore, startOfDay, isToday } from "date-fns";
 import { ro } from "date-fns/locale";
 import { ChevronLeft, ChevronRight, Clock, Calendar as CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -19,6 +21,7 @@ import {
   generateTimeSlots,
   getSlotEnd,
   getMockBookedSlots,
+  psychologists,
 } from "@/data/services";
 
 const BookingPage = () => {
@@ -26,20 +29,18 @@ const BookingPage = () => {
   const [searchParams] = useSearchParams();
   const initialService = searchParams.get("serviciu") || bookableServices[0].slug;
 
+  const [selectedPsychologist, setSelectedPsychologist] = useState(psychologists[0].id);
   const [selectedService, setSelectedService] = useState(initialService);
-  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [sessionType, setSessionType] = useState<"fizica" | "online">("fizica");
   const [weekStart, setWeekStart] = useState(() => {
     const now = new Date();
     const ws = startOfWeek(now, { weekStartsOn: 1 });
-    // If we're on weekend, jump to next week
     return isBefore(addDays(ws, 4), now) ? addDays(ws, 7) : ws;
   });
 
-  const bookedSlots = useMemo(() => getMockBookedSlots(), []);
+  const bookedSlots = useMemo(() => getMockBookedSlots(selectedPsychologist), [selectedPsychologist]);
   const timeSlots = useMemo(() => generateTimeSlots(), []);
-  const service = bookableServices.find((s) => s.slug === selectedService)!;
 
-  // Generate weekdays for current week view
   const weekDays = useMemo(() => {
     const days: Date[] = [];
     for (let i = 0; i < 5; i++) {
@@ -67,7 +68,7 @@ const BookingPage = () => {
   const handleSlotClick = (date: Date, time: string) => {
     const dateStr = format(date, "yyyy-MM-dd");
     navigate(
-      `/rezervare/confirmare?serviciu=${selectedService}&data=${dateStr}&ora=${time}`
+      `/rezervare/confirmare?serviciu=${selectedService}&data=${dateStr}&ora=${time}&psiholog=${selectedPsychologist}&tip=${sessionType}`
     );
   };
 
@@ -81,13 +82,48 @@ const BookingPage = () => {
             <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-foreground mb-3">
               Rezervă o ședință
             </h1>
-            <p className="font-body text-muted-foreground text-lg max-w-2xl mx-auto">
+            <p className="font-body text-muted-foreground text-lg max-w-2xl mx-auto mb-2">
               Alege serviciul dorit, data și ora care ți se potrivesc
+            </p>
+            <p className="font-body text-muted-foreground text-base max-w-2xl mx-auto">
+              Pentru rezervarea unei discuții gratuite de 50 minute, vă rugăm să completați formularul din pagina de{" "}
+              <Link to="/#contact" className="text-primary underline hover:text-primary/80 font-medium">
+                Contact
+              </Link>
+              .
             </p>
           </div>
 
+          {/* Psychologist selector */}
+          <div className="max-w-md mx-auto mb-6">
+            <label className="font-body text-sm text-muted-foreground mb-2 block">
+              Selectează psihologul
+            </label>
+            <RadioGroup
+              value={selectedPsychologist}
+              onValueChange={setSelectedPsychologist}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+            >
+              {psychologists.map((p) => (
+                <Label
+                  key={p.id}
+                  htmlFor={p.id}
+                  className={cn(
+                    "flex items-center gap-3 rounded-xl border-2 p-4 cursor-pointer transition-all font-body",
+                    selectedPsychologist === p.id
+                      ? "border-primary bg-primary/5"
+                      : "border-border hover:border-primary/40"
+                  )}
+                >
+                  <RadioGroupItem value={p.id} id={p.id} />
+                  <span className="font-medium text-foreground text-sm">{p.name}</span>
+                </Label>
+              ))}
+            </RadioGroup>
+          </div>
+
           {/* Service selector */}
-          <div className="max-w-md mx-auto mb-10">
+          <div className="max-w-md mx-auto mb-6">
             <label className="font-body text-sm text-muted-foreground mb-2 block">
               Selectează serviciul
             </label>
@@ -103,6 +139,43 @@ const BookingPage = () => {
                 ))}
               </SelectContent>
             </Select>
+          </div>
+
+          {/* Session type selector */}
+          <div className="max-w-md mx-auto mb-10">
+            <label className="font-body text-sm text-muted-foreground mb-2 block">
+              Tipul ședinței
+            </label>
+            <RadioGroup
+              value={sessionType}
+              onValueChange={(v) => setSessionType(v as "fizica" | "online")}
+              className="grid grid-cols-2 gap-3"
+            >
+              <Label
+                htmlFor="session-fizica"
+                className={cn(
+                  "flex items-center gap-3 rounded-xl border-2 p-4 cursor-pointer transition-all font-body",
+                  sessionType === "fizica"
+                    ? "border-primary bg-primary/5"
+                    : "border-border hover:border-primary/40"
+                )}
+              >
+                <RadioGroupItem value="fizica" id="session-fizica" />
+                <span className="font-medium text-foreground text-sm">Ședință fizică</span>
+              </Label>
+              <Label
+                htmlFor="session-online"
+                className={cn(
+                  "flex items-center gap-3 rounded-xl border-2 p-4 cursor-pointer transition-all font-body",
+                  sessionType === "online"
+                    ? "border-primary bg-primary/5"
+                    : "border-border hover:border-primary/40"
+                )}
+              >
+                <RadioGroupItem value="online" id="session-online" />
+                <span className="font-medium text-foreground text-sm">Ședință online</span>
+              </Label>
+            </RadioGroup>
           </div>
 
           {/* Week navigation */}
@@ -142,7 +215,7 @@ const BookingPage = () => {
             <div className="min-w-[640px]">
               {/* Day headers */}
               <div className="grid grid-cols-[80px_repeat(5,1fr)] gap-1 mb-2">
-                <div /> {/* empty corner */}
+                <div />
                 {weekDays.map((day) => (
                   <div
                     key={day.toISOString()}

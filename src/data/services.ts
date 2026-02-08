@@ -5,6 +5,16 @@ export interface ServiceInfo {
   duration: number; // minutes
 }
 
+export interface PsychologistInfo {
+  id: string;
+  name: string;
+}
+
+export const psychologists: PsychologistInfo[] = [
+  { id: "voica-denise", name: "Psiholog Voica Denise" },
+  { id: "ciorean-vasile", name: "Psiholog Ciorean Vasile" },
+];
+
 export const bookableServices: ServiceInfo[] = [
   { slug: "psihologie-clinica", title: "Psihologie clinică", price: 250, duration: 50 },
   { slug: "consiliere-1-la-1", title: "Consiliere 1 la 1", price: 200, duration: 50 },
@@ -32,29 +42,29 @@ export function getSlotEnd(startTime: string): string {
   return `${endH.toString().padStart(2, "0")}:${endM.toString().padStart(2, "0")}`;
 }
 
-// Mock booked slots (for demo purposes)
-export function getMockBookedSlots(): Record<string, string[]> {
+// Mock booked slots per psychologist (for demo purposes)
+export function getMockBookedSlots(psychologistId: string): Record<string, string[]> {
   // Format: { "YYYY-MM-DD": ["09:00", "14:00"] }
   const today = new Date();
   const result: Record<string, string[]> = {};
+  // Use psychologist id as seed for different patterns
+  const seed = psychologistId === "voica-denise" ? 3 : 7;
 
-  // Add some mock bookings for the next 2 weeks
   for (let i = 1; i <= 14; i++) {
     const date = new Date(today);
     date.setDate(date.getDate() + i);
     const day = date.getDay();
-    if (day === 0 || day === 6) continue; // skip weekends
+    if (day === 0 || day === 6) continue;
 
     const key = date.toISOString().split("T")[0];
-    // Randomly book 2-4 slots per day
     const allSlots = generateTimeSlots();
     const booked: string[] = [];
-    const count = 2 + Math.floor(Math.random() * 3);
+    const count = 2 + ((i * seed) % 3);
     const usedIndices = new Set<number>();
     for (let j = 0; j < count; j++) {
       let idx: number;
       do {
-        idx = Math.floor(Math.random() * allSlots.length);
+        idx = ((i * seed + j * 5) % allSlots.length);
       } while (usedIndices.has(idx));
       usedIndices.add(idx);
       booked.push(allSlots[idx]);
