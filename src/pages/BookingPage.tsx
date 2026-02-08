@@ -27,19 +27,20 @@ import {
 const BookingPage = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const initialService = searchParams.get("serviciu") || bookableServices[0].slug;
+  const initialService = searchParams.get("serviciu") || "";
 
-  const [selectedPsychologist, setSelectedPsychologist] = useState(psychologists[0].id);
+  const [selectedPsychologist, setSelectedPsychologist] = useState("");
   const [selectedService, setSelectedService] = useState(initialService);
-  const [sessionType, setSessionType] = useState<"fizica" | "online">("fizica");
+  const [sessionType, setSessionType] = useState<"fizica" | "online" | "">("");
   const [weekStart, setWeekStart] = useState(() => {
     const now = new Date();
     const ws = startOfWeek(now, { weekStartsOn: 1 });
     return isBefore(addDays(ws, 4), now) ? addDays(ws, 7) : ws;
   });
 
-  const bookedSlots = useMemo(() => getMockBookedSlots(selectedPsychologist), [selectedPsychologist]);
+  const bookedSlots = useMemo(() => selectedPsychologist ? getMockBookedSlots(selectedPsychologist) : {}, [selectedPsychologist]);
   const timeSlots = useMemo(() => generateTimeSlots(), []);
+  const allSelected = selectedPsychologist && selectedService && sessionType;
 
   const weekDays = useMemo(() => {
     const days: Date[] = [];
@@ -129,7 +130,7 @@ const BookingPage = () => {
             </label>
             <Select value={selectedService} onValueChange={setSelectedService}>
               <SelectTrigger className="font-body">
-                <SelectValue />
+                <SelectValue placeholder="Alege un serviciu" />
               </SelectTrigger>
               <SelectContent>
                 {bookableServices.map((s) => (
@@ -178,97 +179,94 @@ const BookingPage = () => {
             </RadioGroup>
           </div>
 
-          {/* Week navigation */}
-          <div className="flex items-center justify-between max-w-5xl mx-auto mb-6">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={handlePrevWeek}
-              disabled={!canGoPrev}
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </Button>
-            <div className="flex items-center gap-2 text-foreground font-body font-medium">
-              <CalendarIcon className="h-4 w-4 text-primary" />
-              {format(weekDays[0], "d MMM", { locale: ro })} —{" "}
-              {format(weekDays[4], "d MMM yyyy", { locale: ro })}
-            </div>
-            <Button variant="ghost" size="icon" onClick={handleNextWeek}>
-              <ChevronRight className="h-5 w-5" />
-            </Button>
-          </div>
-
-          {/* Legend */}
-          <div className="flex items-center justify-center gap-6 mb-6 font-body text-sm">
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 rounded bg-primary/10 border border-primary/30" />
-              <span className="text-muted-foreground">Disponibil</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 rounded bg-muted border border-border" />
-              <span className="text-muted-foreground">Ocupat</span>
-            </div>
-          </div>
-
-          {/* Calendar grid */}
-          <div className="max-w-5xl mx-auto overflow-x-auto">
-            <div className="min-w-[640px]">
-              {/* Day headers */}
-              <div className="grid grid-cols-[80px_repeat(5,1fr)] gap-1 mb-2">
-                <div />
-                {weekDays.map((day) => (
-                  <div
-                    key={day.toISOString()}
-                    className={cn(
-                      "text-center py-3 rounded-lg font-body",
-                      isToday(day)
-                        ? "bg-primary/10 text-primary font-semibold"
-                        : "text-foreground"
-                    )}
-                  >
-                    <div className="text-xs uppercase tracking-wider text-muted-foreground">
-                      {format(day, "EEE", { locale: ro })}
-                    </div>
-                    <div className="text-lg font-medium">{format(day, "d")}</div>
-                  </div>
-                ))}
+          {/* Calendar section - only shown when all options are selected */}
+          {allSelected ? (
+            <>
+              {/* Week navigation */}
+              <div className="flex items-center justify-between max-w-5xl mx-auto mb-6">
+                <Button variant="ghost" size="icon" onClick={handlePrevWeek} disabled={!canGoPrev}>
+                  <ChevronLeft className="h-5 w-5" />
+                </Button>
+                <div className="flex items-center gap-2 text-foreground font-body font-medium">
+                  <CalendarIcon className="h-4 w-4 text-primary" />
+                  {format(weekDays[0], "d MMM", { locale: ro })} —{" "}
+                  {format(weekDays[4], "d MMM yyyy", { locale: ro })}
+                </div>
+                <Button variant="ghost" size="icon" onClick={handleNextWeek}>
+                  <ChevronRight className="h-5 w-5" />
+                </Button>
               </div>
 
-              {/* Time slots */}
-              {timeSlots.map((time) => (
-                <div
-                  key={time}
-                  className="grid grid-cols-[80px_repeat(5,1fr)] gap-1 mb-1"
-                >
-                  <div className="flex items-center justify-end pr-3 font-body text-xs text-muted-foreground">
-                    <Clock className="h-3 w-3 mr-1" />
-                    {time}
-                  </div>
-                  {weekDays.map((day) => {
-                    const booked = isSlotBooked(day, time);
-                    const past = isSlotPast(day, time);
-                    const disabled = booked || past;
+              {/* Legend */}
+              <div className="flex items-center justify-center gap-6 mb-6 font-body text-sm">
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded bg-primary/10 border border-primary/30" />
+                  <span className="text-muted-foreground">Disponibil</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded bg-muted border border-border" />
+                  <span className="text-muted-foreground">Ocupat</span>
+                </div>
+              </div>
 
-                    return (
-                      <button
-                        key={`${day.toISOString()}-${time}`}
-                        disabled={disabled}
-                        onClick={() => handleSlotClick(day, time)}
+              {/* Calendar grid */}
+              <div className="max-w-5xl mx-auto overflow-x-auto">
+                <div className="min-w-[640px]">
+                  <div className="grid grid-cols-[80px_repeat(5,1fr)] gap-1 mb-2">
+                    <div />
+                    {weekDays.map((day) => (
+                      <div
+                        key={day.toISOString()}
                         className={cn(
-                          "h-11 rounded-md text-xs font-body transition-all duration-200",
-                          disabled
-                            ? "bg-muted/50 text-muted-foreground/40 cursor-not-allowed border border-border/50"
-                            : "bg-primary/5 border border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground hover:shadow-md cursor-pointer"
+                          "text-center py-3 rounded-lg font-body",
+                          isToday(day) ? "bg-primary/10 text-primary font-semibold" : "text-foreground"
                         )}
                       >
-                        {booked ? "Ocupat" : past ? "—" : `${time} - ${getSlotEnd(time)}`}
-                      </button>
-                    );
-                  })}
+                        <div className="text-xs uppercase tracking-wider text-muted-foreground">
+                          {format(day, "EEE", { locale: ro })}
+                        </div>
+                        <div className="text-lg font-medium">{format(day, "d")}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {timeSlots.map((time) => (
+                    <div key={time} className="grid grid-cols-[80px_repeat(5,1fr)] gap-1 mb-1">
+                      <div className="flex items-center justify-end pr-3 font-body text-xs text-muted-foreground">
+                        <Clock className="h-3 w-3 mr-1" />
+                        {time}
+                      </div>
+                      {weekDays.map((day) => {
+                        const booked = isSlotBooked(day, time);
+                        const past = isSlotPast(day, time);
+                        const disabled = booked || past;
+                        return (
+                          <button
+                            key={`${day.toISOString()}-${time}`}
+                            disabled={disabled}
+                            onClick={() => handleSlotClick(day, time)}
+                            className={cn(
+                              "h-11 rounded-md text-xs font-body transition-all duration-200",
+                              disabled
+                                ? "bg-muted/50 text-muted-foreground/40 cursor-not-allowed border border-border/50"
+                                : "bg-primary/5 border border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground hover:shadow-md cursor-pointer"
+                            )}
+                          >
+                            {booked ? "Ocupat" : past ? "—" : `${time} - ${getSlotEnd(time)}`}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+            </>
+          ) : (
+            <div className="text-center py-16 font-body text-muted-foreground">
+              <CalendarIcon className="h-12 w-12 mx-auto mb-4 text-muted-foreground/40" />
+              <p className="text-lg">Selectează psihologul, serviciul și tipul ședinței pentru a vedea calendarul disponibil.</p>
             </div>
-          </div>
+          )}
         </div>
       </main>
       <Footer />
