@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/form";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { bookableServices, getSlotEnd } from "@/data/services";
+import { bookableServices, getSlotEnd, psychologists } from "@/data/services";
 import { toast } from "@/hooks/use-toast";
 
 const confirmationSchema = z.object({
@@ -53,6 +53,10 @@ const BookingConfirmation = () => {
   const serviceSlug = searchParams.get("serviciu") || "";
   const dateStr = searchParams.get("data") || "";
   const timeStr = searchParams.get("ora") || "";
+  const psychologistId = searchParams.get("psiholog") || "";
+  const sessionType = searchParams.get("tip") || "fizica";
+
+  const psychologist = psychologists.find((p) => p.id === psychologistId);
 
   const service = useMemo(
     () => bookableServices.find((s) => s.slug === serviceSlug),
@@ -136,11 +140,29 @@ const BookingConfirmation = () => {
               Detalii ședință
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-body text-sm">
+              {psychologist && (
+                <div className="flex items-center gap-3">
+                  <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
+                  <div>
+                    <p className="text-muted-foreground">Psiholog</p>
+                    <p className="font-medium text-foreground">{psychologist.name}</p>
+                  </div>
+                </div>
+              )}
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
                 <div>
                   <p className="text-muted-foreground">Serviciu</p>
                   <p className="font-medium text-foreground">{service.title}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
+                <div>
+                  <p className="text-muted-foreground">Tip ședință</p>
+                  <p className="font-medium text-foreground">
+                    {sessionType === "online" ? "Ședință online" : "Ședință fizică"}
+                  </p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
