@@ -86,7 +86,7 @@ const BookingPage = () => {
               Alege serviciul dorit, data și ora care ți se potrivesc
             </p>
             <p className="font-body text-muted-foreground text-base max-w-2xl mx-auto">
-              Pentru rezervarea unei discuții gratuite de 50 minute, vă rugăm să completați formularul din pagina de{" "}
+              Pentru rezervarea unei discuții gratuite de 50 minute — Prima Ședință, vă rugăm să completați formularul din pagina de{" "}
               <Link to="/#contact" className="text-primary underline hover:text-primary/80 font-medium">
                 Contact
               </Link>
