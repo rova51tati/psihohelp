@@ -20,9 +20,9 @@ import {
   bookableServices,
   generateTimeSlots,
   getSlotEnd,
-  getMockBookedSlots,
   psychologists,
 } from "@/data/services";
+import { getBookedSlotsForPsychologist } from "@/lib/bookings-store";
 
 const BookingPage = () => {
   const navigate = useNavigate();
@@ -38,7 +38,7 @@ const BookingPage = () => {
     return isBefore(addDays(ws, 4), now) ? addDays(ws, 7) : ws;
   });
 
-  const bookedSlots = useMemo(() => selectedPsychologist ? getMockBookedSlots(selectedPsychologist) : {}, [selectedPsychologist]);
+  const bookedSlots = useMemo(() => selectedPsychologist ? getBookedSlotsForPsychologist(selectedPsychologist) : {}, [selectedPsychologist]);
   const timeSlots = useMemo(() => generateTimeSlots(), []);
   const allSelected = selectedPsychologist && selectedService && sessionType;
 

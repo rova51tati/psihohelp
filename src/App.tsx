@@ -8,6 +8,7 @@ import NotFound from "./pages/NotFound";
 import ServicePage from "./pages/ServicePage";
 import BookingPage from "./pages/BookingPage";
 import BookingConfirmation from "./pages/BookingConfirmation";
+import AdminPage from "./pages/AdminPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsConditions from "./pages/TermsConditions";
 
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/servicii/:slug" element={<ServicePage />} />
           <Route path="/rezervare" element={<BookingPage />} />
           <Route path="/rezervare/confirmare" element={<BookingConfirmation />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="/politica-confidentialitate" element={<PrivacyPolicy />} />
           <Route path="/termeni-si-conditii" element={<TermsConditions />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
