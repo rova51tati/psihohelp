@@ -11,6 +11,8 @@ import BookingConfirmation from "./pages/BookingConfirmation";
 import AdminPage from "./pages/AdminPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsConditions from "./pages/TermsConditions";
+import TestsPage from "./pages/TestsPage";
+import QidsTestPage from "./pages/QidsTestPage";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +30,8 @@ const App = () => (
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/politica-confidentialitate" element={<PrivacyPolicy />} />
           <Route path="/termeni-si-conditii" element={<TermsConditions />} />
+          <Route path="/teste" element={<TestsPage />} />
+          <Route path="/teste/qids-sr16" element={<QidsTestPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
