@@ -8,6 +8,9 @@ const navItems = [{
   label: "Servicii",
   href: "/#servicii"
 }, {
+  label: "Teste Psihologice",
+  href: "/teste"
+}, {
   label: "Despre Noi",
   href: "/#despre"
 }, {
