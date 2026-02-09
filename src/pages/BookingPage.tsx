@@ -205,7 +205,7 @@ const BookingPage = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-4 h-4 rounded bg-muted border border-border" />
-                  <span className="text-muted-foreground">Ocupat</span>
+                  <span className="text-muted-foreground">Rezervat</span>
                 </div>
               </div>
 
@@ -252,7 +252,7 @@ const BookingPage = () => {
                                 : "bg-primary/5 border border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground hover:shadow-md cursor-pointer"
                             )}
                           >
-                            {booked ? "Ocupat" : past ? "—" : `${time} - ${getSlotEnd(time)}`}
+                            {booked ? "Rezervat" : past ? "—" : `${time} - ${getSlotEnd(time)}`}
                           </button>
                         );
                       })}
