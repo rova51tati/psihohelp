@@ -143,7 +143,7 @@ const QidsTestPage = () => {
             </>
           )}
 
-          {(step === "email" || step === "sent") && (
+          {step === "email" && (
             <div className="space-y-6 animate-fade-up">
               <div className="rounded-xl border border-border bg-card p-6 md:p-8">
                 <p className="font-body text-sm text-primary leading-relaxed mb-6">
@@ -161,7 +161,6 @@ const QidsTestPage = () => {
                       placeholder="adresa@email.com"
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
-                      disabled={step === "sent"}
                     />
                   </div>
 
@@ -180,21 +179,45 @@ const QidsTestPage = () => {
                     <Button
                       variant="default"
                       onClick={handleSendEmail}
-                      disabled={!isValidEmail || step === "sent"}
+                      disabled={!isValidEmail}
                       className="flex-1"
                     >
                       Trimite-mi rezultatele
                     </Button>
                   </div>
                 </div>
+              </div>
 
-                {step === "sent" && (
-                  <div className="mt-6 rounded-lg bg-primary/10 border border-primary/30 p-4 text-center">
-                    <p className="font-body text-sm text-primary leading-relaxed">
-                      Rezultatele au fost trimise la <strong>{clientEmail}</strong>. Asigură-te că verifici și folderul de spam dacă nu vezi emailul în câteva minute.
-                    </p>
+              <div className="text-center">
+                <p className="font-body text-xs text-muted-foreground leading-relaxed italic">
+                  Acest test este destinat exclusiv scopului informativ și educațional. Rezultatele nu constituie un diagnostic psihologic și nu înlocuiesc o consultație sau evaluare realizată de către un specialist în sănătate mentală (psiholog, psihoterapeut sau psihiatru).
+                </p>
+              </div>
+            </div>
+          )}
+
+          {step === "sent" && (
+            <div className="space-y-6 animate-fade-up">
+              <div className="rounded-xl border border-border bg-card p-6 md:p-8 text-center">
+                <div className="flex justify-center mb-4">
+                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center animate-scale-in">
+                    <CheckCircle2 className="w-8 h-8 text-primary animate-fade-in" />
                   </div>
-                )}
+                </div>
+
+                <p className="font-body text-sm text-primary leading-relaxed mb-4">
+                  Rezultatele au fost trimise la <strong>{clientEmail}</strong>.<br />
+                  Asigură-te că verifici și folderul de spam dacă nu vezi emailul în câteva minute.
+                </p>
+
+                <p className="font-body text-sm text-primary/70 italic leading-relaxed mb-6">
+                  Datele tale vor fi păstrate doar de cabinetul EVA Psihologie – 100% Confidențial, fără spam.
+                </p>
+
+                <Button variant="outline" onClick={handleReset} className="gap-2">
+                  <RotateCcw className="w-4 h-4" />
+                  Reia testul
+                </Button>
               </div>
 
               <div className="text-center">
