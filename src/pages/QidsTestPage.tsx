@@ -33,21 +33,17 @@ const QidsTestPage = () => {
 
   const handleSendEmail = () => {
     const result = calculateQidsScore(answers);
-    const subject = encodeURIComponent(`Rezultat QIDS-SR16 – ${clientEmail}`);
+    const subject = encodeURIComponent(`Rezultat QIDS-SR16`);
     const body = encodeURIComponent(
       `Rezultat QIDS-SR16\n` +
-        `────────────────────\n` +
-        `Email client: ${clientEmail}\n\n` +
+        `────────────────────\n\n` +
         `Scor total: ${result.total}/27\n` +
         `Evaluare: ${result.severity}\n\n` +
-        `Detalii scoruri:\n` +
-        `• Somn: ${result.sleepScore}\n` +
-        `• Tristețe: ${result.sadnessScore}\n` +
-        `• Greutate/Apetit: ${result.weightScore}\n` +
-        `• Cognitiv (concentrare, imagine de sine, gânduri, interes, energie): ${result.cognitiveScore}\n` +
-        `• Modificări psihomotorii: ${result.psychomotorScore}\n`
+        `Acest rezultat este orientativ și nu înlocuiește consultul cu un profesionist.\n` +
+        `Pentru o evaluare completă, vă recomandăm să programați o consultație.\n`
     );
-    window.open(`mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`, "_self");
+    const cc = encodeURIComponent(ADMIN_EMAIL);
+    window.open(`mailto:${clientEmail}?cc=${cc}&subject=${subject}&body=${body}`, "_self");
     setStep("sent");
   };
 
