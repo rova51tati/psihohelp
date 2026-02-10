@@ -3,16 +3,20 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, ArrowRight, Send, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Send, RotateCcw, CheckCircle2 } from "lucide-react";
 import { qidsQuestions, calculateQidsScore } from "@/data/qids-test";
 import { cn } from "@/lib/utils";
 
+const ADMIN_EMAIL = "contact@evapsihologie.ro";
+
 const QidsTestPage = () => {
   const [answers, setAnswers] = useState<Record<number, number>>({});
-  const [showResults, setShowResults] = useState(false);
+  const [step, setStep] = useState<"test" | "email" | "sent">("test");
+  const [clientEmail, setClientEmail] = useState("");
 
   const answeredCount = Object.keys(answers).length;
   const allAnswered = answeredCount === 16;
@@ -22,14 +26,18 @@ const QidsTestPage = () => {
     setAnswers((prev) => ({ ...prev, [questionId]: optionIndex }));
   };
 
-  const result = showResults ? calculateQidsScore(answers) : null;
+  const handleSubmitTest = () => {
+    setStep("email");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const handleSendEmail = () => {
-    if (!result) return;
-    const subject = encodeURIComponent("Rezultat QIDS-SR16");
+    const result = calculateQidsScore(answers);
+    const subject = encodeURIComponent(`Rezultat QIDS-SR16 – ${clientEmail}`);
     const body = encodeURIComponent(
       `Rezultat QIDS-SR16\n` +
         `────────────────────\n` +
+        `Email client: ${clientEmail}\n\n` +
         `Scor total: ${result.total}/27\n` +
         `Evaluare: ${result.severity}\n\n` +
         `Detalii scoruri:\n` +
@@ -37,32 +45,26 @@ const QidsTestPage = () => {
         `• Tristețe: ${result.sadnessScore}\n` +
         `• Greutate/Apetit: ${result.weightScore}\n` +
         `• Cognitiv (concentrare, imagine de sine, gânduri, interes, energie): ${result.cognitiveScore}\n` +
-        `• Modificări psihomotorii: ${result.psychomotorScore}\n\n` +
-        `Notă: Acest rezultat este orientativ și nu înlocuiește consultul cu un specialist.`
+        `• Modificări psihomotorii: ${result.psychomotorScore}\n`
     );
-    window.open(`mailto:?subject=${subject}&body=${body}`, "_self");
+    window.open(`mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`, "_self");
+    setStep("sent");
   };
 
   const handleReset = () => {
     setAnswers({});
-    setShowResults(false);
+    setStep("test");
+    setClientEmail("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const getSeverityColor = (severity: string) => {
-    if (severity.includes("ușoară")) return "text-yellow-600";
-    if (severity.includes("moderată")) return "text-orange-600";
-    if (severity.includes("severă") && !severity.includes("foarte")) return "text-red-600";
-    if (severity.includes("foarte")) return "text-red-700";
-    return "text-green-600";
-  };
+  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail.trim());
 
   return (
     <div className="min-h-screen bg-background">
       <Header />
       <main className="pt-32 pb-20">
         <div className="container mx-auto px-6 max-w-2xl">
-          {/* Back link */}
           <Link
             to="/teste"
             className="inline-flex items-center gap-2 font-body text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
@@ -81,18 +83,16 @@ const QidsTestPage = () => {
             Alegeți pentru fiecare întrebare răspunsul care descrie cel mai bine starea dumneavoastră din ultimele 7 zile.
           </p>
 
-          {/* Progress */}
-          <div className="mb-10">
-            <div className="flex justify-between text-xs font-body text-muted-foreground mb-2">
-              <span>{answeredCount} din 16 întrebări</span>
-              <span>{Math.round(progress)}%</span>
-            </div>
-            <Progress value={progress} className="h-2" />
-          </div>
-
-          {!showResults ? (
+          {step === "test" && (
             <>
-              {/* Questions */}
+              <div className="mb-10">
+                <div className="flex justify-between text-xs font-body text-muted-foreground mb-2">
+                  <span>{answeredCount} din 16 întrebări</span>
+                  <span>{Math.round(progress)}%</span>
+                </div>
+                <Progress value={progress} className="h-2" />
+              </div>
+
               <div className="space-y-10">
                 {qidsQuestions.map((q) => (
                   <div
@@ -133,84 +133,80 @@ const QidsTestPage = () => {
                 ))}
               </div>
 
-              {/* Submit */}
               <div className="mt-10 flex justify-center">
                 <Button
                   size="lg"
                   disabled={!allAnswered}
-                  onClick={() => {
-                    setShowResults(true);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
+                  onClick={handleSubmitTest}
                   className="gap-2"
                 >
-                  Vezi rezultatul
+                  Finalizează testul
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </div>
             </>
-          ) : (
-            /* Results */
-            result && (
-              <div className="space-y-8 animate-fade-up">
-                <div className="rounded-xl border border-border bg-card p-6 md:p-8 text-center">
-                  <p className="font-body text-sm text-muted-foreground mb-2">Scorul tău total</p>
-                  <p className="font-display text-5xl font-bold text-foreground mb-1">
-                    {result.total}
-                    <span className="text-lg text-muted-foreground font-normal">/27</span>
-                  </p>
-                  <p className={cn("font-body text-lg font-semibold mt-3", getSeverityColor(result.severity))}>
-                    {result.severity}
-                  </p>
-                </div>
+          )}
 
-                <div className="rounded-xl border border-border bg-card p-6">
-                  <h3 className="font-display text-base font-semibold text-foreground mb-4">
-                    Detalii scoruri
-                  </h3>
-                  <div className="space-y-3 font-body text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Somn (max itemi 1-4)</span>
-                      <span className="font-medium text-foreground">{result.sleepScore}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Tristețe (item 5)</span>
-                      <span className="font-medium text-foreground">{result.sadnessScore}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Greutate/Apetit (max itemi 6-9)</span>
-                      <span className="font-medium text-foreground">{result.weightScore}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Cognitiv (suma itemi 10-14)</span>
-                      <span className="font-medium text-foreground">{result.cognitiveScore}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Psihomotor (max itemi 15-16)</span>
-                      <span className="font-medium text-foreground">{result.psychomotorScore}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-border bg-muted/30 p-5">
-                  <p className="font-body text-xs text-muted-foreground leading-relaxed">
-                    <strong>Notă:</strong> Acest rezultat este orientativ și nu înlocuiește consultul cu un specialist. 
-                    Dacă rezultatele indică simptome de depresie, vă recomandăm să consultați un psiholog sau un psihiatru.
-                  </p>
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                  <Button onClick={handleSendEmail} className="gap-2">
+          {step === "email" && (
+            <div className="space-y-6 animate-fade-up">
+              <div className="rounded-xl border border-border bg-card p-6 md:p-8 text-center">
+                <CheckCircle2 className="w-12 h-12 text-primary mx-auto mb-4" />
+                <h2 className="font-display text-xl font-semibold text-foreground mb-2">
+                  Test finalizat!
+                </h2>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed mb-6">
+                  Introduceți adresa de email pentru a primi rezultatele evaluate de un specialist.
+                </p>
+                <div className="max-w-sm mx-auto space-y-4">
+                  <Input
+                    type="email"
+                    placeholder="adresa@email.com"
+                    value={clientEmail}
+                    onChange={(e) => setClientEmail(e.target.value)}
+                    className="text-center"
+                  />
+                  <Button
+                    onClick={handleSendEmail}
+                    disabled={!isValidEmail}
+                    className="w-full gap-2"
+                  >
                     <Send className="w-4 h-4" />
-                    Trimite rezultatul pe email
-                  </Button>
-                  <Button variant="outline" onClick={handleReset} className="gap-2">
-                    <RotateCcw className="w-4 h-4" />
-                    Repetă testul
+                    Trimite rezultatele
                   </Button>
                 </div>
               </div>
-            )
+
+              <div className="rounded-xl border border-border bg-muted/30 p-5">
+                <p className="font-body text-xs text-muted-foreground leading-relaxed">
+                  <strong>Notă:</strong> Rezultatele vor fi analizate de un specialist și vă vor fi comunicate pe adresa de email introdusă.
+                  Acest test este orientativ și nu înlocuiește consultul cu un profesionist.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {step === "sent" && (
+            <div className="space-y-6 animate-fade-up">
+              <div className="rounded-xl border border-border bg-card p-6 md:p-8 text-center">
+                <CheckCircle2 className="w-12 h-12 text-primary mx-auto mb-4" />
+                <h2 className="font-display text-xl font-semibold text-foreground mb-2">
+                  Mulțumim!
+                </h2>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                  Rezultatele au fost pregătite pentru trimitere. Vă rugăm să confirmați trimiterea emailului din aplicația dumneavoastră de email.
+                </p>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed mt-2">
+                  Un specialist va analiza rezultatele și vă va contacta pe adresa <strong>{clientEmail}</strong>.
+                </p>
+              </div>
+
+              <div className="flex justify-center">
+                <Button variant="outline" onClick={handleReset} className="gap-2">
+                  <RotateCcw className="w-4 h-4" />
+                  Repetă testul
+                </Button>
+              </div>
+            </div>
           )}
         </div>
       </main>
