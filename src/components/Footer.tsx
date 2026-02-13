@@ -45,10 +45,10 @@ const Footer = () => {
             </h4>
             <ul className="space-y-3">
               {[
-                { label: "Acasă", href: "/#acasa" },
-                { label: "Servicii", href: "/#servicii" },
-                { label: "Despre Noi", href: "/#despre" },
-                { label: "Contact", href: "/#contact" }
+                { label: "Acasă", href: "/acasa" },
+                { label: "Servicii", href: "/servicii" },
+                { label: "Despre Noi", href: "/despre" },
+                { label: "Contact", href: "/contact" }
               ].map(item => <li key={item.label}>
                   <a href={item.href} className="font-body text-background/60 hover:text-primary transition-colors">
                     {item.label}
@@ -69,7 +69,7 @@ const Footer = () => {
                 { label: "Ateliere de dezvoltare personală", href: "/servicii/ateliere-dezvoltare-personala" },
                 { label: "Grupuri Suport Adulți", href: "/servicii/grupuri-suport-adulti" },
                 { label: "Consiliere în dependențe", href: "/servicii/consiliere-dependente" },
-                { label: "Ședințe Online", href: "/#contact" }
+                { label: "Ședințe Online", href: "/contact" }
               ].map(item => <li key={item.label}>
                   <a href={item.href} className="font-body text-background/60 hover:text-primary transition-colors">
                     {item.label}

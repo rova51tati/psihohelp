@@ -11,12 +11,19 @@ import Footer from "@/components/Footer";
 const Index = () => {
   const location = useLocation();
 
-  // Handle hash navigation (scroll to section when coming from another page)
+  // Map pathname to section id
+  const pathToSection: Record<string, string> = {
+    "/acasa": "acasa",
+    "/servicii": "servicii",
+    "/despre": "despre",
+    "/contact": "contact",
+  };
+
   useEffect(() => {
-    if (location.hash) {
-      // Small delay to ensure the page is fully loaded
+    const sectionId = pathToSection[location.pathname] || (location.hash ? location.hash.slice(1) : null);
+    if (sectionId) {
       setTimeout(() => {
-        const element = document.querySelector(location.hash);
+        const element = document.getElementById(sectionId);
         if (element) {
           element.scrollIntoView({ behavior: "smooth" });
         }

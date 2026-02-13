@@ -3,19 +3,19 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 const navItems = [{
   label: "Acasă",
-  href: "/#acasa"
+  href: "/acasa"
 }, {
   label: "Servicii",
-  href: "/#servicii"
+  href: "/servicii"
 }, {
   label: "Teste Psihologice",
   href: "/teste"
 }, {
   label: "Despre Noi",
-  href: "/#despre"
+  href: "/despre"
 }, {
   label: "Contact",
-  href: "/#contact"
+  href: "/contact"
 }];
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
