@@ -1,12 +1,13 @@
 import { useState, useMemo, useCallback } from "react";
 import { format, addDays, startOfWeek, isBefore, isToday } from "date-fns";
 import { ro } from "date-fns/locale";
-import { ChevronLeft, ChevronRight, Clock, Calendar as CalendarIcon, Lock, Plus, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock, Calendar as CalendarIcon, Lock, Plus, Trash2, Save, DollarSign } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { generateTimeSlots, getSlotEnd, psychologists } from "@/data/services";
 import {
   getBookedSlotsForPsychologist,
@@ -14,6 +15,9 @@ import {
   removeBooking,
 } from "@/lib/bookings-store";
 import { toast } from "@/hooks/use-toast";
+import { useServicePrices } from "@/hooks/use-service-prices";
+import { supabase } from "@/integrations/supabase/client";
+import { useQueryClient } from "@tanstack/react-query";
 
 const ADMIN_PASSWORD = "eva2024";
 
@@ -21,6 +25,7 @@ const AdminPage = () => {
   const [authenticated, setAuthenticated] = useState(false);
   const [password, setPassword] = useState("");
   const [passwordError, setPasswordError] = useState(false);
+  const [storedPassword, setStoredPassword] = useState("");
 
   const [selectedPsychologist, setSelectedPsychologist] = useState(psychologists[0].id);
   const [weekStart, setWeekStart] = useState(() => {
@@ -29,6 +34,12 @@ const AdminPage = () => {
     return isBefore(addDays(ws, 4), now) ? addDays(ws, 7) : ws;
   });
   const [refreshKey, setRefreshKey] = useState(0);
+
+  // Price management state
+  const { data: servicePrices, isLoading: pricesLoading } = useServicePrices();
+  const queryClient = useQueryClient();
+  const [editedPrices, setEditedPrices] = useState<Record<string, number>>({});
+  const [savingPrice, setSavingPrice] = useState<string | null>(null);
 
   const timeSlots = useMemo(() => generateTimeSlots(), []);
 
@@ -74,8 +85,37 @@ const AdminPage = () => {
     if (password === ADMIN_PASSWORD) {
       setAuthenticated(true);
       setPasswordError(false);
+      setStoredPassword(password);
     } else {
       setPasswordError(true);
+    }
+  };
+
+  const handleSavePrice = async (slug: string) => {
+    const newPrice = editedPrices[slug];
+    if (newPrice === undefined) return;
+
+    setSavingPrice(slug);
+    try {
+      const { data, error } = await supabase.functions.invoke("update-service-price", {
+        body: { password: storedPassword, slug, price: newPrice },
+      });
+
+      if (error || !data?.success) {
+        toast({ title: "Eroare", description: data?.error || "Nu s-a putut salva", variant: "destructive" });
+      } else {
+        toast({ title: "Salvat", description: `Prețul a fost actualizat la ${newPrice} RON` });
+        queryClient.invalidateQueries({ queryKey: ["service-prices"] });
+        setEditedPrices((prev) => {
+          const next = { ...prev };
+          delete next[slug];
+          return next;
+        });
+      }
+    } catch {
+      toast({ title: "Eroare", description: "Eroare de rețea", variant: "destructive" });
+    } finally {
+      setSavingPrice(null);
     }
   };
 
@@ -123,130 +163,196 @@ const AdminPage = () => {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="font-display text-3xl font-medium text-foreground">
-              Panou Admin — Programări
+              Panou Admin
             </h1>
-            <p className="font-body text-sm text-muted-foreground mt-1">
-              Click pe un slot pentru a-l adăuga/șterge
-            </p>
           </div>
           <Button variant="outline" onClick={() => setAuthenticated(false)} className="font-body">
             Deconectare
           </Button>
         </div>
 
-        {/* Psychologist selector */}
-        <div className="max-w-md mb-8">
-          <label className="font-body text-sm text-muted-foreground mb-2 block">
-            Psiholog
-          </label>
-          <RadioGroup
-            value={selectedPsychologist}
-            onValueChange={setSelectedPsychologist}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-3"
-          >
-            {psychologists.map((p) => (
-              <Label
-                key={p.id}
-                htmlFor={`admin-${p.id}`}
-                className={cn(
-                  "flex items-center gap-3 rounded-xl border-2 p-4 cursor-pointer transition-all font-body",
-                  selectedPsychologist === p.id
-                    ? "border-primary bg-primary/5"
-                    : "border-border hover:border-primary/40"
-                )}
+        <Tabs defaultValue="programari" className="w-full">
+          <TabsList className="mb-8">
+            <TabsTrigger value="programari" className="font-body">
+              <CalendarIcon className="h-4 w-4 mr-2" />
+              Programări
+            </TabsTrigger>
+            <TabsTrigger value="preturi" className="font-body">
+              <DollarSign className="h-4 w-4 mr-2" />
+              Prețuri Servicii
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Programari Tab */}
+          <TabsContent value="programari">
+            <p className="font-body text-sm text-muted-foreground mb-6">
+              Click pe un slot pentru a-l adăuga/șterge
+            </p>
+
+            {/* Psychologist selector */}
+            <div className="max-w-md mb-8">
+              <label className="font-body text-sm text-muted-foreground mb-2 block">
+                Psiholog
+              </label>
+              <RadioGroup
+                value={selectedPsychologist}
+                onValueChange={setSelectedPsychologist}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3"
               >
-                <RadioGroupItem value={p.id} id={`admin-${p.id}`} />
-                <span className="font-medium text-foreground text-sm">{p.name}</span>
-              </Label>
-            ))}
-          </RadioGroup>
-        </div>
-
-        {/* Week navigation */}
-        <div className="flex items-center justify-between max-w-5xl mb-6">
-          <Button variant="ghost" size="icon" onClick={() => setWeekStart((p) => addDays(p, -7))} disabled={!canGoPrev}>
-            <ChevronLeft className="h-5 w-5" />
-          </Button>
-          <div className="flex items-center gap-2 text-foreground font-body font-medium">
-            <CalendarIcon className="h-4 w-4 text-primary" />
-            {format(weekDays[0], "d MMM", { locale: ro })} —{" "}
-            {format(weekDays[4], "d MMM yyyy", { locale: ro })}
-          </div>
-          <Button variant="ghost" size="icon" onClick={() => setWeekStart((p) => addDays(p, 7))}>
-            <ChevronRight className="h-5 w-5" />
-          </Button>
-        </div>
-
-        {/* Legend */}
-        <div className="flex items-center gap-6 mb-6 font-body text-sm">
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded bg-primary/10 border border-primary/30" />
-            <span className="text-muted-foreground">Disponibil — click pentru a ocupa</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded bg-destructive/20 border border-destructive/40" />
-            <span className="text-muted-foreground">Ocupat — click pentru a elibera</span>
-          </div>
-        </div>
-
-        {/* Calendar grid */}
-        <div className="max-w-5xl overflow-x-auto">
-          <div className="min-w-[640px]">
-            <div className="grid grid-cols-[80px_repeat(5,1fr)] gap-1 mb-2">
-              <div />
-              {weekDays.map((day) => (
-                <div
-                  key={day.toISOString()}
-                  className={cn(
-                    "text-center py-3 rounded-lg font-body",
-                    isToday(day) ? "bg-primary/10 text-primary font-semibold" : "text-foreground"
-                  )}
-                >
-                  <div className="text-xs uppercase tracking-wider text-muted-foreground">
-                    {format(day, "EEE", { locale: ro })}
-                  </div>
-                  <div className="text-lg font-medium">{format(day, "d")}</div>
-                </div>
-              ))}
+                {psychologists.map((p) => (
+                  <Label
+                    key={p.id}
+                    htmlFor={`admin-${p.id}`}
+                    className={cn(
+                      "flex items-center gap-3 rounded-xl border-2 p-4 cursor-pointer transition-all font-body",
+                      selectedPsychologist === p.id
+                        ? "border-primary bg-primary/5"
+                        : "border-border hover:border-primary/40"
+                    )}
+                  >
+                    <RadioGroupItem value={p.id} id={`admin-${p.id}`} />
+                    <span className="font-medium text-foreground text-sm">{p.name}</span>
+                  </Label>
+                ))}
+              </RadioGroup>
             </div>
 
-            {timeSlots.map((time) => (
-              <div key={time} className="grid grid-cols-[80px_repeat(5,1fr)] gap-1 mb-1">
-                <div className="flex items-center justify-end pr-3 font-body text-xs text-muted-foreground">
-                  <Clock className="h-3 w-3 mr-1" />
-                  {time}
-                </div>
-                {weekDays.map((day) => {
-                  const booked = isSlotBooked(day, time);
-                  return (
-                    <button
-                      key={`${day.toISOString()}-${time}`}
-                      onClick={() => handleToggleSlot(day, time)}
+            {/* Week navigation */}
+            <div className="flex items-center justify-between max-w-5xl mb-6">
+              <Button variant="ghost" size="icon" onClick={() => setWeekStart((p) => addDays(p, -7))} disabled={!canGoPrev}>
+                <ChevronLeft className="h-5 w-5" />
+              </Button>
+              <div className="flex items-center gap-2 text-foreground font-body font-medium">
+                <CalendarIcon className="h-4 w-4 text-primary" />
+                {format(weekDays[0], "d MMM", { locale: ro })} —{" "}
+                {format(weekDays[4], "d MMM yyyy", { locale: ro })}
+              </div>
+              <Button variant="ghost" size="icon" onClick={() => setWeekStart((p) => addDays(p, 7))}>
+                <ChevronRight className="h-5 w-5" />
+              </Button>
+            </div>
+
+            {/* Legend */}
+            <div className="flex items-center gap-6 mb-6 font-body text-sm">
+              <div className="flex items-center gap-2">
+                <div className="w-4 h-4 rounded bg-primary/10 border border-primary/30" />
+                <span className="text-muted-foreground">Disponibil — click pentru a ocupa</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-4 h-4 rounded bg-destructive/20 border border-destructive/40" />
+                <span className="text-muted-foreground">Ocupat — click pentru a elibera</span>
+              </div>
+            </div>
+
+            {/* Calendar grid */}
+            <div className="max-w-5xl overflow-x-auto">
+              <div className="min-w-[640px]">
+                <div className="grid grid-cols-[80px_repeat(5,1fr)] gap-1 mb-2">
+                  <div />
+                  {weekDays.map((day) => (
+                    <div
+                      key={day.toISOString()}
                       className={cn(
-                        "h-11 rounded-md text-xs font-body transition-all duration-200 cursor-pointer flex items-center justify-center gap-1",
-                        booked
-                          ? "bg-destructive/10 border border-destructive/30 text-destructive hover:bg-destructive/20"
-                          : "bg-primary/5 border border-primary/20 text-primary hover:bg-primary/15"
+                        "text-center py-3 rounded-lg font-body",
+                        isToday(day) ? "bg-primary/10 text-primary font-semibold" : "text-foreground"
                       )}
                     >
-                      {booked ? (
-                        <>
-                          <Trash2 className="h-3 w-3" />
-                          Ocupat
-                        </>
-                      ) : (
-                        <>
-                          <Plus className="h-3 w-3" />
-                          {time} - {getSlotEnd(time)}
-                        </>
-                      )}
-                    </button>
+                      <div className="text-xs uppercase tracking-wider text-muted-foreground">
+                        {format(day, "EEE", { locale: ro })}
+                      </div>
+                      <div className="text-lg font-medium">{format(day, "d")}</div>
+                    </div>
+                  ))}
+                </div>
+
+                {timeSlots.map((time) => (
+                  <div key={time} className="grid grid-cols-[80px_repeat(5,1fr)] gap-1 mb-1">
+                    <div className="flex items-center justify-end pr-3 font-body text-xs text-muted-foreground">
+                      <Clock className="h-3 w-3 mr-1" />
+                      {time}
+                    </div>
+                    {weekDays.map((day) => {
+                      const booked = isSlotBooked(day, time);
+                      return (
+                        <button
+                          key={`${day.toISOString()}-${time}`}
+                          onClick={() => handleToggleSlot(day, time)}
+                          className={cn(
+                            "h-11 rounded-md text-xs font-body transition-all duration-200 cursor-pointer flex items-center justify-center gap-1",
+                            booked
+                              ? "bg-destructive/10 border border-destructive/30 text-destructive hover:bg-destructive/20"
+                              : "bg-primary/5 border border-primary/20 text-primary hover:bg-primary/15"
+                          )}
+                        >
+                          {booked ? (
+                            <>
+                              <Trash2 className="h-3 w-3" />
+                              Ocupat
+                            </>
+                          ) : (
+                            <>
+                              <Plus className="h-3 w-3" />
+                              {time} - {getSlotEnd(time)}
+                            </>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </TabsContent>
+
+          {/* Preturi Tab */}
+          <TabsContent value="preturi">
+            <p className="font-body text-sm text-muted-foreground mb-6">
+              Modifică prețurile serviciilor. Schimbările se salvează în baza de date.
+            </p>
+
+            {pricesLoading ? (
+              <p className="font-body text-muted-foreground">Se încarcă...</p>
+            ) : (
+              <div className="max-w-lg space-y-4">
+                {servicePrices?.map((service) => {
+                  const currentValue = editedPrices[service.slug] ?? service.price;
+                  const isChanged = editedPrices[service.slug] !== undefined && editedPrices[service.slug] !== service.price;
+                  return (
+                    <div key={service.slug} className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card">
+                      <div className="flex-1">
+                        <p className="font-body font-medium text-foreground text-sm">{service.title}</p>
+                        <p className="font-body text-xs text-muted-foreground">{service.duration} minute</p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Input
+                          type="number"
+                          min={0}
+                          value={currentValue}
+                          onChange={(e) =>
+                            setEditedPrices((prev) => ({
+                              ...prev,
+                              [service.slug]: parseInt(e.target.value) || 0,
+                            }))
+                          }
+                          className="w-24 font-body text-right"
+                        />
+                        <span className="font-body text-sm text-muted-foreground">RON</span>
+                        <Button
+                          size="sm"
+                          variant={isChanged ? "default" : "ghost"}
+                          disabled={!isChanged || savingPrice === service.slug}
+                          onClick={() => handleSavePrice(service.slug)}
+                        >
+                          <Save className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
                   );
                 })}
               </div>
-            ))}
-          </div>
-        </div>
+            )}
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );

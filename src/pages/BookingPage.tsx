@@ -17,14 +17,15 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  bookableServices,
   generateTimeSlots,
   getSlotEnd,
   psychologists,
 } from "@/data/services";
 import { getBookedSlotsForPsychologist } from "@/lib/bookings-store";
+import { useServicePrices } from "@/hooks/use-service-prices";
 
 const BookingPage = () => {
+  const { data: bookableServices = [] } = useServicePrices();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialService = searchParams.get("serviciu") || "";
