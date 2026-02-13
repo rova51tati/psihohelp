@@ -11,7 +11,7 @@ import { ArrowLeft, ArrowRight, Send, RotateCcw, CheckCircle2 } from "lucide-rea
 import { qidsQuestions, calculateQidsScore } from "@/data/qids-test";
 import { cn } from "@/lib/utils";
 
-const ADMIN_EMAIL = "contact@evapsihologie.ro";
+const ADMIN_EMAIL = "contact@evapsihologie.vip";
 
 const QidsTestPage = () => {
   const [answers, setAnswers] = useState<Record<number, number>>({});
