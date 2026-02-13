@@ -107,8 +107,7 @@ const BookingConfirmation = () => {
     );
   }
 
-  const onSubmit = (data: ConfirmationForm) => {
-    console.log("Booking submitted:", { ...data, service: serviceSlug, date: dateStr, time: timeStr });
+  const onSubmit = (_data: ConfirmationForm) => {
     toast({
       title: "Rezervare trimisă!",
       description: `Ședința de ${service.title} a fost rezervată cu succes pentru ${format(dateObj, "d MMMM yyyy", { locale: ro })} la ora ${timeStr}.`,

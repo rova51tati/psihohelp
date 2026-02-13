@@ -1,7 +1,7 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 import { format, addDays, startOfWeek, isBefore, isToday } from "date-fns";
 import { ro } from "date-fns/locale";
-import { ChevronLeft, ChevronRight, Clock, Calendar as CalendarIcon, Lock, Plus, Trash2, Save, DollarSign } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock, Calendar as CalendarIcon, Lock, Plus, Trash2, Save, DollarSign, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -18,14 +18,15 @@ import { toast } from "@/hooks/use-toast";
 import { useServicePrices } from "@/hooks/use-service-prices";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
-
-const ADMIN_PASSWORD = "eva2024";
+import type { Session } from "@supabase/supabase-js";
 
 const AdminPage = () => {
-  const [authenticated, setAuthenticated] = useState(false);
+  const [session, setSession] = useState<Session | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [passwordError, setPasswordError] = useState(false);
-  const [storedPassword, setStoredPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
 
   const [selectedPsychologist, setSelectedPsychologist] = useState(psychologists[0].id);
   const [weekStart, setWeekStart] = useState(() => {
@@ -42,6 +43,42 @@ const AdminPage = () => {
   const [savingPrice, setSavingPrice] = useState<string | null>(null);
 
   const timeSlots = useMemo(() => generateTimeSlots(), []);
+
+  // Auth state listener
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
+      setSession(session);
+      if (session?.user) {
+        // Check admin role
+        const { data } = await supabase
+          .from("user_roles")
+          .select("role")
+          .eq("user_id", session.user.id)
+          .eq("role", "admin")
+          .maybeSingle();
+        setIsAdmin(!!data);
+      } else {
+        setIsAdmin(false);
+      }
+      setLoading(false);
+    });
+
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
+      setSession(session);
+      if (session?.user) {
+        const { data } = await supabase
+          .from("user_roles")
+          .select("role")
+          .eq("user_id", session.user.id)
+          .eq("role", "admin")
+          .maybeSingle();
+        setIsAdmin(!!data);
+      }
+      setLoading(false);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   const bookedSlots = useMemo(
     () => getBookedSlotsForPsychologist(selectedPsychologist),
@@ -80,15 +117,17 @@ const AdminPage = () => {
     setRefreshKey((k) => k + 1);
   };
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === ADMIN_PASSWORD) {
-      setAuthenticated(true);
-      setPasswordError(false);
-      setStoredPassword(password);
-    } else {
-      setPasswordError(true);
+    setLoginError("");
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      setLoginError("Email sau parolă incorectă");
     }
+  };
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
   };
 
   const handleSavePrice = async (slug: string) => {
@@ -98,7 +137,7 @@ const AdminPage = () => {
     setSavingPrice(slug);
     try {
       const { data, error } = await supabase.functions.invoke("update-service-price", {
-        body: { password: storedPassword, slug, price: newPrice },
+        body: { slug, price: newPrice },
       });
 
       if (error || !data?.success) {
@@ -119,7 +158,15 @@ const AdminPage = () => {
     }
   };
 
-  if (!authenticated) {
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="font-body text-muted-foreground">Se încarcă...</p>
+      </div>
+    );
+  }
+
+  if (!session || !isAdmin) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center px-4">
         <div className="w-full max-w-sm">
@@ -129,23 +176,38 @@ const AdminPage = () => {
               Panou Admin
             </h1>
             <p className="font-body text-sm text-muted-foreground">
-              Introduceți parola pentru acces
+              Autentificați-vă pentru acces
             </p>
           </div>
           <form onSubmit={handleLogin} className="space-y-4">
+            <Input
+              type="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setLoginError("");
+              }}
+              placeholder="Email"
+              className="font-body"
+              autoFocus
+            />
             <Input
               type="password"
               value={password}
               onChange={(e) => {
                 setPassword(e.target.value);
-                setPasswordError(false);
+                setLoginError("");
               }}
               placeholder="Parolă"
               className="font-body"
-              autoFocus
             />
-            {passwordError && (
-              <p className="text-sm text-destructive font-body">Parolă incorectă</p>
+            {loginError && (
+              <p className="text-sm text-destructive font-body">{loginError}</p>
+            )}
+            {session && !isAdmin && (
+              <p className="text-sm text-destructive font-body">
+                Contul nu are permisiuni de administrator.
+              </p>
             )}
             <Button type="submit" className="w-full font-body">
               Accesează
@@ -165,8 +227,12 @@ const AdminPage = () => {
             <h1 className="font-display text-3xl font-medium text-foreground">
               Panou Admin
             </h1>
+            <p className="font-body text-sm text-muted-foreground mt-1">
+              {session.user.email}
+            </p>
           </div>
-          <Button variant="outline" onClick={() => setAuthenticated(false)} className="font-body">
+          <Button variant="outline" onClick={handleLogout} className="font-body">
+            <LogOut className="h-4 w-4 mr-2" />
             Deconectare
           </Button>
         </div>
@@ -327,6 +393,7 @@ const AdminPage = () => {
                         <Input
                           type="number"
                           min={0}
+                          max={10000}
                           value={currentValue}
                           onChange={(e) =>
                             setEditedPrices((prev) => ({
