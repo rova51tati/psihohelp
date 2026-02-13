@@ -100,24 +100,7 @@ export type Database = {
       }
     }
     Views: {
-      booked_slots: {
-        Row: {
-          booking_date: string | null
-          booking_time: string | null
-          psychologist_id: string | null
-        }
-        Insert: {
-          booking_date?: string | null
-          booking_time?: string | null
-          psychologist_id?: string | null
-        }
-        Update: {
-          booking_date?: string | null
-          booking_time?: string | null
-          psychologist_id?: string | null
-        }
-        Relationships: []
-      }
+      [_ in never]: never
     }
     Functions: {
       has_role: {
