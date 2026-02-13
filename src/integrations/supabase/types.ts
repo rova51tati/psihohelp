@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      bookings: {
+        Row: {
+          booking_date: string
+          booking_time: string
+          client_email: string
+          client_first_name: string
+          client_last_name: string
+          client_phone: string
+          created_at: string
+          id: string
+          payment_method: string
+          psychologist_id: string
+          service_slug: string
+          session_type: string
+        }
+        Insert: {
+          booking_date: string
+          booking_time: string
+          client_email: string
+          client_first_name: string
+          client_last_name: string
+          client_phone: string
+          created_at?: string
+          id?: string
+          payment_method: string
+          psychologist_id: string
+          service_slug: string
+          session_type: string
+        }
+        Update: {
+          booking_date?: string
+          booking_time?: string
+          client_email?: string
+          client_first_name?: string
+          client_last_name?: string
+          client_phone?: string
+          created_at?: string
+          id?: string
+          payment_method?: string
+          psychologist_id?: string
+          service_slug?: string
+          session_type?: string
+        }
+        Relationships: []
+      }
       service_prices: {
         Row: {
           duration: number
@@ -55,7 +100,24 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      booked_slots: {
+        Row: {
+          booking_date: string | null
+          booking_time: string | null
+          psychologist_id: string | null
+        }
+        Insert: {
+          booking_date?: string | null
+          booking_time?: string | null
+          psychologist_id?: string | null
+        }
+        Update: {
+          booking_date?: string | null
+          booking_time?: string | null
+          psychologist_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       has_role: {
