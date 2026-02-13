@@ -24,6 +24,10 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/acasa" element={<Index />} />
+          <Route path="/despre" element={<Index />} />
+          <Route path="/contact" element={<Index />} />
+          <Route path="/servicii" element={<Index />} />
           <Route path="/servicii/:slug" element={<ServicePage />} />
           <Route path="/rezervare" element={<BookingPage />} />
           <Route path="/rezervare/confirmare" element={<BookingConfirmation />} />
