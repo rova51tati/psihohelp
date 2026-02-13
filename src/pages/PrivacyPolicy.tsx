@@ -56,8 +56,8 @@ const PrivacyPolicy = () => {
                   </p>
                   <p className="text-muted-foreground leading-relaxed mb-2">
                     <strong className="text-foreground">Email:</strong>{" "}
-                    <a href="mailto:psy.deni.vasi@gmail.com" className="text-primary hover:underline">
-                      psy.deni.vasi@gmail.com
+                     <a href="mailto:contact@evapsihologie.vip" className="text-primary hover:underline">
+                      contact@evapsihologie.vip
                     </a>
                   </p>
                   <p className="text-muted-foreground leading-relaxed">
@@ -267,8 +267,8 @@ const PrivacyPolicy = () => {
                 <div className="bg-secondary/30 rounded-lg p-6">
                   <p className="text-muted-foreground leading-relaxed mb-2">
                     <strong className="text-foreground">Email:</strong>{" "}
-                    <a href="mailto:psy.deni.vasi@gmail.com" className="text-primary hover:underline">
-                      psy.deni.vasi@gmail.com
+                     <a href="mailto:contact@evapsihologie.vip" className="text-primary hover:underline">
+                      contact@evapsihologie.vip
                     </a>
                   </p>
                   <p className="text-muted-foreground leading-relaxed mb-2">

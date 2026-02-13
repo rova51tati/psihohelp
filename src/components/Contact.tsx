@@ -19,7 +19,7 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "psy.deni.vasi@gmail.com",
+    value: "contact@evapsihologie.vip",
   },
   {
     icon: Clock,
