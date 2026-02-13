@@ -2,3 +2,9 @@ project_id = "qytcatscrbvsoazfsvuw"
 
 [functions.update-service-price]
 verify_jwt = false
+
+[functions.get-booked-slots]
+verify_jwt = false
+
+[functions.create-booking]
+verify_jwt = false

@@ -1,5 +1,5 @@
 import { useSearchParams, Link, useNavigate } from "react-router-dom";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -88,6 +88,8 @@ const BookingConfirmation = () => {
     },
   });
 
+  const [submitting, setSubmitting] = useState(false);
+
   if (!service || !dateObj || !timeStr) {
     return (
       <div className="min-h-screen bg-background flex flex-col">
@@ -107,12 +109,55 @@ const BookingConfirmation = () => {
     );
   }
 
-  const onSubmit = (_data: ConfirmationForm) => {
-    toast({
-      title: "Rezervare trimisă!",
-      description: `Ședința de ${service.title} a fost rezervată cu succes pentru ${format(dateObj, "d MMMM yyyy", { locale: ro })} la ora ${timeStr}.`,
-    });
-    // In a real app, this would send to backend
+
+  const onSubmit = async (formData: ConfirmationForm) => {
+    setSubmitting(true);
+    try {
+      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/create-booking`;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        },
+        body: JSON.stringify({
+          psychologistId,
+          bookingDate: dateStr,
+          bookingTime: timeStr,
+          serviceSlug,
+          sessionType,
+          lastName: formData.lastName,
+          firstName: formData.firstName,
+          phone: formData.phone,
+          email: formData.email,
+          paymentMethod: formData.paymentMethod,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        toast({
+          title: "Eroare",
+          description: result.error || "Nu s-a putut salva rezervarea",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      toast({
+        title: "Rezervare trimisă!",
+        description: `Ședința de ${service.title} a fost rezervată cu succes pentru ${format(dateObj, "d MMMM yyyy", { locale: ro })} la ora ${timeStr}.`,
+      });
+    } catch {
+      toast({
+        title: "Eroare",
+        description: "Eroare de rețea. Vă rugăm încercați din nou.",
+        variant: "destructive",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -417,8 +462,8 @@ const BookingConfirmation = () => {
               </div>
 
               {/* Submit */}
-              <Button type="submit" size="lg" className="w-full font-body text-base">
-                Confirmă rezervarea — {service.price} RON
+              <Button type="submit" size="lg" className="w-full font-body text-base" disabled={submitting}>
+                {submitting ? "Se trimite..." : `Confirmă rezervarea — ${service.price} RON`}
               </Button>
 
               <p className="text-center text-xs text-muted-foreground font-body">

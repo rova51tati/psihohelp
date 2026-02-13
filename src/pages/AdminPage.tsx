@@ -9,11 +9,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { generateTimeSlots, getSlotEnd, psychologists } from "@/data/services";
-import {
-  getBookedSlotsForPsychologist,
-  addBooking,
-  removeBooking,
-} from "@/lib/bookings-store";
+import { useBookedSlots } from "@/hooks/use-booked-slots";
 import { toast } from "@/hooks/use-toast";
 import { useServicePrices } from "@/hooks/use-service-prices";
 import { supabase } from "@/integrations/supabase/client";
@@ -34,7 +30,7 @@ const AdminPage = () => {
     const ws = startOfWeek(now, { weekStartsOn: 1 });
     return isBefore(addDays(ws, 4), now) ? addDays(ws, 7) : ws;
   });
-  const [refreshKey, setRefreshKey] = useState(0);
+  
 
   // Price management state
   const { data: servicePrices, isLoading: pricesLoading } = useServicePrices();
@@ -80,11 +76,7 @@ const AdminPage = () => {
     return () => subscription.unsubscribe();
   }, []);
 
-  const bookedSlots = useMemo(
-    () => getBookedSlotsForPsychologist(selectedPsychologist),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [selectedPsychologist, refreshKey]
-  );
+  const { data: bookedSlots = {}, refetch: refetchSlots } = useBookedSlots(selectedPsychologist);
 
   const weekDays = useMemo(() => {
     const days: Date[] = [];
@@ -102,19 +94,48 @@ const AdminPage = () => {
     [bookedSlots]
   );
 
-  const handleToggleSlot = (date: Date, time: string) => {
+  const handleToggleSlot = async (date: Date, time: string) => {
     const dateStr = format(date, "yyyy-MM-dd");
-    const entry = { psychologistId: selectedPsychologist, date: dateStr, time };
     const booked = isSlotBooked(date, time);
 
     if (booked) {
-      removeBooking(entry);
+      // Delete booking via admin client (RLS allows admin)
+      const { error } = await supabase
+        .from("bookings")
+        .delete()
+        .eq("psychologist_id", selectedPsychologist)
+        .eq("booking_date", dateStr)
+        .eq("booking_time", time);
+
+      if (error) {
+        toast({ title: "Eroare", description: "Nu s-a putut șterge programarea", variant: "destructive" });
+        return;
+      }
       toast({ title: "Programare ștearsă", description: `${dateStr} la ${time}` });
     } else {
-      addBooking(entry);
+      // Insert booking via admin client (RLS allows admin)
+      const { error } = await supabase
+        .from("bookings")
+        .insert({
+          psychologist_id: selectedPsychologist,
+          booking_date: dateStr,
+          booking_time: time,
+          service_slug: "manual",
+          session_type: "fizica",
+          client_last_name: "Admin",
+          client_first_name: "Manual",
+          client_phone: "0000000000",
+          client_email: "admin@manual.local",
+          payment_method: "card",
+        });
+
+      if (error) {
+        toast({ title: "Eroare", description: "Nu s-a putut adăuga programarea", variant: "destructive" });
+        return;
+      }
       toast({ title: "Programare adăugată", description: `${dateStr} la ${time}` });
     }
-    setRefreshKey((k) => k + 1);
+    refetchSlots();
   };
 
   const handleLogin = async (e: React.FormEvent) => {
