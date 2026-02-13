@@ -129,7 +129,7 @@ const QidsTestPage = () => {
                 ))}
               </div>
 
-              <div className="mt-10 flex justify-center">
+              <div className="mt-10 flex justify-center gap-4">
                 <Button
                   size="lg"
                   disabled={!allAnswered}
@@ -139,6 +139,16 @@ const QidsTestPage = () => {
                   Finalizează testul
                   <ArrowRight className="w-4 h-4" />
                 </Button>
+                {import.meta.env.DEV && (
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    onClick={() => { setStep("sent"); setClientEmail("test@exemplu.com"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                    className="gap-2 border-dashed border-orange-400 text-orange-600 hover:bg-orange-50"
+                  >
+                    ⚡ Skip (dev)
+                  </Button>
+                )}
               </div>
             </>
           )}
