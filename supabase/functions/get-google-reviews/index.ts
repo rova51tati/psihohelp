@@ -18,55 +18,63 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Step 1: Find the place using Text Search (legacy)
-    const searchUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${encodeURIComponent('EVA Psihologie Servicii Profesionale de Psihologie')}&language=ro&key=${apiKey}`;
-    
-    const searchResponse = await fetch(searchUrl);
+    // Step 1: Find the place using Text Search (New)
+    const searchResponse = await fetch('https://places.googleapis.com/v1/places:searchText', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Goog-Api-Key': apiKey,
+        'X-Goog-FieldMask': 'places.id,places.displayName',
+      },
+      body: JSON.stringify({
+        textQuery: 'EVA Psihologie Servicii Profesionale de Psihologie',
+        languageCode: 'ro',
+      }),
+    });
+
     const searchData = await searchResponse.json();
+    console.log('Search response:', JSON.stringify(searchData));
 
-    console.log('Search status:', searchData.status);
-
-    if (searchData.status !== 'OK' || !searchData.results?.length) {
-      console.error('Place search failed:', searchData.status, searchData.error_message);
+    if (!searchData.places?.length) {
+      console.error('No places found');
       return new Response(
-        JSON.stringify({ success: false, error: `Place search failed: ${searchData.status}` }),
+        JSON.stringify({ success: false, error: 'Place not found' }),
         { status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    const placeId = searchData.results[0].place_id;
+    const placeId = searchData.places[0].id;
     console.log('Found place ID:', placeId);
 
-    // Step 2: Get place details with reviews
-    const detailsUrl = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${placeId}&fields=name,rating,user_ratings_total,reviews&language=ro&reviews_sort=newest&key=${apiKey}`;
-    
-    const detailsResponse = await fetch(detailsUrl);
+    // Step 2: Get place details with reviews using Place Details (New)
+    const detailsResponse = await fetch(
+      `https://places.googleapis.com/v1/places/${placeId}`,
+      {
+        headers: {
+          'X-Goog-Api-Key': apiKey,
+          'X-Goog-FieldMask': 'displayName,rating,userRatingCount,reviews',
+        },
+      }
+    );
+
     const detailsData = await detailsResponse.json();
+    console.log('Details rating:', detailsData.rating, 'total:', detailsData.userRatingCount);
 
-    if (detailsData.status !== 'OK') {
-      console.error('Place details failed:', detailsData.status, detailsData.error_message);
-      return new Response(
-        JSON.stringify({ success: false, error: `Place details failed: ${detailsData.status}` }),
-        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    const place = detailsData.result;
-    const reviews = (place.reviews || []).map((review: any) => ({
-      name: review.author_name || 'Anonim',
-      photoUrl: review.profile_photo_url || null,
+    const reviews = (detailsData.reviews || []).map((review: any) => ({
+      name: review.authorAttribution?.displayName || 'Anonim',
+      photoUrl: review.authorAttribution?.photoUri || null,
       rating: review.rating || 5,
-      text: review.text || '',
-      relativeTime: review.relative_time_description || '',
+      text: review.text?.text || review.originalText?.text || '',
+      relativeTime: review.relativePublishTimeDescription || '',
     }));
 
     return new Response(
       JSON.stringify({
         success: true,
         placeId,
-        displayName: place.name,
-        rating: place.rating,
-        totalReviews: place.user_ratings_total,
+        displayName: detailsData.displayName?.text || '',
+        rating: detailsData.rating,
+        totalReviews: detailsData.userRatingCount,
         reviews,
       }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
