@@ -91,7 +91,7 @@ const Testimonials = () => {
                     key={i}
                     className={`w-5 h-5 ${
                       i < Math.round(placeData.rating)
-                        ? "fill-accent text-accent"
+                        ? "fill-[hsl(var(--star-gold))] text-[hsl(var(--star-gold))]"
                         : "text-muted-foreground/30"
                     }`}
                   />
@@ -129,7 +129,7 @@ const Testimonials = () => {
                   {/* Rating */}
                   <div className="flex gap-1 mb-4">
                     {[...Array(review.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-accent text-accent" />
+                      <Star key={i} className="w-4 h-4 fill-[hsl(var(--star-gold))] text-[hsl(var(--star-gold))]" />
                     ))}
                   </div>
 
