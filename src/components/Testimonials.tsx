@@ -98,12 +98,12 @@ const Testimonials = () => {
                 ))}
               </div>
               <span className="font-body text-muted-foreground">
-                {placeData.rating.toFixed(1)} — {placeData.totalReviews} recenzii pe Google
+                {placeData.rating.toFixed(1)} — Cele mai recente 5 recenzii pe Google
               </span>
             </div>
           )}
           <p className="font-body text-muted-foreground leading-relaxed">
-            Fiecare poveste de transformare mă inspiră să continuu această muncă.
+            Fiecare poveste de transformare ne inspiră să continuăm această muncă.
           </p>
         </div>
 
