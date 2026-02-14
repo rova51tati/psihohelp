@@ -98,7 +98,7 @@ const Testimonials = () => {
                 ))}
               </div>
               <span className="font-body text-muted-foreground">
-                {placeData.rating.toFixed(1)} din {placeData.totalReviews} recenzii pe Google
+                {placeData.rating.toFixed(1)} — {placeData.totalReviews} recenzii pe Google
               </span>
             </div>
           )}
