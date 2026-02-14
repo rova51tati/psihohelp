@@ -46,6 +46,9 @@
 
     --radius: 0.5rem;
 
+    /* Star rating - Warm Gold (delight & satisfaction) */
+    --star-gold: 42 92% 56%;
+
     /* Custom properties */
     --font-display: 'Cormorant Garamond', serif;
     --font-body: 'Inter', sans-serif;
