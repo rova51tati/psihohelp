@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
 
     // Step 2: Get place details with reviews using Place Details (New)
     const detailsResponse = await fetch(
-      `https://places.googleapis.com/v1/places/${placeId}`,
+      `https://places.googleapis.com/v1/places/${placeId}?languageCode=ro`,
       {
         headers: {
           'X-Goog-Api-Key': apiKey,
