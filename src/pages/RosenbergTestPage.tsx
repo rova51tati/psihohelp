@@ -7,21 +7,22 @@ import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, ArrowRight, RotateCcw, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw, CheckCircle2, Loader2 } from "lucide-react";
 import {
   rosenbergQuestions,
   rosenbergOptions,
   calculateRosenbergScore,
 } from "@/data/rosenberg-test";
 import { cn } from "@/lib/utils";
-
-const ADMIN_EMAIL = "contact@evapsihologie.vip";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 const TOTAL_QUESTIONS = rosenbergQuestions.length;
 
 const RosenbergTestPage = () => {
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [step, setStep] = useState<"test" | "email" | "sent">("test");
   const [clientEmail, setClientEmail] = useState("");
+  const [sending, setSending] = useState(false);
 
   const answeredCount = Object.keys(answers).length;
   const allAnswered = answeredCount === TOTAL_QUESTIONS;
@@ -36,23 +37,27 @@ const RosenbergTestPage = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleSendEmail = () => {
-    const result = calculateRosenbergScore(answers);
-    const subject = encodeURIComponent("Rezultat Scala Rosenberg");
-    const body = encodeURIComponent(
-      `Rezultat Scala Rosenberg – Stima de sine\n` +
-        `────────────────────\n\n` +
-        `Scor total: ${result.total}/30\n` +
-        `Evaluare: ${result.interpretation}\n\n` +
-        `Acest rezultat este orientativ și nu înlocuiește consultul cu un profesionist.\n` +
-        `Pentru o evaluare completă, vă recomandăm să programați o consultație.\n`
-    );
-    const cc = encodeURIComponent(ADMIN_EMAIL);
-    window.open(
-      `mailto:${clientEmail}?cc=${cc}&subject=${subject}&body=${body}`,
-      "_self"
-    );
-    setStep("sent");
+  const handleSendEmail = async () => {
+    setSending(true);
+    try {
+      const result = calculateRosenbergScore(answers);
+      const { data, error } = await supabase.functions.invoke("send-test-results", {
+        body: {
+          clientEmail,
+          testName: "Scala Rosenberg",
+          score: result.total,
+          maxScore: 30,
+          interpretation: result.interpretation,
+        },
+      });
+      if (error) throw error;
+      setStep("sent");
+    } catch (err) {
+      console.error("Send email error:", err);
+      toast.error("Nu am putut trimite emailul. Te rugăm să încerci din nou.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleReset = () => {
@@ -215,9 +220,10 @@ const RosenbergTestPage = () => {
                     <Button
                       variant="default"
                       onClick={handleSendEmail}
-                      disabled={!isValidEmail}
+                      disabled={!isValidEmail || sending}
                       className="flex-1"
                     >
+                      {sending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
                       Trimite-mi rezultatele
                     </Button>
                   </div>

@@ -11,3 +11,6 @@ verify_jwt = false
 
 [functions.get-google-reviews]
 verify_jwt = false
+
+[functions.send-test-results]
+verify_jwt = false
