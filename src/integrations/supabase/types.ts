@@ -59,6 +59,39 @@ export type Database = {
         }
         Relationships: []
       }
+      email_templates: {
+        Row: {
+          body_html: string
+          cta_text: string
+          cta_url: string
+          disclaimer: string
+          heading: string
+          id: string
+          subject: string
+          updated_at: string
+        }
+        Insert: {
+          body_html: string
+          cta_text: string
+          cta_url: string
+          disclaimer: string
+          heading: string
+          id: string
+          subject: string
+          updated_at?: string
+        }
+        Update: {
+          body_html?: string
+          cta_text?: string
+          cta_url?: string
+          disclaimer?: string
+          heading?: string
+          id?: string
+          subject?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       service_prices: {
         Row: {
           duration: number

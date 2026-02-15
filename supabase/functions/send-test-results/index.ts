@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -19,6 +20,10 @@ serve(async (req) => {
       throw new Error("Resend API key not configured");
     }
 
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
     const { clientEmail, testName, score, maxScore, interpretation } = await req.json();
 
     if (!clientEmail || !testName || score === undefined || !interpretation) {
@@ -28,6 +33,28 @@ serve(async (req) => {
       );
     }
 
+    // Fetch email template from DB
+    const { data: template } = await supabase
+      .from("email_templates")
+      .select("*")
+      .eq("id", "test-results")
+      .maybeSingle();
+
+    const subjectTemplate = template?.subject || "Rezultat {{testName}}";
+    const headingTemplate = template?.heading || "Rezultat {{testName}}";
+    const disclaimer = template?.disclaimer || "Acest rezultat este orientativ și nu înlocuiește consultul cu un profesionist. Pentru o evaluare completă, vă recomandăm să programați o consultație.";
+    const ctaText = template?.cta_text || "Programează o consultație";
+    const ctaUrl = template?.cta_url || "https://evapsihologie.lovable.app/programare";
+
+    const replacePlaceholders = (text: string) =>
+      text
+        .replace(/\{\{testName\}\}/g, testName)
+        .replace(/\{\{score\}\}/g, String(score))
+        .replace(/\{\{maxScore\}\}/g, String(maxScore));
+
+    const subject = replacePlaceholders(subjectTemplate);
+    const heading = replacePlaceholders(headingTemplate);
+
     const htmlBody = `
       <div style="font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; padding: 32px; color: #3a3a3a;">
         <div style="text-align: center; margin-bottom: 32px;">
@@ -36,7 +63,7 @@ serve(async (req) => {
         </div>
 
         <div style="background: #f8f7f4; border-radius: 12px; padding: 28px; margin-bottom: 24px;">
-          <h2 style="font-size: 20px; color: #5c6b5e; margin: 0 0 16px 0;">Rezultat ${testName}</h2>
+          <h2 style="font-size: 20px; color: #5c6b5e; margin: 0 0 16px 0;">${heading}</h2>
           
           <div style="background: white; border-radius: 8px; padding: 20px; margin-bottom: 16px;">
             <p style="font-size: 14px; color: #666; margin: 0 0 8px 0;">Scor total</p>
@@ -51,15 +78,14 @@ serve(async (req) => {
 
         <div style="background: #fff9e6; border-left: 3px solid #d4a843; padding: 16px; border-radius: 0 8px 8px 0; margin-bottom: 24px;">
           <p style="font-size: 13px; color: #666; margin: 0; line-height: 1.6;">
-            Acest rezultat este orientativ și nu înlocuiește consultul cu un profesionist. 
-            Pentru o evaluare completă, vă recomandăm să programați o consultație.
+            ${disclaimer}
           </p>
         </div>
 
         <div style="text-align: center; margin-top: 24px;">
-          <a href="https://evapsihologie.lovable.app/programare" 
+          <a href="${ctaUrl}" 
              style="display: inline-block; background: #5c6b5e; color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-size: 14px;">
-            Programează o consultație
+            ${ctaText}
           </a>
         </div>
 
@@ -80,7 +106,7 @@ serve(async (req) => {
       body: JSON.stringify({
         from: "EVA Psihologie <noreply@evapsihologie.vip>",
         to: [clientEmail],
-        subject: `Rezultat ${testName}`,
+        subject,
         html: htmlBody,
       }),
     });
@@ -101,14 +127,13 @@ serve(async (req) => {
       body: JSON.stringify({
         from: "EVA Psihologie <noreply@evapsihologie.vip>",
         to: [ADMIN_EMAIL],
-        subject: `[Copie] Rezultat ${testName} – ${clientEmail}`,
+        subject: `[Copie] ${subject} – ${clientEmail}`,
         html: `<p><strong>Client:</strong> ${clientEmail}</p>${htmlBody}`,
       }),
     });
 
     if (!adminRes.ok) {
       console.error("Resend admin copy error:", await adminRes.text());
-      // Don't fail if admin copy fails
     }
 
     return new Response(

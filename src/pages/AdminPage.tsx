@@ -1,9 +1,10 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { format, addDays, startOfWeek, isBefore, isToday } from "date-fns";
 import { ro } from "date-fns/locale";
-import { ChevronLeft, ChevronRight, Clock, Calendar as CalendarIcon, Lock, Plus, Trash2, Save, DollarSign, LogOut } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock, Calendar as CalendarIcon, Lock, Plus, Trash2, Save, DollarSign, LogOut, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
@@ -37,6 +38,68 @@ const AdminPage = () => {
   const queryClient = useQueryClient();
   const [editedPrices, setEditedPrices] = useState<Record<string, number>>({});
   const [savingPrice, setSavingPrice] = useState<string | null>(null);
+
+  // Email template state
+  const [emailTemplate, setEmailTemplate] = useState({
+    subject: "",
+    heading: "",
+    disclaimer: "",
+    cta_text: "",
+    cta_url: "",
+  });
+  const [originalTemplate, setOriginalTemplate] = useState(emailTemplate);
+  const [templateLoading, setTemplateLoading] = useState(true);
+  const [savingTemplate, setSavingTemplate] = useState(false);
+
+  // Load email template
+  useEffect(() => {
+    const loadTemplate = async () => {
+      const { data } = await supabase
+        .from("email_templates" as any)
+        .select("*")
+        .eq("id", "test-results")
+        .maybeSingle();
+      if (data) {
+        const t = {
+          subject: (data as any).subject || "",
+          heading: (data as any).heading || "",
+          disclaimer: (data as any).disclaimer || "",
+          cta_text: (data as any).cta_text || "",
+          cta_url: (data as any).cta_url || "",
+        };
+        setEmailTemplate(t);
+        setOriginalTemplate(t);
+      }
+      setTemplateLoading(false);
+    };
+    if (isAdmin) loadTemplate();
+  }, [isAdmin]);
+
+  const templateChanged = JSON.stringify(emailTemplate) !== JSON.stringify(originalTemplate);
+
+  const handleSaveTemplate = async () => {
+    setSavingTemplate(true);
+    try {
+      const { error } = await supabase
+        .from("email_templates" as any)
+        .update({
+          subject: emailTemplate.subject,
+          heading: emailTemplate.heading,
+          disclaimer: emailTemplate.disclaimer,
+          cta_text: emailTemplate.cta_text,
+          cta_url: emailTemplate.cta_url,
+          updated_at: new Date().toISOString(),
+        } as any)
+        .eq("id", "test-results");
+      if (error) throw error;
+      setOriginalTemplate(emailTemplate);
+      toast({ title: "Salvat", description: "Template-ul email a fost actualizat" });
+    } catch {
+      toast({ title: "Eroare", description: "Nu s-a putut salva template-ul", variant: "destructive" });
+    } finally {
+      setSavingTemplate(false);
+    }
+  };
 
   const timeSlots = useMemo(() => generateTimeSlots(), []);
 
@@ -268,6 +331,10 @@ const AdminPage = () => {
               <DollarSign className="h-4 w-4 mr-2" />
               Prețuri Servicii
             </TabsTrigger>
+            <TabsTrigger value="email" className="font-body">
+              <Mail className="h-4 w-4 mr-2" />
+              Email Teste
+            </TabsTrigger>
           </TabsList>
 
           {/* Programari Tab */}
@@ -437,6 +504,79 @@ const AdminPage = () => {
                     </div>
                   );
                 })}
+              </div>
+            )}
+          </TabsContent>
+
+          {/* Email Template Tab */}
+          <TabsContent value="email">
+            <p className="font-body text-sm text-muted-foreground mb-6">
+              Editează mesajul primit de client după completarea unui test psihologic.
+              Folosește <code className="bg-muted px-1 rounded text-xs">{"{{testName}}"}</code> pentru numele testului,{" "}
+              <code className="bg-muted px-1 rounded text-xs">{"{{score}}"}</code> pentru scor și{" "}
+              <code className="bg-muted px-1 rounded text-xs">{"{{maxScore}}"}</code> pentru scorul maxim.
+            </p>
+
+            {templateLoading ? (
+              <p className="font-body text-muted-foreground">Se încarcă...</p>
+            ) : (
+              <div className="max-w-lg space-y-5">
+                <div>
+                  <Label className="font-body text-sm mb-1.5 block">Subiect email</Label>
+                  <Input
+                    value={emailTemplate.subject}
+                    onChange={(e) => setEmailTemplate((p) => ({ ...p, subject: e.target.value }))}
+                    placeholder="Rezultat {{testName}}"
+                    className="font-body"
+                  />
+                </div>
+
+                <div>
+                  <Label className="font-body text-sm mb-1.5 block">Titlu din email</Label>
+                  <Input
+                    value={emailTemplate.heading}
+                    onChange={(e) => setEmailTemplate((p) => ({ ...p, heading: e.target.value }))}
+                    placeholder="Rezultat {{testName}}"
+                    className="font-body"
+                  />
+                </div>
+
+                <div>
+                  <Label className="font-body text-sm mb-1.5 block">Disclaimer / Notă</Label>
+                  <Textarea
+                    value={emailTemplate.disclaimer}
+                    onChange={(e) => setEmailTemplate((p) => ({ ...p, disclaimer: e.target.value }))}
+                    rows={3}
+                    className="font-body"
+                  />
+                </div>
+
+                <div>
+                  <Label className="font-body text-sm mb-1.5 block">Text buton</Label>
+                  <Input
+                    value={emailTemplate.cta_text}
+                    onChange={(e) => setEmailTemplate((p) => ({ ...p, cta_text: e.target.value }))}
+                    className="font-body"
+                  />
+                </div>
+
+                <div>
+                  <Label className="font-body text-sm mb-1.5 block">Link buton</Label>
+                  <Input
+                    value={emailTemplate.cta_url}
+                    onChange={(e) => setEmailTemplate((p) => ({ ...p, cta_url: e.target.value }))}
+                    className="font-body"
+                  />
+                </div>
+
+                <Button
+                  onClick={handleSaveTemplate}
+                  disabled={!templateChanged || savingTemplate}
+                  className="font-body"
+                >
+                  <Save className="h-4 w-4 mr-2" />
+                  {savingTemplate ? "Se salvează..." : "Salvează template"}
+                </Button>
               </div>
             )}
           </TabsContent>
