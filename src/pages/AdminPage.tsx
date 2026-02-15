@@ -26,6 +26,9 @@ const AdminPage = () => {
   const [loginError, setLoginError] = useState("");
   const [resetMode, setResetMode] = useState(false);
   const [resetSent, setResetSent] = useState(false);
+  const [recoveryMode, setRecoveryMode] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
   const [selectedPsychologist, setSelectedPsychologist] = useState(psychologists[0].id);
   const [weekStart, setWeekStart] = useState(() => {
@@ -108,6 +111,9 @@ const AdminPage = () => {
   // Auth state listener
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
+      if (_event === "PASSWORD_RECOVERY") {
+        setRecoveryMode(true);
+      }
       setSession(session);
       if (session?.user) {
         // Check admin role
@@ -229,6 +235,28 @@ const AdminPage = () => {
     }
   };
 
+  const handleUpdatePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoginError("");
+    if (newPassword.length < 6) {
+      setLoginError("Parola trebuie să aibă minim 6 caractere");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setLoginError("Parolele nu coincid");
+      return;
+    }
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) {
+      setLoginError("Eroare la actualizarea parolei");
+    } else {
+      setRecoveryMode(false);
+      setNewPassword("");
+      setConfirmPassword("");
+      toast({ title: "Succes", description: "Parola a fost schimbată cu succes" });
+    }
+  };
+
   const handleLogout = async () => {
     await supabase.auth.signOut();
   };
@@ -265,6 +293,47 @@ const AdminPage = () => {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <p className="font-body text-muted-foreground">Se încarcă...</p>
+      </div>
+    );
+  }
+
+  if (recoveryMode && session) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center px-4">
+        <div className="w-full max-w-sm">
+          <div className="text-center mb-8">
+            <Lock className="h-12 w-12 mx-auto mb-4 text-primary" />
+            <h1 className="font-display text-2xl font-medium text-foreground mb-2">
+              Schimbă parola
+            </h1>
+            <p className="font-body text-sm text-muted-foreground">
+              Introduceți noua parolă
+            </p>
+          </div>
+          <form onSubmit={handleUpdatePassword} className="space-y-4">
+            <Input
+              type="password"
+              value={newPassword}
+              onChange={(e) => { setNewPassword(e.target.value); setLoginError(""); }}
+              placeholder="Parola nouă"
+              className="font-body"
+              autoFocus
+            />
+            <Input
+              type="password"
+              value={confirmPassword}
+              onChange={(e) => { setConfirmPassword(e.target.value); setLoginError(""); }}
+              placeholder="Confirmă parola"
+              className="font-body"
+            />
+            {loginError && (
+              <p className="text-sm text-destructive font-body">{loginError}</p>
+            )}
+            <Button type="submit" className="w-full font-body">
+              Salvează parola
+            </Button>
+          </form>
+        </div>
       </div>
     );
   }
