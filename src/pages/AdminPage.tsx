@@ -24,6 +24,8 @@ const AdminPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
+  const [resetMode, setResetMode] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
 
   const [selectedPsychologist, setSelectedPsychologist] = useState(psychologists[0].id);
   const [weekStart, setWeekStart] = useState(() => {
@@ -210,6 +212,23 @@ const AdminPage = () => {
     }
   };
 
+  const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoginError("");
+    if (!email) {
+      setLoginError("Introduceți adresa de email");
+      return;
+    }
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + "/admin",
+    });
+    if (error) {
+      setLoginError("Eroare la trimiterea emailului de resetare");
+    } else {
+      setResetSent(true);
+    }
+  };
+
   const handleLogout = async () => {
     await supabase.auth.signOut();
   };
@@ -263,40 +282,91 @@ const AdminPage = () => {
               Autentificați-vă pentru acces
             </p>
           </div>
-          <form onSubmit={handleLogin} className="space-y-4">
-            <Input
-              type="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setLoginError("");
-              }}
-              placeholder="Email"
-              className="font-body"
-              autoFocus
-            />
-            <Input
-              type="password"
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                setLoginError("");
-              }}
-              placeholder="Parolă"
-              className="font-body"
-            />
-            {loginError && (
-              <p className="text-sm text-destructive font-body">{loginError}</p>
-            )}
-            {session && !isAdmin && (
-              <p className="text-sm text-destructive font-body">
-                Contul nu are permisiuni de administrator.
-              </p>
-            )}
-            <Button type="submit" className="w-full font-body">
-              Accesează
-            </Button>
-          </form>
+          {resetMode ? (
+            <form onSubmit={handleResetPassword} className="space-y-4">
+              {resetSent ? (
+                <div className="text-center space-y-3">
+                  <p className="font-body text-sm text-foreground">
+                    Un email de resetare a fost trimis la <strong>{email}</strong>. Verifică inbox-ul.
+                  </p>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full font-body"
+                    onClick={() => { setResetMode(false); setResetSent(false); }}
+                  >
+                    Înapoi la autentificare
+                  </Button>
+                </div>
+              ) : (
+                <>
+                  <Input
+                    type="email"
+                    value={email}
+                    onChange={(e) => { setEmail(e.target.value); setLoginError(""); }}
+                    placeholder="Email"
+                    className="font-body"
+                    autoFocus
+                  />
+                  {loginError && (
+                    <p className="text-sm text-destructive font-body">{loginError}</p>
+                  )}
+                  <Button type="submit" className="w-full font-body">
+                    Trimite link de resetare
+                  </Button>
+                  <button
+                    type="button"
+                    className="w-full text-sm text-muted-foreground hover:text-primary font-body transition-colors"
+                    onClick={() => { setResetMode(false); setLoginError(""); }}
+                  >
+                    Înapoi la autentificare
+                  </button>
+                </>
+              )}
+            </form>
+          ) : (
+            <form onSubmit={handleLogin} className="space-y-4">
+              <Input
+                type="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setLoginError("");
+                }}
+                placeholder="Email"
+                className="font-body"
+                autoFocus
+              />
+              <Input
+                type="password"
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setLoginError("");
+                }}
+                placeholder="Parolă"
+                className="font-body"
+              />
+              {loginError && (
+                <p className="text-sm text-destructive font-body">{loginError}</p>
+              )}
+              {session && !isAdmin && (
+                <p className="text-sm text-destructive font-body">
+                  Contul nu are permisiuni de administrator.
+                </p>
+              )}
+              <Button type="submit" className="w-full font-body">
+                Accesează
+              </Button>
+              <button
+                type="button"
+                className="w-full text-sm text-muted-foreground hover:text-primary font-body transition-colors"
+                onClick={() => { setResetMode(true); setLoginError(""); }}
+              >
+                Am uitat parola
+              </button>
+            </form>
+          )}
         </div>
       </div>
     );
