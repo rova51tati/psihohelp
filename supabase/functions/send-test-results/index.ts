@@ -78,7 +78,7 @@ serve(async (req) => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "EVA Psihologie <onboarding@resend.dev>",
+        from: "EVA Psihologie <noreply@evapsihologie.vip>",
         to: [clientEmail],
         subject: `Rezultat ${testName}`,
         html: htmlBody,
@@ -99,7 +99,7 @@ serve(async (req) => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "EVA Psihologie <onboarding@resend.dev>",
+        from: "EVA Psihologie <noreply@evapsihologie.vip>",
         to: [ADMIN_EMAIL],
         subject: `[Copie] Rezultat ${testName} – ${clientEmail}`,
         html: `<p><strong>Client:</strong> ${clientEmail}</p>${htmlBody}`,
