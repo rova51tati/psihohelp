@@ -649,17 +649,14 @@ const AdminPage = () => {
 
           {/* Email Template Tab */}
           <TabsContent value="email">
-            <p className="font-body text-sm text-muted-foreground mb-6">
-              Editează mesajul primit de client după completarea unui test psihologic.
-              Folosește <code className="bg-muted px-1 rounded text-xs">{"{{testName}}"}</code> pentru numele testului,{" "}
-              <code className="bg-muted px-1 rounded text-xs">{"{{score}}"}</code> pentru scor și{" "}
-              <code className="bg-muted px-1 rounded text-xs">{"{{maxScore}}"}</code> pentru scorul maxim.
-            </p>
+            <div className="flex flex-col lg:flex-row gap-8">
+              {/* Edit fields */}
+              <div className="w-full lg:w-80 shrink-0 space-y-4">
+                <p className="font-body text-sm text-muted-foreground">
+                  Editează câmpurile pentru a personaliza emailul. Previzualizarea se actualizează în timp real.
+                  Folosește <code className="bg-muted px-1 rounded text-xs">{"{{testName}}"}</code>, <code className="bg-muted px-1 rounded text-xs">{"{{score}}"}</code>, <code className="bg-muted px-1 rounded text-xs">{"{{maxScore}}"}</code>.
+                </p>
 
-            {templateLoading ? (
-              <p className="font-body text-muted-foreground">Se încarcă...</p>
-            ) : (
-              <div className="max-w-lg space-y-5">
                 <div>
                   <Label className="font-body text-sm mb-1.5 block">Subiect email</Label>
                   <Input
@@ -669,7 +666,6 @@ const AdminPage = () => {
                     className="font-body"
                   />
                 </div>
-
                 <div>
                   <Label className="font-body text-sm mb-1.5 block">Titlu din email</Label>
                   <Input
@@ -679,7 +675,6 @@ const AdminPage = () => {
                     className="font-body"
                   />
                 </div>
-
                 <div>
                   <Label className="font-body text-sm mb-1.5 block">Disclaimer / Notă</Label>
                   <Textarea
@@ -689,7 +684,6 @@ const AdminPage = () => {
                     className="font-body"
                   />
                 </div>
-
                 <div>
                   <Label className="font-body text-sm mb-1.5 block">Text buton</Label>
                   <Input
@@ -698,7 +692,6 @@ const AdminPage = () => {
                     className="font-body"
                   />
                 </div>
-
                 <div>
                   <Label className="font-body text-sm mb-1.5 block">Link buton</Label>
                   <Input
@@ -711,13 +704,76 @@ const AdminPage = () => {
                 <Button
                   onClick={handleSaveTemplate}
                   disabled={!templateChanged || savingTemplate}
-                  className="font-body"
+                  className="font-body w-full"
                 >
                   <Save className="h-4 w-4 mr-2" />
                   {savingTemplate ? "Se salvează..." : "Salvează template"}
                 </Button>
               </div>
-            )}
+
+              {/* Live email preview */}
+              <div className="flex-1 min-w-0">
+                <p className="font-body text-xs text-muted-foreground mb-2 uppercase tracking-wider">Previzualizare email</p>
+                <div className="border border-border rounded-xl overflow-hidden bg-white shadow-sm">
+                  <div style={{ fontFamily: "Georgia, serif", maxWidth: 600, margin: "0 auto", padding: 32, color: "#3a3a3a" }}>
+                    {/* Header */}
+                    <div style={{ textAlign: "center", marginBottom: 32 }}>
+                      <h1 style={{ fontSize: 24, color: "#5c6b5e", margin: 0 }}>EVA Psihologie</h1>
+                      <p style={{ fontSize: 14, color: "#8a8a8a", marginTop: 4 }}>Cabinet de psihologie clinică</p>
+                    </div>
+
+                    {/* Content block */}
+                    <div style={{ background: "#f8f7f4", borderRadius: 12, padding: 28, marginBottom: 24 }}>
+                      <h2 style={{ fontSize: 20, color: "#5c6b5e", margin: "0 0 16px 0" }}>
+                        {emailTemplate.heading || "Rezultat {{testName}}"}
+                      </h2>
+
+                      {/* Score */}
+                      <div style={{ background: "white", borderRadius: 8, padding: 20, marginBottom: 16 }}>
+                        <p style={{ fontSize: 14, color: "#666", margin: "0 0 8px 0" }}>Scor total</p>
+                        <p style={{ fontSize: 28, fontWeight: "bold", color: "#5c6b5e", margin: 0 }}>{"{{score}}"}/{"{{maxScore}}"}</p>
+                      </div>
+
+                      {/* Interpretation */}
+                      <div style={{ background: "white", borderRadius: 8, padding: 20 }}>
+                        <p style={{ fontSize: 14, color: "#666", margin: "0 0 8px 0" }}>Evaluare</p>
+                        <p style={{ fontSize: 18, fontWeight: 600, color: "#5c6b5e", margin: 0 }}>Exemplu de interpretare</p>
+                      </div>
+                    </div>
+
+                    {/* Disclaimer */}
+                    <div style={{ background: "#fff9e6", borderLeft: "3px solid #d4a843", padding: 16, borderRadius: "0 8px 8px 0", marginBottom: 24 }}>
+                      <p style={{ fontSize: 13, color: "#666", margin: 0, lineHeight: 1.6 }}>
+                        {emailTemplate.disclaimer || "Acest rezultat este orientativ și nu înlocuiește consultul cu un profesionist."}
+                      </p>
+                    </div>
+
+                    {/* CTA Button */}
+                    <div style={{ textAlign: "center", marginTop: 24 }}>
+                      <span
+                        style={{
+                          display: "inline-block",
+                          background: "#5c6b5e",
+                          color: "white",
+                          padding: "12px 28px",
+                          borderRadius: 8,
+                          textDecoration: "none",
+                          fontSize: 14,
+                        }}
+                      >
+                        {emailTemplate.cta_text || "Rezervă o ședință"}
+                      </span>
+                    </div>
+
+                    {/* Footer */}
+                    <hr style={{ border: "none", borderTop: "1px solid #e5e5e5", margin: "32px 0 16px 0" }} />
+                    <p style={{ fontSize: 11, color: "#aaa", textAlign: "center", margin: 0 }}>
+                      Acest email a fost trimis de EVA Psihologie • contact@evapsihologie.vip
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </TabsContent>
         </Tabs>
       </div>
