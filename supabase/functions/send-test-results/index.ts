@@ -43,8 +43,8 @@ serve(async (req) => {
     const subjectTemplate = template?.subject || "Rezultat {{testName}}";
     const headingTemplate = template?.heading || "Rezultat {{testName}}";
     const disclaimer = template?.disclaimer || "Acest rezultat este orientativ și nu înlocuiește consultul cu un profesionist. Pentru o evaluare completă, vă recomandăm să programați o consultație.";
-    const ctaText = template?.cta_text || "Programează o consultație";
-    const ctaUrl = template?.cta_url || "https://evapsihologie.lovable.app/programare";
+    const ctaText = template?.cta_text || "Rezervă o ședință";
+    const ctaUrl = template?.cta_url || "https://evapsihologie.vip/programare";
 
     const replacePlaceholders = (text: string) =>
       text
