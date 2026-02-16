@@ -82,9 +82,31 @@ const QidsTestPage = () => {
           <h1 className="font-display text-2xl md:text-3xl font-semibold text-foreground mb-2">
             QIDS-SR16
           </h1>
-          <p className="font-body text-muted-foreground mb-2 text-sm leading-relaxed">
+          <p className="font-body text-muted-foreground mb-6 text-sm leading-relaxed">
             Inventar rapid de autoevaluare a simptomatologiei depresive
           </p>
+
+          <div className="space-y-4 mb-10 rounded-xl border border-border bg-card p-5 md:p-6">
+            <div>
+              <h2 className="font-display text-base font-semibold text-foreground mb-1">Ce este QIDS-SR16?</h2>
+              <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                Quick Inventory of Depressive Symptomatology – Self Report (QIDS-SR16) este un chestionar clinic standardizat, dezvoltat de echipa Dr. A. John Rush, care evaluează cele 9 domenii principale ale depresiei conform criteriilor DSM: tulburări de somn, dispoziție tristă, modificări ale apetitului și greutății, concentrare, autocritică, ideație suicidară, interes general, nivel de energie și agitație/retard psihomotor.
+              </p>
+            </div>
+            <div>
+              <h2 className="font-display text-base font-semibold text-foreground mb-1">Cui se adresează?</h2>
+              <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                Testul se adresează adulților (18+) care doresc o evaluare orientativă a simptomelor depresive din ultima săptămână. Este util atât pentru persoanele care suspectează că ar putea traversa un episod depresiv, cât și pentru monitorizarea evoluției în timp.
+              </p>
+            </div>
+            <div>
+              <h2 className="font-display text-base font-semibold text-foreground mb-1">Particularități</h2>
+              <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                Scorul total variază de la 0 la 27 de puncte. Evaluarea acoperă 16 itemi, dar scorul final se calculează selectând valoarea maximă din fiecare domeniu de simptome, rezultând 9 scoruri de domeniu. Interpretarea: 0-5 (fără depresie), 6-10 (depresie ușoară), 11-15 (depresie moderată), 16-20 (depresie severă), 21-27 (depresie foarte severă).
+              </p>
+            </div>
+          </div>
+
           <p className="font-body text-muted-foreground/70 text-sm mb-8">
             Alegeți pentru fiecare întrebare răspunsul care descrie cel mai bine starea dumneavoastră din ultimele 7 zile.
           </p>
@@ -211,7 +233,7 @@ const QidsTestPage = () => {
 
               <div className="text-center">
                 <p className="font-body text-xs text-muted-foreground leading-relaxed italic">
-                  Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic și nu pot substitui o evaluare clinică sau o consultație realizată de un specialist în sănătate mintală (psiholog, psihoterapeut sau psihiatru). Pentru o evaluare adecvată vă rugăm să ne <Link to="/contact" className="underline hover:text-primary">contactați</Link> sau să faceți o <Link to="/programare" className="underline hover:text-primary">rezervare</Link>.
+                  Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic și nu pot substitui o evaluare clinică sau o consultație realizată de un specialist în sănătate mintală (psiholog, psihoterapeut sau psihiatru). Pentru o evaluare adecvată vă rugăm să ne <Link to="/contact" className="underline hover:text-primary">contactați</Link> sau să faceți o <Link to="/rezervare" className="underline hover:text-primary">rezervare</Link>.
                 </p>
               </div>
             </div>
@@ -243,7 +265,7 @@ const QidsTestPage = () => {
 
               <div className="text-center">
                 <p className="font-body text-xs text-muted-foreground leading-relaxed italic">
-                  Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic și nu pot substitui o evaluare clinică sau o consultație realizată de un specialist în sănătate mintală (psiholog, psihoterapeut sau psihiatru). Pentru o evaluare adecvată vă rugăm să ne <Link to="/contact" className="underline hover:text-primary">contactați</Link> sau să faceți o <Link to="/programare" className="underline hover:text-primary">rezervare</Link>.
+                  Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic și nu pot substitui o evaluare clinică sau o consultație realizată de un specialist în sănătate mintală (psiholog, psihoterapeut sau psihiatru). Pentru o evaluare adecvată vă rugăm să ne <Link to="/contact" className="underline hover:text-primary">contactați</Link> sau să faceți o <Link to="/rezervare" className="underline hover:text-primary">rezervare</Link>.
                 </p>
               </div>
             </div>
