@@ -85,9 +85,31 @@ const RosenbergTestPage = () => {
           <h1 className="font-display text-2xl md:text-3xl font-semibold text-foreground mb-2">
             Scala Rosenberg
           </h1>
-          <p className="font-body text-muted-foreground mb-2 text-sm leading-relaxed">
+          <p className="font-body text-muted-foreground mb-6 text-sm leading-relaxed">
             Scala de autoevaluare a stimei de sine
           </p>
+
+          <div className="space-y-4 mb-10 rounded-xl border border-border bg-card p-5 md:p-6">
+            <div>
+              <h2 className="font-display text-base font-semibold text-foreground mb-1">Ce este Scala Rosenberg?</h2>
+              <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                Scala de Stima de Sine Rosenberg (RSES) este unul dintre cele mai utilizate instrumente psihometrice la nivel mondial, dezvoltat de sociologul Morris Rosenberg în 1965. Măsoară nivelul global al stimei de sine — adică percepția generală pe care o ai despre propria valoare ca persoană.
+              </p>
+            </div>
+            <div>
+              <h2 className="font-display text-base font-semibold text-foreground mb-1">Cui se adresează?</h2>
+              <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                Testul se adresează adolescenților și adulților care doresc să înțeleagă mai bine cum se raportează la propria persoană. Este recomandat persoanelor care se confruntă cu nesiguranță, autocritică excesivă sau care doresc o autoevaluare în contextul dezvoltării personale sau al consilierii psihologice.
+              </p>
+            </div>
+            <div>
+              <h2 className="font-display text-base font-semibold text-foreground mb-1">Particularități</h2>
+              <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                Scala conține 10 afirmații, dintre care 5 sunt formulate pozitiv și 5 negativ (itemi cu punctare inversată: 2, 5, 6, 8, 9). Scorul total variază de la 0 la 30. Interpretarea: 0-14 (stimă de sine scăzută), 15-24 (stimă de sine normală), 25-30 (stimă de sine ridicată). Timpul de completare este de aproximativ 3 minute.
+              </p>
+            </div>
+          </div>
+
           <p className="font-body text-muted-foreground/70 text-sm mb-8">
             Indicați măsura în care sunteți de acord cu fiecare afirmație de mai
             jos.
@@ -232,7 +254,7 @@ const RosenbergTestPage = () => {
 
               <div className="text-center">
                 <p className="font-body text-xs text-muted-foreground leading-relaxed italic">
-                  Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic și nu pot substitui o evaluare clinică sau o consultație realizată de un specialist în sănătate mintală (psiholog, psihoterapeut sau psihiatru). Pentru o evaluare adecvată vă rugăm să ne <Link to="/contact" className="underline hover:text-primary">contactați</Link> sau să faceți o <Link to="/programare" className="underline hover:text-primary">rezervare</Link>.
+                  Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic și nu pot substitui o evaluare clinică sau o consultație realizată de un specialist în sănătate mintală (psiholog, psihoterapeut sau psihiatru). Pentru o evaluare adecvată vă rugăm să ne <Link to="/contact" className="underline hover:text-primary">contactați</Link> sau să faceți o <Link to="/rezervare" className="underline hover:text-primary">rezervare</Link>.
                 </p>
               </div>
             </div>
@@ -271,7 +293,7 @@ const RosenbergTestPage = () => {
 
               <div className="text-center">
                 <p className="font-body text-xs text-muted-foreground leading-relaxed italic">
-                  Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic și nu pot substitui o evaluare clinică sau o consultație realizată de un specialist în sănătate mintală (psiholog, psihoterapeut sau psihiatru). Pentru o evaluare adecvată vă rugăm să ne <Link to="/contact" className="underline hover:text-primary">contactați</Link> sau să faceți o <Link to="/programare" className="underline hover:text-primary">rezervare</Link>.
+                  Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic și nu pot substitui o evaluare clinică sau o consultație realizată de un specialist în sănătate mintală (psiholog, psihoterapeut sau psihiatru). Pentru o evaluare adecvată vă rugăm să ne <Link to="/contact" className="underline hover:text-primary">contactați</Link> sau să faceți o <Link to="/rezervare" className="underline hover:text-primary">rezervare</Link>.
                 </p>
               </div>
             </div>

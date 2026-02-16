@@ -69,8 +69,45 @@ const TestsPage = () => {
                   </Button>
                 </div>
               </div>
+          </div>
+
+          {/* Tipurile de teste psihologice */}
+          <div className="mt-16">
+            <h2 className="font-display text-2xl font-semibold text-foreground mb-4">
+              Tipurile de teste psihologice
+            </h2>
+            <div className="font-body text-sm text-muted-foreground leading-relaxed space-y-3">
+              <p>
+                Testele psihologice sunt instrumente standardizate, validate științific, concepute pentru a evalua diverse aspecte ale funcționării psihice. Ele pot fi clasificate în mai multe categorii:
+              </p>
+              <ul className="list-disc pl-5 space-y-2">
+                <li><strong className="text-foreground">Teste de screening</strong> — evaluări rapide care identifică prezența potențială a unor simptome (de exemplu, depresie, anxietate). Nu oferă un diagnostic, ci o orientare inițială.</li>
+                <li><strong className="text-foreground">Teste de personalitate</strong> — explorează trăsăturile stabile ale personalității, stilul de relaționare și mecanismele de coping.</li>
+                <li><strong className="text-foreground">Teste de autoevaluare</strong> — permit individului să-și evalueze percepțiile, atitudinile și starea emoțională într-un moment dat.</li>
+                <li><strong className="text-foreground">Teste neuropsihologice</strong> — evaluează funcțiile cognitive: memorie, atenție, funcții executive, limbaj.</li>
+              </ul>
             </div>
           </div>
+
+          {/* Teste psihologice disponibile */}
+          <div className="mt-12">
+            <h2 className="font-display text-2xl font-semibold text-foreground mb-4">
+              Teste psihologice disponibile
+            </h2>
+            <div className="font-body text-sm text-muted-foreground leading-relaxed space-y-3">
+              <p>
+                Pe platforma EVA Psihologie poți completa gratuit următoarele teste validate științific:
+              </p>
+              <ul className="list-disc pl-5 space-y-2">
+                <li><strong className="text-foreground">QIDS-SR16</strong> — Inventar rapid de autoevaluare a simptomatologiei depresive. Evaluează 9 domenii ale depresiei conform criteriilor DSM, cu un scor de la 0 la 27.</li>
+                <li><strong className="text-foreground">Scala Rosenberg (RSES)</strong> — Scala de autoevaluare a stimei de sine. Măsoară percepția globală despre propria valoare, cu 10 itemi și un scor de la 0 la 30.</li>
+              </ul>
+              <p className="text-muted-foreground/70 italic mt-4">
+                Lista testelor disponibile este actualizată periodic. Rezultatele sunt trimise pe email și au un caracter strict orientativ.
+              </p>
+            </div>
+          </div>
+        </div>
         </div>
       </main>
       <Footer />
