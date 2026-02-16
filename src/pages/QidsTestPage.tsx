@@ -211,7 +211,7 @@ const QidsTestPage = () => {
 
               <div className="text-center">
                 <p className="font-body text-xs text-muted-foreground leading-relaxed italic">
-                  Acest test este destinat exclusiv scopului informativ și educațional. Rezultatele nu constituie un diagnostic psihologic și nu înlocuiesc o consultație sau evaluare realizată de către un specialist în sănătate mentală (psiholog, psihoterapeut sau psihiatru).
+                  Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic și nu pot substitui o evaluare clinică sau o consultație realizată de un specialist în sănătate mintală (psiholog, psihoterapeut sau psihiatru). Pentru o evaluare adecvată vă rugăm să ne <Link to="/contact" className="underline hover:text-primary">contactați</Link> sau să faceți o <Link to="/programare" className="underline hover:text-primary">rezervare</Link>.
                 </p>
               </div>
             </div>
@@ -243,7 +243,7 @@ const QidsTestPage = () => {
 
               <div className="text-center">
                 <p className="font-body text-xs text-muted-foreground leading-relaxed italic">
-                  Acest test este destinat exclusiv scopului informativ și educațional. Rezultatele nu constituie un diagnostic psihologic și nu înlocuiesc o consultație sau evaluare realizată de către un specialist în sănătate mentală (psiholog, psihoterapeut sau psihiatru).
+                  Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic și nu pot substitui o evaluare clinică sau o consultație realizată de un specialist în sănătate mintală (psiholog, psihoterapeut sau psihiatru). Pentru o evaluare adecvată vă rugăm să ne <Link to="/contact" className="underline hover:text-primary">contactați</Link> sau să faceți o <Link to="/programare" className="underline hover:text-primary">rezervare</Link>.
                 </p>
               </div>
             </div>
