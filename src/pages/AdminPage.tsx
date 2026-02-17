@@ -821,6 +821,7 @@ const AdminPage = () => {
                     {/* Signature */}
                     <hr style={{ border: "none", borderTop: "1px solid #e5e5e5", margin: "32px 0 16px 0" }} />
                     <div style={{ textAlign: "center", marginBottom: 16 }}>
+                      <img src="https://qytcatscrbvsoazfsvuw.supabase.co/storage/v1/object/public/email-assets/logo-eva.png" alt="EVA Psihologie" style={{ height: 72, width: "auto", margin: "0 auto 12px auto", display: "block" }} />
                       <p style={{ fontSize: 13, color: "#5c6b5e", margin: "0 0 4px 0", fontWeight: 600 }}>Cu drag,</p>
                       <p style={{ fontSize: 13, color: "#5c6b5e", margin: "0 0 2px 0" }}>Echipa EVA Psihologie</p>
                       <p style={{ fontSize: 12, color: "#8a8a8a", margin: 0, fontStyle: "italic" }}>Servicii profesionale de psihologie</p>
