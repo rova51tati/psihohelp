@@ -714,7 +714,7 @@ const AdminPage = () => {
               {/* Live email preview */}
               <div className="flex-1 min-w-0">
                 <p className="font-body text-xs text-muted-foreground mb-2 uppercase tracking-wider">Previzualizare email</p>
-                <div className="border border-border rounded-xl overflow-hidden bg-white shadow-sm">
+                <div className="border border-border rounded-xl overflow-hidden bg-white shadow-sm max-h-[80vh] overflow-y-auto">
                   <div style={{ fontFamily: "Georgia, serif", maxWidth: 600, margin: "0 auto", padding: 32, color: "#3a3a3a" }}>
                     {/* Header */}
                     <div style={{ textAlign: "center", marginBottom: 32 }}>
@@ -722,53 +722,111 @@ const AdminPage = () => {
                       <p style={{ fontSize: 14, color: "#8a8a8a", marginTop: 4 }}>Cabinet de psihologie clinică</p>
                     </div>
 
-                    {/* Content block */}
-                    <div style={{ background: "#f8f7f4", borderRadius: 12, padding: 28, marginBottom: 24 }}>
-                      <h2 style={{ fontSize: 20, color: "#5c6b5e", margin: "0 0 16px 0" }}>
-                        {emailTemplate.heading || "Rezultat {{testName}}"}
-                      </h2>
+                    {/* Intro */}
+                    <p style={{ fontSize: 15, color: "#555", lineHeight: 1.6, marginBottom: 8 }}>
+                      Îți mulțumim că ai completat testul <em>{"{{testName}}"}</em> pe site-ul nostru. Sperăm că acest test te va ajuta să înveți mai multe despre tine.
+                    </p>
+                    <p style={{ fontSize: 15, color: "#555", lineHeight: 1.6, marginBottom: 24 }}>
+                      Mai jos găsești detaliat rezultatul.
+                    </p>
 
-                      {/* Score */}
+                    {/* Heading */}
+                    <h2 style={{ fontSize: 20, fontWeight: "bold", color: "#5c6b5e", textAlign: "center", margin: "0 0 16px 0" }}>
+                      {emailTemplate.heading || "Rezultat {{testName}}"}
+                    </h2>
+
+                    {/* Rezultate Generale */}
+                    <div style={{ background: "#f8f7f4", borderRadius: 12, padding: 28, marginBottom: 24 }}>
+                      <h3 style={{ fontSize: 18, fontWeight: "bold", color: "#5c6b5e", margin: "0 0 12px 0" }}>Rezultate Generale</h3>
+
                       <div style={{ background: "white", borderRadius: 8, padding: 20, marginBottom: 16 }}>
                         <p style={{ fontSize: 14, color: "#666", margin: "0 0 8px 0" }}>Scor total</p>
                         <p style={{ fontSize: 28, fontWeight: "bold", color: "#5c6b5e", margin: 0 }}>{"{{score}}"}/{"{{maxScore}}"}</p>
                       </div>
 
-                      {/* Interpretation */}
-                      <div style={{ background: "white", borderRadius: 8, padding: 20 }}>
+                      <div style={{ background: "white", borderRadius: 8, padding: 20, marginBottom: 16 }}>
                         <p style={{ fontSize: 14, color: "#666", margin: "0 0 8px 0" }}>Evaluare</p>
                         <p style={{ fontSize: 18, fontWeight: 600, color: "#5c6b5e", margin: 0 }}>Exemplu de interpretare</p>
                       </div>
-                    </div>
 
-                    {/* Disclaimer */}
-                    <div style={{ background: "#fff9e6", borderLeft: "3px solid #d4a843", padding: 16, borderRadius: "0 8px 8px 0", marginBottom: 24 }}>
-                      <p style={{ fontSize: 13, color: "#666", margin: 0, lineHeight: 1.6 }}>
-                        {emailTemplate.disclaimer || "Acest rezultat este orientativ și nu înlocuiește consultul cu un profesionist."}
+                      <p style={{ fontSize: 14, color: "#4a4a4a", lineHeight: 1.7, margin: "12px 0 0 0" }}>
+                        Ai obținut X puncte din maximum Y. Descrierea generală a rezultatului bazată pe interpretare.
                       </p>
                     </div>
 
+                    {/* Concluzii Cheie */}
+                    <div style={{ marginBottom: 24 }}>
+                      <h3 style={{ fontSize: 18, fontWeight: "bold", color: "#5c6b5e", margin: "0 0 12px 0" }}>Concluzii Cheie</h3>
+                      <ul style={{ paddingLeft: 20, margin: 0 }}>
+                        <li style={{ fontSize: 14, color: "#4a4a4a", marginBottom: 8, lineHeight: 1.6 }}>Concluzie personalizată bazată pe scorul obținut</li>
+                        <li style={{ fontSize: 14, color: "#4a4a4a", marginBottom: 8, lineHeight: 1.6 }}>Observație relevantă despre starea evaluată</li>
+                        <li style={{ fontSize: 14, color: "#4a4a4a", marginBottom: 8, lineHeight: 1.6 }}>Aspecte pozitive sau puncte de atenție identificate</li>
+                        <li style={{ fontSize: 14, color: "#4a4a4a", marginBottom: 8, lineHeight: 1.6 }}>Perspectivă generală asupra rezultatului</li>
+                      </ul>
+                    </div>
+
+                    {/* Recomandări */}
+                    <div style={{ marginBottom: 24 }}>
+                      <h3 style={{ fontSize: 18, fontWeight: "bold", color: "#5c6b5e", margin: "0 0 12px 0" }}>Recomandări</h3>
+                      <p style={{ fontSize: 14, color: "#555", lineHeight: 1.6, margin: "0 0 12px 0" }}>
+                        Având în vedere rezultatul tău, îți recomandăm următoarele strategii:
+                      </p>
+                      <ul style={{ paddingLeft: 20, margin: 0 }}>
+                        <li style={{ fontSize: 14, color: "#4a4a4a", marginBottom: 8, lineHeight: 1.6 }}>Recomandare personalizată 1</li>
+                        <li style={{ fontSize: 14, color: "#4a4a4a", marginBottom: 8, lineHeight: 1.6 }}>Recomandare personalizată 2</li>
+                        <li style={{ fontSize: 14, color: "#4a4a4a", marginBottom: 8, lineHeight: 1.6 }}>Recomandare personalizată 3</li>
+                        <li style={{ fontSize: 14, color: "#4a4a4a", marginBottom: 8, lineHeight: 1.6 }}>Recomandare personalizată 4</li>
+                      </ul>
+                    </div>
+
+                    {/* Pașii Următori */}
+                    <div style={{ marginBottom: 24 }}>
+                      <h3 style={{ fontSize: 18, fontWeight: "bold", color: "#5c6b5e", margin: "0 0 12px 0" }}>Pașii Următori</h3>
+                      <p style={{ fontSize: 14, color: "#555", lineHeight: 1.6, margin: "0 0 12px 0" }}>
+                        Iată ce poți face în continuare:
+                      </p>
+                      <ul style={{ paddingLeft: 20, margin: 0 }}>
+                        <li style={{ fontSize: 14, color: "#4a4a4a", marginBottom: 8, lineHeight: 1.6 }}>Pas următor personalizat 1</li>
+                        <li style={{ fontSize: 14, color: "#4a4a4a", marginBottom: 8, lineHeight: 1.6 }}>Pas următor personalizat 2</li>
+                        <li style={{ fontSize: 14, color: "#4a4a4a", marginBottom: 8, lineHeight: 1.6 }}>Pas următor personalizat 3</li>
+                      </ul>
+                    </div>
+
                     {/* CTA Button */}
-                    <div style={{ textAlign: "center", marginTop: 24 }}>
+                    <div style={{ textAlign: "center", margin: "32px 0" }}>
                       <span
                         style={{
                           display: "inline-block",
                           background: "#5c6b5e",
                           color: "white",
-                          padding: "12px 28px",
+                          padding: "14px 32px",
                           borderRadius: 8,
                           textDecoration: "none",
-                          fontSize: 14,
+                          fontSize: 15,
+                          fontWeight: 600,
+                          letterSpacing: 0.5,
                         }}
                       >
-                        {emailTemplate.cta_text || "Rezervă o ședință"}
+                        {emailTemplate.cta_text || "Rezervă o ședință →"}
                       </span>
                     </div>
 
-                    {/* Footer */}
+                    {/* Disclaimer */}
+                    <div style={{ background: "#fff9e6", borderLeft: "3px solid #d4a843", padding: 16, borderRadius: "0 8px 8px 0", marginBottom: 24 }}>
+                      <p style={{ fontSize: 13, color: "#666", margin: 0, lineHeight: 1.6, fontStyle: "italic" }}>
+                        {emailTemplate.disclaimer || "Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic."}
+                      </p>
+                    </div>
+
+                    {/* Signature */}
                     <hr style={{ border: "none", borderTop: "1px solid #e5e5e5", margin: "32px 0 16px 0" }} />
+                    <div style={{ textAlign: "center", marginBottom: 16 }}>
+                      <p style={{ fontSize: 13, color: "#5c6b5e", margin: "0 0 4px 0", fontWeight: 600 }}>Cu drag,</p>
+                      <p style={{ fontSize: 13, color: "#5c6b5e", margin: "0 0 2px 0" }}>Echipa EVA Psihologie</p>
+                      <p style={{ fontSize: 12, color: "#8a8a8a", margin: 0, fontStyle: "italic" }}>Cabinet de psihologie clinică</p>
+                    </div>
                     <p style={{ fontSize: 11, color: "#aaa", textAlign: "center", margin: 0 }}>
-                      Acest email a fost trimis de EVA Psihologie • contact@evapsihologie.vip
+                      © EVA Psihologie • contact@evapsihologie.vip
                     </p>
                   </div>
                 </div>
