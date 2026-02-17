@@ -1,5 +1,5 @@
-import { Star, Quote } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -45,13 +45,16 @@ const Testimonials = () => {
   const [reviews, setReviews] = useState<GoogleReview[]>([]);
   const [placeData, setPlaceData] = useState<PlaceData | null>(null);
   const [loading, setLoading] = useState(true);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
   useEffect(() => {
     const fetchReviews = async () => {
       try {
         const { data, error } = await supabase.functions.invoke('get-google-reviews');
         if (error || !data?.success) {
-          console.error('Error fetching reviews:', error || data?.error);
           setReviews(fallbackTestimonials);
         } else {
           setPlaceData({
@@ -61,16 +64,51 @@ const Testimonials = () => {
           });
           setReviews(data.reviews.length > 0 ? data.reviews : fallbackTestimonials);
         }
-      } catch (err) {
-        console.error('Failed to fetch Google reviews:', err);
+      } catch {
         setReviews(fallbackTestimonials);
       } finally {
         setLoading(false);
       }
     };
-
     fetchReviews();
   }, []);
+
+  const updateScrollButtons = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 5);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 5);
+  }, []);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.addEventListener("scroll", updateScrollButtons);
+    updateScrollButtons();
+    return () => el.removeEventListener("scroll", updateScrollButtons);
+  }, [reviews, updateScrollButtons]);
+
+  // Auto-scroll
+  useEffect(() => {
+    if (loading || isPaused) return;
+    const interval = setInterval(() => {
+      const el = scrollRef.current;
+      if (!el) return;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (el.scrollLeft >= maxScroll - 5) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: 340, behavior: "smooth" });
+      }
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [loading, isPaused]);
+
+  const scroll = (direction: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction === "left" ? -340 : 340, behavior: "smooth" });
+  };
 
   return (
     <section className="py-24 bg-secondary/30">
@@ -107,58 +145,94 @@ const Testimonials = () => {
           </p>
         </div>
 
-        {/* Testimonials Grid */}
-        <div className="grid md:grid-cols-3 gap-8">
-          {loading
-            ? [...Array(3)].map((_, i) => (
-                <div key={i} className="bg-card p-8 rounded-xl border border-border/50">
-                  <Skeleton className="w-10 h-10 mb-4" />
-                  <Skeleton className="h-4 w-24 mb-4" />
-                  <Skeleton className="h-20 w-full mb-6" />
-                  <Skeleton className="h-5 w-32 mb-1" />
-                  <Skeleton className="h-4 w-20" />
-                </div>
-              ))
-            : reviews.map((review, index) => (
-                <div
-                  key={index}
-                  className="bg-card p-8 rounded-xl border border-border/50 shadow-soft hover:shadow-card transition-all duration-500"
-                >
-                  <Quote className="w-10 h-10 text-primary/20 mb-4" />
+        {/* Slider */}
+        <div className="relative group">
+          {/* Left arrow */}
+          {canScrollLeft && (
+            <button
+              onClick={() => scroll("left")}
+              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-card border border-border/50 shadow-soft flex items-center justify-center text-muted-foreground hover:text-foreground hover:shadow-card transition-all opacity-0 group-hover:opacity-100 -translate-x-1/2"
+              aria-label="Anterior"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+          )}
 
-                  {/* Rating */}
-                  <div className="flex gap-1 mb-4">
-                    {[...Array(review.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[hsl(var(--star-gold))] text-[hsl(var(--star-gold))]" />
-                    ))}
+          {/* Right arrow */}
+          {canScrollRight && (
+            <button
+              onClick={() => scroll("right")}
+              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-card border border-border/50 shadow-soft flex items-center justify-center text-muted-foreground hover:text-foreground hover:shadow-card transition-all opacity-0 group-hover:opacity-100 translate-x-1/2"
+              aria-label="Următor"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          )}
+
+          <div
+            ref={scrollRef}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            className="flex gap-6 overflow-x-auto scrollbar-hide scroll-smooth pb-2"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            {loading
+              ? [...Array(3)].map((_, i) => (
+                  <div
+                    key={i}
+                    className="bg-card p-8 rounded-xl border border-border/50 min-w-[320px] max-w-[380px] flex-shrink-0"
+                  >
+                    <Skeleton className="w-10 h-10 mb-4" />
+                    <Skeleton className="h-4 w-24 mb-4" />
+                    <Skeleton className="h-20 w-full mb-6" />
+                    <Skeleton className="h-5 w-32 mb-1" />
+                    <Skeleton className="h-4 w-20" />
                   </div>
+                ))
+              : reviews.map((review, index) => (
+                  <div
+                    key={index}
+                    className="bg-card p-8 rounded-xl border border-border/50 shadow-soft hover:shadow-card transition-all duration-500 min-w-[320px] max-w-[380px] flex-shrink-0"
+                  >
+                    <Quote className="w-10 h-10 text-primary/20 mb-4" />
 
-                  <p className="font-body text-muted-foreground leading-relaxed mb-6 italic">
-                    "{review.text}"
-                  </p>
+                    {/* Rating */}
+                    <div className="flex gap-1 mb-4">
+                      {[...Array(review.rating)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className="w-4 h-4 fill-[hsl(var(--star-gold))] text-[hsl(var(--star-gold))]"
+                        />
+                      ))}
+                    </div>
 
-                  <div className="flex items-center gap-3">
-                    {review.photoUrl && (
-                      <img
-                        src={review.photoUrl}
-                        alt={review.name}
-                        className="w-10 h-10 rounded-full object-cover"
-                        referrerPolicy="no-referrer"
-                      />
-                    )}
-                    <div>
-                      <p className="font-display text-lg font-medium text-foreground">
-                        {review.name}
-                      </p>
-                      {review.relativeTime && (
-                        <p className="font-body text-sm text-primary">
-                          {review.relativeTime}
-                        </p>
+                    <p className="font-body text-muted-foreground leading-relaxed mb-6 italic">
+                      "{review.text}"
+                    </p>
+
+                    <div className="flex items-center gap-3">
+                      {review.photoUrl && (
+                        <img
+                          src={review.photoUrl}
+                          alt={review.name}
+                          className="w-10 h-10 rounded-full object-cover"
+                          referrerPolicy="no-referrer"
+                        />
                       )}
+                      <div>
+                        <p className="font-display text-lg font-medium text-foreground">
+                          {review.name}
+                        </p>
+                        {review.relativeTime && (
+                          <p className="font-body text-sm text-primary">
+                            {review.relativeTime}
+                          </p>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+          </div>
         </div>
       </div>
     </section>
