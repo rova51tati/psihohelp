@@ -206,8 +206,9 @@ const QidsTestPage = () => {
                     />
                   </div>
 
-                  <p className="font-body text-sm text-primary/70 italic leading-relaxed">
-                    Datele tale vor fi păstrate doar de cabinetul EVA Psihologie – 100% Confidențial, fără spam.
+                  <p className="font-body text-sm text-primary/70 italic leading-relaxed text-center">
+                    Datele tale vor fi păstrate doar de EVA Psihologie<br />
+                    100% Confidențial, fără spam.
                   </p>
 
                   <div className="flex gap-4 pt-2">
@@ -253,8 +254,9 @@ const QidsTestPage = () => {
                   Asigură-te că verifici și folderul de spam dacă nu vezi emailul în câteva minute.
                 </p>
 
-                <p className="font-body text-sm text-primary/70 italic leading-relaxed mb-6">
-                  Datele tale vor fi păstrate doar de cabinetul EVA Psihologie – 100% Confidențial, fără spam.
+                <p className="font-body text-sm text-primary/70 italic leading-relaxed mb-6 text-center">
+                  Datele tale vor fi păstrate doar de EVA Psihologie<br />
+                  100% Confidențial, fără spam.
                 </p>
 
                 <Button variant="outline" onClick={handleReset} className="gap-2">

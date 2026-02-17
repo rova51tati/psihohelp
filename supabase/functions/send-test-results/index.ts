@@ -314,6 +314,7 @@ serve(async (req) => {
         <hr style="border: none; border-top: 1px solid #e5e5e5; margin: 32px 0 16px 0;" />
         
         <div style="text-align: center; margin-bottom: 16px;">
+          <img src="https://qytcatscrbvsoazfsvuw.supabase.co/storage/v1/object/public/email-assets/logo-eva.png" alt="EVA Psihologie" style="height: 72px; width: auto; margin: 0 auto 12px auto; display: block;" />
           <p style="font-size: 13px; color: #5c6b5e; margin: 0 0 4px 0; font-weight: 600;">Cu drag,</p>
           <p style="font-size: 13px; color: #5c6b5e; margin: 0 0 2px 0;">Echipa EVA Psihologie</p>
           <p style="font-size: 12px; color: #8a8a8a; margin: 0; font-style: italic;">Servicii profesionale de psihologie</p>
