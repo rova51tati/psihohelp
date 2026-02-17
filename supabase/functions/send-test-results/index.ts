@@ -236,7 +236,7 @@ serve(async (req) => {
       <div style="font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; padding: 32px; color: #3a3a3a;">
         <div style="text-align: center; margin-bottom: 32px;">
           <h1 style="font-size: 24px; color: #5c6b5e; margin: 0;">EVA Psihologie</h1>
-          <p style="font-size: 14px; color: #8a8a8a; margin-top: 4px;">Cabinet de psihologie clinică</p>
+          <p style="font-size: 14px; color: #8a8a8a; margin-top: 4px;">Servicii profesionale de psihologie</p>
         </div>
 
         <p style="font-size: 15px; color: #555; line-height: 1.6; margin-bottom: 8px;">
@@ -316,7 +316,7 @@ serve(async (req) => {
         <div style="text-align: center; margin-bottom: 16px;">
           <p style="font-size: 13px; color: #5c6b5e; margin: 0 0 4px 0; font-weight: 600;">Cu drag,</p>
           <p style="font-size: 13px; color: #5c6b5e; margin: 0 0 2px 0;">Echipa EVA Psihologie</p>
-          <p style="font-size: 12px; color: #8a8a8a; margin: 0; font-style: italic;">Cabinet de psihologie clinică</p>
+          <p style="font-size: 12px; color: #8a8a8a; margin: 0; font-style: italic;">Servicii profesionale de psihologie</p>
         </div>
 
         <p style="font-size: 11px; color: #aaa; text-align: center; margin: 0;">
