@@ -719,7 +719,7 @@ const AdminPage = () => {
                     {/* Header */}
                     <div style={{ textAlign: "center", marginBottom: 32 }}>
                       <h1 style={{ fontSize: 24, color: "#5c6b5e", margin: 0 }}>EVA Psihologie</h1>
-                      <p style={{ fontSize: 14, color: "#8a8a8a", marginTop: 4 }}>Cabinet de psihologie clinică</p>
+                      <p style={{ fontSize: 14, color: "#8a8a8a", marginTop: 4 }}>Servicii profesionale de psihologie</p>
                     </div>
 
                     {/* Intro */}
@@ -823,7 +823,7 @@ const AdminPage = () => {
                     <div style={{ textAlign: "center", marginBottom: 16 }}>
                       <p style={{ fontSize: 13, color: "#5c6b5e", margin: "0 0 4px 0", fontWeight: 600 }}>Cu drag,</p>
                       <p style={{ fontSize: 13, color: "#5c6b5e", margin: "0 0 2px 0" }}>Echipa EVA Psihologie</p>
-                      <p style={{ fontSize: 12, color: "#8a8a8a", margin: 0, fontStyle: "italic" }}>Cabinet de psihologie clinică</p>
+                      <p style={{ fontSize: 12, color: "#8a8a8a", margin: 0, fontStyle: "italic" }}>Servicii profesionale de psihologie</p>
                     </div>
                     <p style={{ fontSize: 11, color: "#aaa", textAlign: "center", margin: 0 }}>
                       © EVA Psihologie • contact@evapsihologie.vip
