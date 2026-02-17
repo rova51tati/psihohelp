@@ -813,7 +813,7 @@ const AdminPage = () => {
 
                     {/* Disclaimer */}
                     <div style={{ background: "#fff9e6", borderLeft: "3px solid #d4a843", padding: 16, borderRadius: "0 8px 8px 0", marginBottom: 24 }}>
-                      <p style={{ fontSize: 13, color: "#666", margin: 0, lineHeight: 1.6, fontStyle: "italic" }}>
+                      <p style={{ fontSize: 13, color: "#666", margin: 0, lineHeight: 1.6, fontStyle: "italic", textAlign: "center" }}>
                         {emailTemplate.disclaimer || "Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic."}
                       </p>
                     </div>

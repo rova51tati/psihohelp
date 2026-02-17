@@ -306,7 +306,7 @@ serve(async (req) => {
         </div>
 
         <div style="background: #fff9e6; border-left: 3px solid #d4a843; padding: 16px; border-radius: 0 8px 8px 0; margin-bottom: 24px;">
-          <p style="font-size: 13px; color: #666; margin: 0; line-height: 1.6; font-style: italic;">
+          <p style="font-size: 13px; color: #666; margin: 0; line-height: 1.6; font-style: italic; text-align: center;">
             ${disclaimer}
           </p>
         </div>
