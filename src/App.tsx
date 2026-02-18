@@ -16,6 +16,11 @@ const TermsConditions = lazy(() => import("./pages/TermsConditions"));
 const TestsPage = lazy(() => import("./pages/TestsPage"));
 const QidsTestPage = lazy(() => import("./pages/QidsTestPage"));
 const RosenbergTestPage = lazy(() => import("./pages/RosenbergTestPage"));
+const Gad7TestPage = lazy(() => import("./pages/Gad7TestPage"));
+const AuditTestPage = lazy(() => import("./pages/AuditTestPage"));
+const TipiTestPage = lazy(() => import("./pages/TipiTestPage"));
+const MiniIpipTestPage = lazy(() => import("./pages/MiniIpipTestPage"));
+const RelationalTestPage = lazy(() => import("./pages/RelationalTestPage"));
 
 const queryClient = new QueryClient();
 
@@ -41,6 +46,11 @@ const App = () => (
             <Route path="/teste" element={<TestsPage />} />
             <Route path="/teste/qids-sr16" element={<QidsTestPage />} />
             <Route path="/teste/rosenberg" element={<RosenbergTestPage />} />
+            <Route path="/teste/gad-7" element={<Gad7TestPage />} />
+            <Route path="/teste/audit" element={<AuditTestPage />} />
+            <Route path="/teste/tipi" element={<TipiTestPage />} />
+            <Route path="/teste/mini-ipip" element={<MiniIpipTestPage />} />
+            <Route path="/teste/scala-relationala" element={<RelationalTestPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
