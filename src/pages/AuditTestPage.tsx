@@ -103,7 +103,8 @@ const AuditTestPage = () => {
             <div>
               <h2 className="font-display text-base font-semibold text-foreground mb-1">Particularități</h2>
               <p className="font-body text-sm text-muted-foreground leading-relaxed">
-                10 întrebări grupate în 3 domenii: consum (Q1–Q3), simptome de dependență (Q4–Q6) și consecințe nocive (Q7–Q10). Scor total: 0–40. Interpretare: 0–7 (risc scăzut), 8–15 (consum riscant), 16–19 (consum nociv), 20+ (posibilă dependență).
+                10 întrebări grupate în 3 domenii: consum (Q1–Q3), simptome de dependență (Q4–Q6) și consecințe nocive (Q7–Q10). Scor total: 0–40. Interpretare: 0–7 (risc scăzut), 8–15 (consum riscant), 16–19 (consum nociv), 20+ (posibilă dependență).<br />
+                <span className="font-medium text-foreground/80">1 drink = 1 unitate = 12 g alcool pur = 1 bere (350 ml) = 1 pahar vin (150 ml) = 1 shot de tărie (40 ml).</span>
               </p>
             </div>
           </div>
