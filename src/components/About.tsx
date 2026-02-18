@@ -33,7 +33,8 @@ De asemenea, în fiecare zi încerc să mă dezvolt continuu, să învăț și s
   imageScale: 1,
   experience: "1+",
   credentials: ["Licență în Psihologie Clinică", "Master în Psihologie Clinică și Tehnici de Intervenție prin Consiliere și Psihoterapie", "Membru al Colegiului Psihologilor din România", "Curs Intensiv de Consiliere Psihologică: structură, metode eclectice, strategie de intervenție", "Curs Intervenţia Psihoterapeutică în Dependenţele de Substanţe şi Comportamente Autodistructive", "Formare Adicții și Adolescenți"],
-  bio: `Psiholog Clinician și Consilier în Dezvoltare Personală, sunt o persoană creativă, ambițioasă, îmi place să ajut oamenii, am putea spune că uneori chiar depășind așteptările acestora.
+  bio: `Psiholog Clinician și Consilier în Dezvoltare Personală.
+Sunt o persoană creativă, ambițioasă, îmi place să ajut oamenii, am putea spune că uneori chiar depășind așteptările acestora.
 
 În timpul liber îmi place să practic sport (volei și exerciții fizice pentru menținere), să studiez și să petrec timpul cu familia.
 
