@@ -168,13 +168,13 @@ const TestsPage = () => {
                 Pe platforma EVA Psihologie poți completa gratuit următoarele teste validate științific:
               </p>
               <ul className="list-disc pl-5 space-y-2">
-                <li><strong className="text-foreground">QIDS-SR16</strong> — Inventar rapid de autoevaluare a simptomatologiei depresive. Evaluează 9 domenii ale depresiei conform criteriilor DSM, cu un scor de la 0 la 27.</li>
-                <li><strong className="text-foreground">Scala Rosenberg (RSES)</strong> — Scala de autoevaluare a stimei de sine. Măsoară percepția globală despre propria valoare, cu 10 itemi și un scor de la 0 la 30.</li>
-                <li><strong className="text-foreground">GAD-7</strong> <span className="text-muted-foreground/60 text-xs">(Instrument Necomercial)</span> — Screening al anxietății generalizate în 7 itemi, scor 0–21.</li>
                 <li><strong className="text-foreground">AUDIT</strong> <span className="text-muted-foreground/60 text-xs">(Instrument Necomercial)</span> — Identificarea consumului problematic de alcool, 10 itemi, scor 0–40, dezvoltat de OMS.</li>
-                <li><strong className="text-foreground">TIPI</strong> <span className="text-muted-foreground/60 text-xs">(Instrument Necomercial)</span> — Profil rapid Big Five în 10 itemi.</li>
+                <li><strong className="text-foreground">GAD-7</strong> <span className="text-muted-foreground/60 text-xs">(Instrument Necomercial)</span> — Screening al anxietății generalizate în 7 itemi, scor 0–21.</li>
                 <li><strong className="text-foreground">Mini-IPIP</strong> <span className="text-muted-foreground/60 text-xs">(Instrument Necomercial)</span> — Big Five personalitate, 20 itemi, 4 per dimensiune.</li>
+                <li><strong className="text-foreground">QIDS-SR16</strong> <span className="text-muted-foreground/60 text-xs">(Instrument Necomercial)</span> — Inventar rapid de autoevaluare a simptomatologiei depresive. Evaluează 9 domenii ale depresiei conform criteriilor DSM, cu un scor de la 0 la 27.</li>
                 <li><strong className="text-foreground">Scala Relațională</strong> <span className="text-muted-foreground/60 text-xs">(Instrument Necomercial)</span> — Satisfacție în cuplu și limbajele iubirii, 10 itemi.</li>
+                <li><strong className="text-foreground">Scala Rosenberg (RSES)</strong> <span className="text-muted-foreground/60 text-xs">(Instrument Necomercial)</span> — Scala de autoevaluare a stimei de sine. Măsoară percepția globală despre propria valoare, cu 10 itemi și un scor de la 0 la 30.</li>
+                <li><strong className="text-foreground">TIPI</strong> <span className="text-muted-foreground/60 text-xs">(Instrument Necomercial)</span> — Profil rapid Big Five în 10 itemi.</li>
               </ul>
               <p className="text-muted-foreground/70 italic mt-4">
                 Lista testelor disponibile este actualizată periodic. Rezultatele sunt trimise pe email și au un caracter strict orientativ.
