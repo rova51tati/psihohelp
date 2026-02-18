@@ -16,34 +16,6 @@ interface TestCard {
 
 const tests: TestCard[] = [
   {
-    icon: <ClipboardList className="w-6 h-6" />,
-    title: "QIDS-SR16",
-    subtitle: "Inventar rapid de autoevaluare a simptomatologiei depresive",
-    description:
-      "Acest chestionar evaluează principalele simptome ale depresiei — tulburări de somn, modificări ale apetitului și greutății, nivel de energie, dispoziție, concentrare și gânduri negative — oferindu-ți o imagine orientativă asupra stării tale emoționale din ultima săptămână.",
-    meta: "16 întrebări · ~5 minute",
-    link: "/teste/qids-sr16",
-  },
-  {
-    icon: <Heart className="w-6 h-6" />,
-    title: "Scala Rosenberg",
-    subtitle: "Scala de autoevaluare a stimei de sine",
-    description:
-      "Dezvoltată de sociologul Morris Rosenberg, această scală măsoară nivelul global al stimei de sine — adică felul în care te percepi și te valorizezi ca persoană. Este unul dintre cele mai utilizate instrumente de evaluare psihologică la nivel mondial.",
-    meta: "10 întrebări · ~3 minute",
-    link: "/teste/rosenberg",
-  },
-  {
-    icon: <Zap className="w-6 h-6" />,
-    title: "GAD-7",
-    subtitle: "Chestionar pentru Tulburarea de Anxietate Generalizată",
-    description:
-      "Dezvoltat de Robert L. Spitzer și Kurt Kroenke (2006), GAD-7 este un instrument clinic standardizat de screening al anxietății generalizate, validat în populație generală și în mediul clinic. Evaluează frecvența a 7 simptome core de anxietate din ultimele 2 săptămâni, cu un scor de la 0 la 21.",
-    meta: "7 întrebări · ~2 minute",
-    link: "/teste/gad-7",
-    nonCommercial: true,
-  },
-  {
     icon: <Wine className="w-6 h-6" />,
     title: "AUDIT",
     subtitle: "Chestionar pentru consumul de alcool (OMS)",
@@ -54,13 +26,13 @@ const tests: TestCard[] = [
     nonCommercial: true,
   },
   {
-    icon: <Users className="w-6 h-6" />,
-    title: "TIPI",
-    subtitle: "Ten-Item Personality Inventory – Big Five",
+    icon: <Zap className="w-6 h-6" />,
+    title: "GAD-7",
+    subtitle: "Chestionar pentru Tulburarea de Anxietate Generalizată",
     description:
-      "Inventarul de personalitate în 10 itemi (Gosling et al., 2003) oferă o estimare rapidă a celor 5 trăsături majore de personalitate: Extraversie, Agreabilitate, Conștiinciozitate, Stabilitate Emoțională și Deschidere. Ideal pentru o primă orientare în profilul tău de personalitate.",
-    meta: "10 întrebări · ~2 minute",
-    link: "/teste/tipi",
+      "Dezvoltat de Robert L. Spitzer și Kurt Kroenke (2006), GAD-7 este un instrument clinic standardizat de screening al anxietății generalizate, validat în populație generală și în mediul clinic. Evaluează frecvența a 7 simptome core de anxietate din ultimele 2 săptămâni, cu un scor de la 0 la 21.",
+    meta: "7 întrebări · ~2 minute",
+    link: "/teste/gad-7",
     nonCommercial: true,
   },
   {
@@ -74,13 +46,43 @@ const tests: TestCard[] = [
     nonCommercial: true,
   },
   {
-    icon: <HeartHandshake className="w-6 h-6" />,
+    icon: <ClipboardList className="w-6 h-6" />,
+    title: "QIDS-SR16",
+    subtitle: "Inventar rapid de autoevaluare a simptomatologiei depresive",
+    description:
+      "Acest chestionar evaluează principalele simptome ale depresiei — tulburări de somn, modificări ale apetitului și greutății, nivel de energie, dispoziție, concentrare și gânduri negative — oferindu-ți o imagine orientativă asupra stării tale emoționale din ultima săptămână.",
+    meta: "16 întrebări · ~5 minute",
+    link: "/teste/qids-sr16",
+    nonCommercial: true,
+  },
+  {
+    icon: <Heart className="w-6 h-6" />,
     title: "Scala Relațională",
     subtitle: "Satisfacția în relație & Limbajele Iubirii",
     description:
       "Chestionar combinat care evaluează satisfacția generală în relația de cuplu (5 dimensiuni: apreciere, comunicare, siguranță emoțională, conexiune, timp de calitate) și identifică limbajul iubirii dominant — modul în care preferi să primești și să oferi afecțiune.",
     meta: "10 întrebări · ~3 minute",
     link: "/teste/scala-relationala",
+    nonCommercial: true,
+  },
+  {
+    icon: <HeartHandshake className="w-6 h-6" />,
+    title: "Scala Rosenberg",
+    subtitle: "Scala de autoevaluare a stimei de sine",
+    description:
+      "Dezvoltată de sociologul Morris Rosenberg, această scală măsoară nivelul global al stimei de sine — adică felul în care te percepi și te valorizezi ca persoană. Este unul dintre cele mai utilizate instrumente de evaluare psihologică la nivel mondial.",
+    meta: "10 întrebări · ~3 minute",
+    link: "/teste/rosenberg",
+    nonCommercial: true,
+  },
+  {
+    icon: <Users className="w-6 h-6" />,
+    title: "TIPI",
+    subtitle: "Ten-Item Personality Inventory – Big Five",
+    description:
+      "Inventarul de personalitate în 10 itemi (Gosling et al., 2003) oferă o estimare rapidă a celor 5 trăsături majore de personalitate: Extraversie, Agreabilitate, Conștiinciozitate, Stabilitate Emoțională și Deschidere. Ideal pentru o primă orientare în profilul tău de personalitate.",
+    meta: "10 întrebări · ~2 minute",
+    link: "/teste/tipi",
     nonCommercial: true,
   },
 ];
