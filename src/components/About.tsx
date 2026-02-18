@@ -17,7 +17,8 @@ const teamMembers = [{
   imageScale: 1,
   experience: "1+",
   credentials: ["Licență în Psihologie Clinică", "Master în Psihologie Clinică și Tehnici de Intervenție prin Consiliere și Psihoterapie", "Membru al Colegiului Psihologilor din România", "Curs Intensiv de Consiliere Psihologică: structură, metode eclectice, strategie de intervenție", "Tehnici Creative în Consilierea Copiilor"],
-  bio: `Psiholog Clinician și Consilier în Dezvoltare Personală. Sunt pasionată de tot ce înseamnă evoluție umană și îmi dedic carierei mele sprijinirea celor care își doresc să se cunoască mai bine și să își atingă potențialul maxim.
+  bio: `Psiholog Clinician și Consilier în Dezvoltare Personală.
+Sunt pasionată de tot ce înseamnă evoluție umană și îmi dedic carierei mele sprijinirea celor care își doresc să se cunoască mai bine și să își atingă potențialul maxim.
 
 În timpul meu liber, îmi place să mă bucur de momente de calitate, fie prin lectură, relaxare sau plimbări în natură.
 
