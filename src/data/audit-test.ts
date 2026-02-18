@@ -12,12 +12,12 @@ export const auditQuestions: AuditQuestion[] = [
   },
   {
     id: 2,
-    text: "Câte băuturi standard consumi într-o zi obișnuită în care bei?",
+    text: "Câte drinks (unități) consumi într-o zi obișnuită în care bei?",
     options: ["1 sau 2", "3 sau 4", "5 sau 6", "7, 8 sau 9", "10 sau mai mult"],
   },
   {
     id: 3,
-    text: "Cât de des consumi 6 sau mai multe băuturi standard la o singură ocazie?",
+    text: "Cât de des consumi 6 sau mai multe drinks (unități) la o singură ocazie?",
     options: ["Niciodată", "Mai rar decât lunar", "Lunar", "Săptămânal", "Zilnic sau aproape zilnic"],
   },
   {
