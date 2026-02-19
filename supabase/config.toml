@@ -1,5 +1,8 @@
 project_id = "qytcatscrbvsoazfsvuw"
 
+[functions.send-contact-message]
+verify_jwt = false
+
 [functions.update-service-price]
 verify_jwt = false
 
