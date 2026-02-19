@@ -1,7 +1,15 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { Facebook, Instagram } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { bookableServices } from "@/data/services";
+
+const TikTokIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+  </svg>
+);
 
 const TermsConditions = () => {
   useEffect(() => {
@@ -57,7 +65,7 @@ const TermsConditions = () => {
                   </p>
                   <p className="text-muted-foreground leading-relaxed">
                     <strong className="text-foreground">Website:</strong>{" "}
-                    <a href="https://evapsihologie.lovable.app" className="text-primary hover:underline">evapsihologie.lovable.app</a>
+                    <a href="https://evapsihologie.vip" className="text-primary hover:underline">evapsihologie.vip</a>
                   </p>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
@@ -98,20 +106,18 @@ const TermsConditions = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {[
-                        { name: "Psihologie clinică (evaluare și testare psihologică)", duration: "50 min", price: "250 RON" },
-                        { name: "Consiliere psihologică individuală (1 la 1)", duration: "50 min", price: "200 RON" },
-                        { name: "Consiliere în dependențe", duration: "50 min", price: "200 RON" },
-                        { name: "Ateliere de dezvoltare personală (copii și adolescenți)", duration: "50 min", price: "150 RON" },
-                        { name: "Grupuri de suport pentru adulți", duration: "50 min", price: "100 RON" },
-                        { name: "Ședințe online", duration: "50 min", price: "tarif identic cu cel fizic" },
-                      ].map((s, i) => (
+                      {bookableServices.map((s, i) => (
                         <tr key={i} className={i % 2 === 0 ? "bg-secondary/10" : "bg-transparent"}>
-                          <td className="text-muted-foreground px-4 py-3">{s.name}</td>
-                          <td className="text-muted-foreground px-4 py-3 text-center">{s.duration}</td>
-                          <td className="text-foreground font-medium px-4 py-3 text-center">{s.price}</td>
+                          <td className="text-muted-foreground px-4 py-3">{s.title}</td>
+                          <td className="text-muted-foreground px-4 py-3 text-center">{s.duration} min</td>
+                          <td className="text-foreground font-medium px-4 py-3 text-center">{s.price} RON</td>
                         </tr>
                       ))}
+                      <tr className="bg-transparent">
+                        <td className="text-muted-foreground px-4 py-3">Ședințe online</td>
+                        <td className="text-muted-foreground px-4 py-3 text-center">50 min</td>
+                        <td className="text-foreground font-medium px-4 py-3 text-center">tarif identic cu cel fizic</td>
+                      </tr>
                     </tbody>
                   </table>
                 </div>
@@ -465,12 +471,18 @@ const TermsConditions = () => {
                   <p className="text-muted-foreground leading-relaxed mb-2">
                     <strong className="text-foreground">Adresă:</strong> Str. Avram Iancu nr. 7, Mun. Bistrița, Jud. Bistrița-Năsăud
                   </p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    <strong className="text-foreground">Social media:</strong>{" "}
-                    <a href="https://www.facebook.com/profile.php?id=61566326768824" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline mr-3">Facebook</a>
-                    <a href="https://www.instagram.com/scpp.eva/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline mr-3">Instagram</a>
-                    <a href="https://www.tiktok.com/@eva.psihologie" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">TikTok</a>
-                  </p>
+                  <div className="flex items-center gap-2 mt-2">
+                    <strong className="text-foreground">Social media:</strong>
+                    <a href="https://www.facebook.com/profile.php?id=61566326768824" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300" aria-label="Facebook">
+                      <Facebook className="w-4 h-4" />
+                    </a>
+                    <a href="https://www.instagram.com/scpp.eva/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300" aria-label="Instagram">
+                      <Instagram className="w-4 h-4" />
+                    </a>
+                    <a href="https://www.tiktok.com/@eva.psihologie?_r=1&_t=ZN-942yRa0QG1e" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300" aria-label="TikTok">
+                      <TikTokIcon className="w-4 h-4" />
+                    </a>
+                  </div>
                 </div>
               </section>
 
