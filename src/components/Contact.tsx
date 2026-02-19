@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import logoEva from "@/assets/logo-eva.png";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 const contactInfo = [
   {
@@ -29,11 +32,44 @@ const contactInfo = [
 ];
 
 const Contact = () => {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      toast.error("Câmpurile nume, email și mesaj sunt obligatorii.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("send-contact-message", {
+        body: { name: name.trim(), phone: phone.trim(), email: email.trim(), message: message.trim() },
+      });
+
+      if (error || !data?.success) {
+        throw new Error(error?.message || data?.error || "Eroare la trimitere");
+      }
+
+      toast.success("Mesajul a fost trimis cu succes! Vă vom contacta în curând.");
+      setName("");
+      setPhone("");
+      setEmail("");
+      setMessage("");
+    } catch (err: any) {
+      toast.error("A apărut o eroare. Vă rugăm să încercați din nou sau să ne contactați direct.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <section id="contact" className="py-24 relative overflow-hidden">
-      {/* Background Logo */}
-      {/* Background logo is now inside the contact info column */}
-      
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16">
           {/* Left Side - Info */}
@@ -94,15 +130,18 @@ const Contact = () => {
               Trimite un mesaj
             </h3>
             
-            <form className="space-y-6">
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="font-body text-sm text-foreground mb-2 block">
-                    Nume
+                    Nume <span className="text-destructive">*</span>
                   </label>
                   <Input 
                     placeholder="Numele tău" 
                     className="font-body bg-background"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
                   />
                 </div>
                 <div>
@@ -112,28 +151,36 @@ const Contact = () => {
                   <Input 
                     placeholder="+40..." 
                     className="font-body bg-background"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
                   />
                 </div>
               </div>
               
               <div>
                 <label className="font-body text-sm text-foreground mb-2 block">
-                  Email
+                  Email <span className="text-destructive">*</span>
                 </label>
                 <Input 
                   type="email"
                   placeholder="email@exemplu.ro" 
                   className="font-body bg-background"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
                 />
               </div>
               
               <div>
                 <label className="font-body text-sm text-foreground mb-2 block">
-                  Mesaj
+                  Mesaj <span className="text-destructive">*</span>
                 </label>
                 <Textarea 
                   placeholder="Acest spațiu este pentru tine, poți începe de oriunde simți. Te invit să notezi, pe scurt, ce anume ai dori să discutăm..." 
                   className="font-body bg-background min-h-[150px]"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  required
                 />
               </div>
 
@@ -141,8 +188,8 @@ const Contact = () => {
                 Informațiile tale sunt confidențiale și protejate conform GDPR.
               </p>
               
-              <Button type="submit" size="lg" className="w-full font-body">
-                Trimite mesajul
+              <Button type="submit" size="lg" className="w-full font-body" disabled={loading}>
+                {loading ? "Se trimite..." : "Trimite mesajul"}
               </Button>
             </form>
           </div>
