@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Facebook, Instagram } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { bookableServices } from "@/data/services";
+import { useServicePrices } from "@/hooks/use-service-prices";
 
 const TikTokIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -15,6 +15,8 @@ const TermsConditions = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, []);
+
+  const { data: servicePrices = [], isLoading: pricesLoading } = useServicePrices();
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -106,14 +108,20 @@ const TermsConditions = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {bookableServices.map((s, i) => (
-                        <tr key={i} className={i % 2 === 0 ? "bg-secondary/10" : "bg-transparent"}>
-                          <td className="text-muted-foreground px-4 py-3">{s.title}</td>
-                          <td className="text-muted-foreground px-4 py-3 text-center">{s.duration} min</td>
-                          <td className="text-foreground font-medium px-4 py-3 text-center">{s.price} RON</td>
+                      {pricesLoading ? (
+                        <tr>
+                          <td colSpan={3} className="text-muted-foreground px-4 py-3 text-center">Se încarcă tarifele...</td>
                         </tr>
-                      ))}
-                      <tr className="bg-transparent">
+                      ) : (
+                        servicePrices.map((s, i) => (
+                          <tr key={s.slug} className={i % 2 === 0 ? "bg-secondary/10" : "bg-transparent"}>
+                            <td className="text-muted-foreground px-4 py-3">{s.title}</td>
+                            <td className="text-muted-foreground px-4 py-3 text-center">{s.duration} min</td>
+                            <td className="text-foreground font-medium px-4 py-3 text-center">{s.price} RON</td>
+                          </tr>
+                        ))
+                      )}
+                      <tr className={servicePrices.length % 2 === 0 ? "bg-secondary/10" : "bg-transparent"}>
                         <td className="text-muted-foreground px-4 py-3">Ședințe online</td>
                         <td className="text-muted-foreground px-4 py-3 text-center">50 min</td>
                         <td className="text-foreground font-medium px-4 py-3 text-center">tarif identic cu cel fizic</td>
