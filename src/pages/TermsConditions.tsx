@@ -19,7 +19,7 @@ const TermsConditions = () => {
             </h1>
             
             <p className="font-body text-muted-foreground mb-8">
-              Ultima actualizare: 1 februarie 2025
+              Ultima actualizare: 19 februarie 2025
             </p>
 
             <div className="prose prose-lg max-w-none font-body text-foreground/90">
@@ -45,11 +45,19 @@ const TermsConditions = () => {
                   <p className="text-muted-foreground leading-relaxed mb-2">
                     <strong className="text-foreground">Sediu:</strong> Str. Avram Iancu nr. 7, Mun. Bistrița, Jud. Bistrița-Năsăud
                   </p>
-                  <p className="text-muted-foreground leading-relaxed">
+                  <p className="text-muted-foreground leading-relaxed mb-2">
+                    <strong className="text-foreground">Telefon:</strong>{" "}
+                    <a href="tel:+40755913803" className="text-primary hover:underline">0755 913 803</a>
+                  </p>
+                  <p className="text-muted-foreground leading-relaxed mb-2">
                     <strong className="text-foreground">Email:</strong>{" "}
-                     <a href="mailto:contact@evapsihologie.vip" className="text-primary hover:underline">
+                    <a href="mailto:contact@evapsihologie.vip" className="text-primary hover:underline">
                       contact@evapsihologie.vip
                     </a>
+                  </p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    <strong className="text-foreground">Website:</strong>{" "}
+                    <a href="https://evapsihologie.lovable.app" className="text-primary hover:underline">evapsihologie.lovable.app</a>
                   </p>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
@@ -77,54 +85,121 @@ const TermsConditions = () => {
                   3. Serviciile Oferite
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
-                  Cabinetul oferă următoarele categorii de servicii de psihologie și consiliere:
+                  Cabinetul oferă următoarele categorii de servicii de psihologie și consiliere, prestate de
+                  psihologi autorizați înregistrați la Colegiul Psihologilor din România:
                 </p>
-                <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                  <li>Psihologie clinică - evaluare și testare psihologică</li>
-                  <li>Consiliere psihologică individuală (1 la 1)</li>
-                  <li>Ateliere de dezvoltare personală pentru copii și adolescenți</li>
-                  <li>Grupuri de suport pentru adulți</li>
-                  <li>Consiliere în dependențe</li>
-                  <li>Ședințe online</li>
-                </ul>
-                <p className="text-muted-foreground leading-relaxed mt-4">
-                  Serviciile de psihologie nu reprezintă tratament medical și nu înlocuiesc consultația medicală 
+                <div className="overflow-x-auto mb-4">
+                  <table className="w-full text-sm border-collapse">
+                    <thead>
+                      <tr className="bg-primary/10">
+                        <th className="text-left font-display font-medium text-foreground px-4 py-3 rounded-tl-lg">Serviciu</th>
+                        <th className="text-center font-display font-medium text-foreground px-4 py-3">Durată</th>
+                        <th className="text-center font-display font-medium text-foreground px-4 py-3 rounded-tr-lg">Tarif</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[
+                        { name: "Psihologie clinică (evaluare și testare psihologică)", duration: "50 min", price: "250 RON" },
+                        { name: "Consiliere psihologică individuală (1 la 1)", duration: "50 min", price: "200 RON" },
+                        { name: "Consiliere în dependențe", duration: "50 min", price: "200 RON" },
+                        { name: "Ateliere de dezvoltare personală (copii și adolescenți)", duration: "50 min", price: "150 RON" },
+                        { name: "Grupuri de suport pentru adulți", duration: "50 min", price: "100 RON" },
+                        { name: "Ședințe online", duration: "50 min", price: "tarif identic cu cel fizic" },
+                      ].map((s, i) => (
+                        <tr key={i} className={i % 2 === 0 ? "bg-secondary/10" : "bg-transparent"}>
+                          <td className="text-muted-foreground px-4 py-3">{s.name}</td>
+                          <td className="text-muted-foreground px-4 py-3 text-center">{s.duration}</td>
+                          <td className="text-foreground font-medium px-4 py-3 text-center">{s.price}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  Serviciile de psihologie nu reprezintă tratament medical și nu înlocuiesc consultația medicală
                   sau tratamentul psihiatric atunci când acestea sunt necesare.
+                </p>
+              </section>
+
+              {/* Echipa */}
+              <section className="mb-12">
+                <h2 className="font-display text-2xl font-medium text-foreground mb-4">
+                  4. Echipa Profesională
+                </h2>
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  Serviciile sunt prestate de psihologi clinicieni autorizați, membri ai Colegiului Psihologilor din România:
+                </p>
+                <div className="grid md:grid-cols-2 gap-4 mb-4">
+                  <div className="bg-primary/5 rounded-lg p-5">
+                    <h3 className="font-display text-lg font-medium text-foreground mb-2">Psiholog Clinician Voica Denise</h3>
+                    <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm">
+                      <li>Licență în Psihologie Clinică</li>
+                      <li>Master în Psihologie Clinică și Tehnici de Intervenție prin Consiliere și Psihoterapie</li>
+                      <li>Membră a Colegiului Psihologilor din România</li>
+                      <li>Specializare: consiliere individuală, dezvoltare personală</li>
+                    </ul>
+                  </div>
+                  <div className="bg-primary/5 rounded-lg p-5">
+                    <h3 className="font-display text-lg font-medium text-foreground mb-2">Psiholog Clinician Ciorean Vasile</h3>
+                    <ul className="list-disc list-inside text-muted-foreground space-y-1 text-sm">
+                      <li>Licență în Psihologie Clinică</li>
+                      <li>Master în Psihologie Clinică și Tehnici de Intervenție prin Consiliere și Psihoterapie</li>
+                      <li>Membru al Colegiului Psihologilor din România</li>
+                      <li>Specializare: dependențe de substanțe și comportamente autodistructive, adicții și adolescenți</li>
+                    </ul>
+                  </div>
+                </div>
+                <p className="text-muted-foreground leading-relaxed text-sm">
+                  Clientul poate solicita la programare preferința pentru unul dintre psihologi. Cabinetul
+                  va onora solicitarea în funcție de disponibilitate.
                 </p>
               </section>
 
               {/* Programări */}
               <section className="mb-12">
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
-                  4. Programări și Anulări
+                  5. Programări și Anulări
                 </h2>
                 <div className="space-y-4">
                   <div className="bg-primary/5 rounded-lg p-4">
                     <h3 className="font-display text-lg font-medium text-foreground mb-2">
-                      4.1. Programarea ședințelor
+                      5.1. Modalități de programare
                     </h3>
                     <p className="text-muted-foreground text-sm">
-                      Programările se pot realiza telefonic, prin email sau prin formularul de contact de pe site. 
+                      Programările se pot realiza: telefonic la <a href="tel:+40755913803" className="text-primary hover:underline">0755 913 803</a>,
+                      prin email la <a href="mailto:contact@evapsihologie.vip" className="text-primary hover:underline">contact@evapsihologie.vip</a>,
+                      prin formularul de contact de pe site sau prin sistemul de rezervare online disponibil la{" "}
+                      <Link to="/rezervare" className="text-primary hover:underline">/rezervare</Link>.
                       Confirmarea programării se face de către Cabinet prin telefon, email sau SMS.
                     </p>
                   </div>
                   <div className="bg-primary/5 rounded-lg p-4">
                     <h3 className="font-display text-lg font-medium text-foreground mb-2">
-                      4.2. Anularea sau reprogramarea
+                      5.2. Program de lucru
                     </h3>
                     <p className="text-muted-foreground text-sm">
-                      Clientul are obligația de a anunța anularea sau reprogramarea unei ședințe cu minimum 
-                      <strong> 24 de ore înainte</strong> de ora programată. Neprezentarea la ședință sau anularea 
+                      Ședințele sunt disponibile în intervalul orar <strong>09:00–20:00</strong>, de luni până vineri.
+                      Sloturile disponibile au durata de <strong>50 de minute</strong>, cu o pauză de 10 minute între ședințe.
+                      Disponibilitatea exactă poate fi verificată în timp real prin sistemul de rezervare online.
+                    </p>
+                  </div>
+                  <div className="bg-primary/5 rounded-lg p-4">
+                    <h3 className="font-display text-lg font-medium text-foreground mb-2">
+                      5.3. Anularea sau reprogramarea
+                    </h3>
+                    <p className="text-muted-foreground text-sm">
+                      Clientul are obligația de a anunța anularea sau reprogramarea unei ședințe cu minimum
+                      <strong> 24 de ore înainte</strong> de ora programată. Neprezentarea la ședință sau anularea
                       cu mai puțin de 24 de ore poate atrage plata integrală a ședinței.
                     </p>
                   </div>
                   <div className="bg-primary/5 rounded-lg p-4">
                     <h3 className="font-display text-lg font-medium text-foreground mb-2">
-                      4.3. Întârzieri
+                      5.4. Întârzieri
                     </h3>
                     <p className="text-muted-foreground text-sm">
-                      Timpul pierdut prin întârzierea clientului nu va fi recuperat, ședința încheindu-se la ora 
-                      stabilită inițial. Dacă psihologul întârzie, timpul pierdut va fi recuperat sau ședința 
+                      Timpul pierdut prin întârzierea clientului nu va fi recuperat, ședința încheindu-se la ora
+                      stabilită inițial. Dacă psihologul întârzie, timpul pierdut va fi recuperat sau ședința
                       va fi reprogramată.
                     </p>
                   </div>
@@ -134,24 +209,26 @@ const TermsConditions = () => {
               {/* Tarife și plăți */}
               <section className="mb-12">
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
-                  5. Tarife și Modalități de Plată
+                  6. Tarife și Modalități de Plată
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
-                  Tarifele pentru serviciile de psihologie sunt comunicate clientului înainte de începerea 
-                  colaborării și pot fi consultate la cerere.
+                  Tarifele standard pentru serviciile prestate sunt cele afișate în secțiunea <strong>Servicii</strong> a site-ului
+                  și în sistemul de rezervare online. Tarifele sunt exprimate în lei (RON) și includ TVA
+                  dacă este cazul.
                 </p>
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
                   <li>Plata se efectuează la sfârșitul fiecărei ședințe sau în avans, conform înțelegerii</li>
-                  <li>Modalități de plată acceptate: numerar, transfer bancar</li>
+                  <li>Modalități de plată acceptate: <strong>numerar</strong> și <strong>transfer bancar</strong></li>
                   <li>La cerere, se eliberează factură fiscală pentru serviciile prestate</li>
-                  <li>Tarifele pot fi modificate, noile tarife aplicându-se ședințelor ulterioare notificării</li>
+                  <li>Tarifele pot fi modificate; noile tarife se aplică ședințelor ulterioare notificării clientului</li>
+                  <li>Tarifele pentru ședințele online sunt identice cu cele pentru ședințele fizice</li>
                 </ul>
               </section>
 
               {/* Confidențialitate */}
               <section className="mb-12">
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
-                  6. Confidențialitatea și Secretul Profesional
+                  7. Confidențialitatea și Secretul Profesional
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   Psihologul are obligația de a păstra confidențialitatea tuturor informațiilor obținute în 
@@ -179,7 +256,7 @@ const TermsConditions = () => {
               {/* Obligațiile părților */}
               <section className="mb-12">
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
-                  7. Obligațiile Părților
+                  8. Obligațiile Părților
                 </h2>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="bg-primary/5 rounded-lg p-6">
@@ -203,7 +280,7 @@ const TermsConditions = () => {
                       <li>Să respecte programările și politica de anulare</li>
                       <li>Să achite tarifele convenite</li>
                       <li>Să comunice orice schimbare relevantă pentru proces</li>
-                      <li>Să participe activ la procesul terapeutic</li>
+                      <li>Să participe activ la procesul de consiliere</li>
                     </ul>
                   </div>
                 </div>
@@ -212,7 +289,7 @@ const TermsConditions = () => {
               {/* Consimțământ minori */}
               <section className="mb-12">
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
-                  8. Consimțământul pentru Minori
+                  9. Consimțământul pentru Minori
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   Pentru clienții minori (sub 18 ani), se aplică următoarele prevederi:
@@ -221,31 +298,53 @@ const TermsConditions = () => {
                   <li>Este necesar consimțământul scris al ambilor părinți sau al tutorelui legal</li>
                   <li>Părinții/tutorii au dreptul de a fi informați despre evoluția generală a procesului</li>
                   <li>Anumite informații sensibile comunicate de minor pot rămâne confidențiale, în interesul superior al copilului</li>
-                  <li>Pentru adolescenți (14-18 ani), gradul de implicare a părinților se stabilește de comun acord</li>
+                  <li>Pentru adolescenți (14–18 ani), gradul de implicare a părinților se stabilește de comun acord</li>
+                  <li>Atelierele de dezvoltare personală pentru copii și adolescenți necesită acordul scris al reprezentantului legal</li>
                 </ul>
               </section>
 
               {/* Ședințe online */}
               <section className="mb-12">
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
-                  9. Ședințe Online
+                  10. Ședințe Online
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
-                  Pentru ședințele desfășurate online, se aplică următoarele condiții suplimentare:
+                  Cabinetul EVA Psihologie oferă consiliere psihologică online, cu aceeași calitate și confidențialitate
+                  ca ședințele față în față. Pentru ședințele online se aplică condiții suplimentare:
                 </p>
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
                   <li>Clientul este responsabil pentru asigurarea unui spațiu privat și a unei conexiuni stabile la internet</li>
-                  <li>Se utilizează platforme securizate pentru comunicare video</li>
-                  <li>Nu se înregistrează ședințele fără acordul ambelor părți</li>
-                  <li>În cazul unor probleme tehnice majore, ședința poate fi reprogramată</li>
+                  <li>Se utilizează platforme securizate de comunicare video, comunicate clientului la confirmare</li>
+                  <li>Nu se înregistrează ședințele fără acordul explicit al ambelor părți</li>
+                  <li>În cazul unor probleme tehnice majore, ședința poate fi reprogramată fără costuri suplimentare</li>
                   <li>Tarifele pentru ședințele online sunt identice cu cele pentru ședințele fizice</li>
+                  <li>Programarea ședințelor online se face prin aceleași canale ca pentru ședințele fizice</li>
+                </ul>
+              </section>
+
+              {/* Teste psihologice */}
+              <section className="mb-12">
+                <h2 className="font-display text-2xl font-medium text-foreground mb-4">
+                  11. Teste Psihologice Online
+                </h2>
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  Site-ul EVA Psihologie pune la dispoziție gratuit o serie de teste psihologice orientative
+                  (QIDS-SR16, Rosenberg, GAD-7, AUDIT, TIPI, Mini-IPIP, Scala Relațională). Prin completarea acestora,
+                  acceptați că:
+                </p>
+                <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
+                  <li>Testele au caracter pur informativ și orientativ; ele nu constituie un diagnostic psihologic sau medical</li>
+                  <li>Rezultatele nu înlocuiesc evaluarea unui specialist autorizat</li>
+                  <li>Rezultatele pot fi trimise pe email la cerere, strict în scop informativ</li>
+                  <li>Cabinetul nu stochează rezultatele testelor fără consimțământul explicit al utilizatorului</li>
+                  <li>Pentru o interpretare profesionistă a rezultatelor, vă recomandăm să programați o ședință</li>
                 </ul>
               </section>
 
               {/* Limitări */}
               <section className="mb-12">
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
-                  10. Limitări și Excluderi de Răspundere
+                  12. Limitări și Excluderi de Răspundere
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   Serviciile de psihologie și consiliere:
@@ -253,7 +352,7 @@ const TermsConditions = () => {
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
                   <li>Nu garantează rezultate specifice, acestea depinzând de implicarea clientului și de alți factori</li>
                   <li>Nu înlocuiesc tratamentul medical sau psihiatric</li>
-                  <li>Nu reprezintă servicii de urgență - în situații de criză, contactați serviciile de urgență (112)</li>
+                  <li>Nu reprezintă servicii de urgență — în situații de criză, contactați serviciile de urgență (<strong>112</strong>)</li>
                   <li>Nu includ prescrierea de medicamente</li>
                 </ul>
                 <p className="text-muted-foreground leading-relaxed mt-4">
@@ -265,14 +364,14 @@ const TermsConditions = () => {
               {/* Încetarea colaborării */}
               <section className="mb-12">
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
-                  11. Încetarea Colaborării
+                  13. Încetarea Colaborării
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   Colaborarea poate înceta:
                 </p>
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                  <li>La cererea clientului, în orice moment</li>
-                  <li>La finalizarea obiectivelor stabilite</li>
+                  <li>La cererea clientului, în orice moment, fără penalități</li>
+                  <li>La finalizarea obiectivelor stabilite de comun acord</li>
                   <li>Prin decizia psihologului, când consideră că nu mai poate oferi servicii adecvate clientului</li>
                   <li>În caz de neplată sau nerespectare repetată a programărilor</li>
                 </ul>
@@ -285,27 +384,28 @@ const TermsConditions = () => {
               {/* Reclamații */}
               <section className="mb-12">
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
-                  12. Reclamații și Soluționarea Disputelor
+                  14. Reclamații și Soluționarea Disputelor
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   Pentru orice nemulțumire legată de serviciile oferite:
                 </p>
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4">
-                  <li>În primul rând, vă încurajăm să discutați direct cu psihologul pentru clarificare</li>
-                  <li>Reclamațiile scrise pot fi adresate la adresa de email a Cabinetului</li>
+                  <li>Vă încurajăm să discutați direct cu psihologul pentru clarificare</li>
+                  <li>Reclamațiile scrise pot fi adresate la <a href="mailto:contact@evapsihologie.vip" className="text-primary hover:underline">contact@evapsihologie.vip</a></li>
+                  <li>Termenul de răspuns la reclamații este de maximum 30 de zile calendaristice</li>
                   <li>Pentru aspecte deontologice, vă puteți adresa Colegiului Psihologilor din România</li>
-                  <li>Disputele se soluționează pe cale amiabilă sau, în ultimă instanță, de instanțele competente din România</li>
+                  <li>Disputele se soluționează pe cale amiabilă sau, în ultimă instanță, de instanțele competente din Bistrița-Năsăud</li>
                 </ul>
               </section>
 
               {/* Proprietate intelectuală */}
               <section className="mb-12">
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
-                  13. Proprietate Intelectuală
+                  15. Proprietate Intelectuală
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  Toate materialele de pe acest site (texte, imagini, logo-uri) sunt proprietatea Societății Civile Profesionale 
-                  de Psihologie Voica și Ciorean (EVA Psihologie. Servicii Profesionale de Psihologie) 
+                  Toate materialele de pe acest site (texte, imagini, logo-uri, teste psihologice adaptate) sunt proprietatea
+                  Societății Civile Profesionale de Psihologie Voica și Ciorean (EVA Psihologie. Servicii Profesionale de Psihologie) 
                   și sunt protejate de legile privind drepturile de autor. Reproducerea, copierea sau utilizarea 
                   acestor materiale fără acordul scris al Cabinetului este interzisă.
                 </p>
@@ -314,7 +414,7 @@ const TermsConditions = () => {
               {/* Legislație aplicabilă */}
               <section className="mb-12">
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
-                  14. Legislația Aplicabilă
+                  16. Legislația Aplicabilă
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   Prezentele Termeni și Condiții sunt guvernate de legislația română, incluzând:
@@ -331,7 +431,7 @@ const TermsConditions = () => {
               {/* Modificări */}
               <section className="mb-12">
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
-                  15. Modificări ale Termenilor și Condițiilor
+                  17. Modificări ale Termenilor și Condițiilor
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">
                   Ne rezervăm dreptul de a modifica acești Termeni și Condiții în orice moment. Versiunea 
@@ -344,7 +444,7 @@ const TermsConditions = () => {
               {/* Contact */}
               <section className="mb-12">
                 <h2 className="font-display text-2xl font-medium text-foreground mb-4">
-                  16. Contact
+                  18. Contact
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   Pentru întrebări sau clarificări privind acești Termeni și Condiții, ne puteți contacta la:
@@ -352,7 +452,7 @@ const TermsConditions = () => {
                 <div className="bg-secondary/30 rounded-lg p-6">
                   <p className="text-muted-foreground leading-relaxed mb-2">
                     <strong className="text-foreground">Email:</strong>{" "}
-                     <a href="mailto:contact@evapsihologie.vip" className="text-primary hover:underline">
+                    <a href="mailto:contact@evapsihologie.vip" className="text-primary hover:underline">
                       contact@evapsihologie.vip
                     </a>
                   </p>
@@ -362,8 +462,14 @@ const TermsConditions = () => {
                       0755 913 803
                     </a>
                   </p>
-                  <p className="text-muted-foreground leading-relaxed">
+                  <p className="text-muted-foreground leading-relaxed mb-2">
                     <strong className="text-foreground">Adresă:</strong> Str. Avram Iancu nr. 7, Mun. Bistrița, Jud. Bistrița-Năsăud
+                  </p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    <strong className="text-foreground">Social media:</strong>{" "}
+                    <a href="https://www.facebook.com/profile.php?id=61566326768824" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline mr-3">Facebook</a>
+                    <a href="https://www.instagram.com/scpp.eva/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline mr-3">Instagram</a>
+                    <a href="https://www.tiktok.com/@eva.psihologie" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">TikTok</a>
                   </p>
                 </div>
               </section>
