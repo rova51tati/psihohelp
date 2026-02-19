@@ -31,7 +31,7 @@ const Footer = () => {
                 <a href="https://www.instagram.com/scpp.eva/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="Instagram">
                   <Instagram className="w-5 h-5" />
                 </a>
-                <a href="https://www.tiktok.com/@scpp.eva" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="TikTok">
+                <a href="https://www.tiktok.com/@eva.psihologie?_r=1&_t=ZN-942yRa0QG1e" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-background transition-all duration-300" aria-label="TikTok">
                   <TikTokIcon className="w-5 h-5" />
                 </a>
               </div>
