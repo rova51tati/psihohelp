@@ -177,14 +177,14 @@ const Testimonials = () => {
             ref={scrollRef}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            className="flex gap-6 overflow-x-auto scrollbar-hide scroll-smooth pb-2"
+            className="flex gap-4 sm:gap-6 overflow-x-auto scrollbar-hide scroll-smooth pb-2 px-1"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {loading
               ? [...Array(3)].map((_, i) => (
                   <div
                     key={i}
-                    className="bg-card p-8 rounded-xl border border-border/50 min-w-[320px] max-w-[380px] flex-shrink-0"
+                    className="bg-card p-6 sm:p-8 rounded-xl border border-border/50 min-w-[280px] max-w-[calc(100vw-4rem)] sm:min-w-[320px] sm:max-w-[380px] flex-shrink-0"
                   >
                     <Skeleton className="w-10 h-10 mb-4" />
                     <Skeleton className="h-4 w-24 mb-4" />
@@ -196,7 +196,7 @@ const Testimonials = () => {
               : reviews.map((review, index) => (
                   <div
                     key={index}
-                    className="bg-card p-8 rounded-xl border border-border/50 shadow-soft hover:shadow-card transition-all duration-500 min-w-[320px] max-w-[380px] flex-shrink-0"
+                    className="bg-card p-6 sm:p-8 rounded-xl border border-border/50 shadow-soft hover:shadow-card transition-all duration-500 min-w-[280px] max-w-[calc(100vw-4rem)] sm:min-w-[320px] sm:max-w-[380px] flex-shrink-0"
                   >
                     <Quote className="w-10 h-10 text-primary/20 mb-4" />
 
