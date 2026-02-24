@@ -21,35 +21,35 @@ const servicesData: Record<string, {
     icon: Brain,
     title: "Psihologie clinică",
     description: "Evaluare și testare psihologică cu teste validate științific.",
-    fullDescription: "Oferim servicii complete de evaluare și testare psihologică, utilizând instrumente validate științific pentru a înțelege mai bine nevoile tale. Evaluarea psihologică clinică ajută la identificarea dificultăților emoționale, cognitive și comportamentale, oferind o bază solidă pentru un plan de intervenție personalizat.",
+    fullDescription: "Oferim servicii complete de evaluare și testare psihologică, utilizând instrumente validate științific pentru a înțelege mai bine nevoile tale.\n\nEvaluarea psihologică clinică ajută la identificarea dificultăților emoționale, cognitive și comportamentale, oferind o bază solidă pentru un plan de intervenție personalizat.\n\nPoți parcurge testele de autoevaluare din pagina {TESTE_LINK} sau ne poți contacta pentru o evaluare completă.",
     image: psihologieClinicaImage
   },
   "consiliere-1-la-1": {
     icon: Users,
     title: "Consiliere 1 la 1",
     description: "Explorează și înțelege tiparele de gândire, emoțiile, comportamentele și conflictele interioare.",
-    fullDescription: "Consilierea individuală îți oferă un spațiu sigur și confidențial pentru a explora tiparele de gândire, emoțiile și comportamentele care îți influențează viața. Împreună, vom lucra la dezvoltarea relațiilor sănătoase, autocunoaștere și rezolvarea conflictelor interioare, într-un ritm care ți se potrivește.",
+    fullDescription: "Consilierea individuală îți oferă un spațiu sigur și confidențial pentru a explora tiparele de gândire, emoțiile și comportamentele care îți influențează viața.\n\nÎmpreună, vom lucra la dezvoltarea relațiilor sănătoase, autocunoaștere și rezolvarea conflictelor interioare, într-un ritm care ți se potrivește.",
     image: consiliere1la1Image
   },
   "ateliere-dezvoltare-personala": {
     icon: Heart,
     title: "Ateliere de dezvoltare personală",
     description: "Îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine.",
-    fullDescription: "Atelierele noastre de dezvoltare personală sunt concepute pentru copii și adolescenți, oferind instrumente practice pentru îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine și organizarea timpului. Într-un mediu interactiv și suportiv, participanții învață abilități esențiale pentru viață.",
+    fullDescription: "Atelierele noastre de dezvoltare personală sunt concepute pentru copii și adolescenți, oferind instrumente practice pentru îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine și organizarea timpului.\n\nÎntr-un mediu interactiv și suportiv, participanții învață abilități esențiale pentru viață.",
     image: ateliereDezvolareImage
   },
   "grupuri-suport-adulti": {
     icon: Sparkles,
     title: "Grupuri Suport Adulți",
     description: "Comunicare. Gestionarea timpului și a emoțiilor. Dezvoltarea de relații sănătoase.",
-    fullDescription: "Grupurile de suport pentru adulți oferă un spațiu de conectare cu alți oameni care trec prin experiențe similare. Temele abordate includ comunicarea eficientă, gestionarea timpului și a emoțiilor, dezvoltarea de relații sănătoase și găsirea vocației profesionale. Beneficiezi de puterea comunității și de suportul grupului.",
+    fullDescription: "Grupurile de suport pentru adulți oferă un spațiu de conectare cu alți oameni care trec prin experiențe similare.\n\nTemele abordate includ comunicarea eficientă, gestionarea timpului și a emoțiilor, dezvoltarea de relații sănătoase și găsirea vocației profesionale.\n\nBeneficiezi de puterea comunității și de suportul grupului.",
     image: grupuriSuportImage
   },
   "consiliere-dependente": {
     icon: ShieldAlert,
     title: "Consiliere în dependențe",
     description: "Consiliere în dependențele de substanțe și comportamente autodistructive.",
-    fullDescription: "Oferim consiliere specializată pentru persoanele care se confruntă cu dependențe de substanțe sau comportamente autodistructive. Abordarea noastră este empatică și fără judecată, concentrându-se pe înțelegerea cauzelor profunde și dezvoltarea strategiilor de recuperare și menținere a unui stil de viață sănătos.",
+    fullDescription: "Oferim consiliere specializată pentru persoanele care se confruntă cu dependențe de substanțe sau comportamente autodistructive.\n\nAbordarea noastră este empatică și fără judecată, concentrându-se pe înțelegerea cauzelor profunde și dezvoltarea strategiilor de recuperare și menținere a unui stil de viață sănătos.",
     image: consiliereDependenteImage
   }
 };
@@ -139,9 +139,23 @@ const ServicePage = () => {
                 Despre acest serviciu
               </h2>
               
-              <p className="font-body text-muted-foreground leading-relaxed text-lg mb-12">
-                {service.fullDescription}
-              </p>
+              <div className="font-body text-muted-foreground leading-relaxed text-lg mb-12 space-y-4">
+                {service.fullDescription.split("\n\n").map((paragraph, i) => {
+                  if (paragraph.includes("{TESTE_LINK}")) {
+                    const parts = paragraph.split("{TESTE_LINK}");
+                    return (
+                      <p key={i}>
+                        {parts[0]}
+                        <Link to="/teste" className="text-primary hover:text-primary/80 underline transition-colors">
+                          Teste Psihologice
+                        </Link>
+                        {parts[1]}
+                      </p>
+                    );
+                  }
+                  return <p key={i}>{paragraph}</p>;
+                })}
+              </div>
 
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" className="font-body" asChild>
