@@ -43,22 +43,22 @@ const Hero = () => {
           </div>
 
           {/* Trust Indicators */}
-          <div className="flex items-center gap-8 mt-12 pt-8 border-t border-border/50 animate-fade-up" style={{
+          <div className="flex items-center justify-center sm:justify-start gap-6 sm:gap-8 mt-12 pt-8 border-t border-border/50 animate-fade-up" style={{
           animationDelay: "0.4s"
         }}>
-            <div>
-              <p className="font-display text-3xl font-semibold text-foreground">1+</p>
-              <p className="font-body text-sm text-muted-foreground">Ani experiență</p>
+            <div className="text-center sm:text-left">
+              <p className="font-display text-2xl sm:text-3xl font-semibold text-foreground">1+</p>
+              <p className="font-body text-xs sm:text-sm text-muted-foreground">Ani experiență</p>
             </div>
             <div className="w-px h-12 bg-border" />
-            <div>
-              <p className="font-display text-3xl font-semibold text-foreground">70+</p>
-              <p className="font-body text-sm text-muted-foreground">Clienți ajutați</p>
+            <div className="text-center sm:text-left">
+              <p className="font-display text-2xl sm:text-3xl font-semibold text-foreground">70+</p>
+              <p className="font-body text-xs sm:text-sm text-muted-foreground">Clienți ajutați</p>
             </div>
-            <div className="w-px h-12 bg-border hidden sm:block" />
-            <div className="hidden sm:block">
-              <p className="font-display text-3xl font-semibold text-foreground">Online</p>
-              <p className="font-body text-sm text-muted-foreground">& în cabinet</p>
+            <div className="w-px h-12 bg-border" />
+            <div className="text-center sm:text-left">
+              <p className="font-display text-2xl sm:text-3xl font-semibold text-foreground">Online</p>
+              <p className="font-body text-xs sm:text-sm text-muted-foreground">& în cabinet</p>
             </div>
           </div>
         </div>
