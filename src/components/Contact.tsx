@@ -89,8 +89,9 @@ const Contact = () => {
               Să discutăm
             </h2>
             <p className="font-body text-muted-foreground leading-relaxed mb-10 max-w-md">
-              Primul pas este cel mai important. Rezervă ACUM o discuție gratuită, 
-              de 50 minute, să vedem dacă putem crea o compatibilitate terapeutică.
+              Primul pas este cel mai important!!!
+              <br />
+              Rezervă ACUM o discuție gratuită, de 50 minute, să vedem dacă putem crea o compatibilitate terapeutică!
             </p>
 
             {/* Contact Info */}
