@@ -29,27 +29,27 @@ const Header = () => {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-8">
             {navItems.map(item => <a key={item.label} href={item.href} className="font-body text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-300">
                 {item.label}
               </a>)}
           </nav>
 
           {/* CTA Button */}
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Button variant="default" size="default" className="font-body" asChild>
               <a href="/rezervare">Rezervă o ședință</a>
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
-          <button className="md:hidden p-2 text-foreground" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
+          <button className="lg:hidden p-2 text-foreground" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
         {/* Mobile Menu */}
-        {isOpen && <div className="md:hidden py-6 border-t border-border animate-fade-up">
+        {isOpen && <div className="lg:hidden py-6 border-t border-border animate-fade-up">
             <nav className="flex flex-col gap-4">
               {navItems.map(item => <a key={item.label} href={item.href} className="font-body text-base text-muted-foreground hover:text-primary transition-colors py-2" onClick={() => setIsOpen(false)}>
                   {item.label}

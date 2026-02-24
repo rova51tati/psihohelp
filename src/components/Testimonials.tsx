@@ -88,20 +88,24 @@ const Testimonials = () => {
     return () => el.removeEventListener("scroll", updateScrollButtons);
   }, [reviews, updateScrollButtons]);
 
-  // Auto-scroll
+  // Continuous auto-scroll
   useEffect(() => {
     if (loading || isPaused) return;
-    const interval = setInterval(() => {
+    let animationId: number;
+    const speed = 0.5; // pixels per frame
+    const animate = () => {
       const el = scrollRef.current;
       if (!el) return;
       const maxScroll = el.scrollWidth - el.clientWidth;
-      if (el.scrollLeft >= maxScroll - 5) {
-        el.scrollTo({ left: 0, behavior: "smooth" });
+      if (el.scrollLeft >= maxScroll) {
+        el.scrollLeft = 0;
       } else {
-        el.scrollBy({ left: 340, behavior: "smooth" });
+        el.scrollLeft += speed;
       }
-    }, 4000);
-    return () => clearInterval(interval);
+      animationId = requestAnimationFrame(animate);
+    };
+    animationId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationId);
   }, [loading, isPaused]);
 
   const scroll = (direction: "left" | "right") => {
