@@ -7,7 +7,7 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const ADMIN_EMAIL = "contact@evapsihologie.vip";
+const ADMIN_EMAIL = "teste@evapsihologie.vip";
 
 interface InterpretationContent {
   generalDescription: string;
