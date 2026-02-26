@@ -7,7 +7,7 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const ADMIN_EMAIL = "test@evapsihologie.vip";
+const ADMIN_EMAIL = "contact@evapsihologie.vip";
 
 interface InterpretationContent {
   generalDescription: string;
@@ -97,7 +97,7 @@ function getQidsContent(score: number, interpretation: string): InterpretationCo
       ],
       nextSteps: [
         "Programează o consultație de urgență cu un specialist în sănătate mintală",
-        "Contactează-ne imediat la test@evapsihologie.vip sau prin formularul de rezervare",
+        "Contactează-ne imediat la contact@evapsihologie.vip sau prin formularul de rezervare",
         "Dacă ai gânduri de autodistrugere, sună la 116 123 (Telefonul Sufletului) sau 112",
       ],
     };
@@ -321,7 +321,7 @@ serve(async (req) => {
         </div>
 
         <p style="font-size: 11px; color: #aaa; text-align: center; margin: 0;">
-          © EVA Psihologie • test@evapsihologie.vip
+          © EVA Psihologie • contact@evapsihologie.vip
         </p>
       </div>
     `;
