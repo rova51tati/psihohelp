@@ -22,6 +22,7 @@ const AuditTestPage = lazy(() => import("./pages/AuditTestPage"));
 const TipiTestPage = lazy(() => import("./pages/TipiTestPage"));
 const MiniIpipTestPage = lazy(() => import("./pages/MiniIpipTestPage"));
 const RelationalTestPage = lazy(() => import("./pages/RelationalTestPage"));
+const EmailPreview = lazy(() => import("./pages/EmailPreview"));
 
 const queryClient = new QueryClient();
 
@@ -53,6 +54,7 @@ const App = () => (
             <Route path="/teste/tipi" element={<TipiTestPage />} />
             <Route path="/teste/mini-ipip" element={<MiniIpipTestPage />} />
             <Route path="/teste/scala-relationala" element={<RelationalTestPage />} />
+            <Route path="/admin/email-preview" element={<EmailPreview />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
