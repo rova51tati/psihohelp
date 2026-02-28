@@ -1,8 +1,8 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
-import { format, addDays, startOfWeek, isBefore, startOfDay, isToday } from "date-fns";
+import { format, addDays, startOfWeek, isBefore, startOfDay, isToday, parse } from "date-fns";
 import { ro } from "date-fns/locale";
-import { ChevronLeft, ChevronRight, Clock, Calendar as CalendarIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock, Calendar as CalendarIcon, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Header from "@/components/Header";
@@ -29,15 +29,35 @@ const BookingPage = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialService = searchParams.get("serviciu") || "";
+  const initialPsychologist = searchParams.get("psiholog") || "";
+  const initialSessionType = (searchParams.get("tip") || "") as "fizica" | "online" | "";
+  const isConfirmed = searchParams.get("confirmat") === "1";
+  const confirmedDate = searchParams.get("data") || "";
+  const confirmedTime = searchParams.get("ora") || "";
 
-  const [selectedPsychologist, setSelectedPsychologist] = useState("");
+  const [selectedPsychologist, setSelectedPsychologist] = useState(initialPsychologist);
   const [selectedService, setSelectedService] = useState(initialService);
-  const [sessionType, setSessionType] = useState<"fizica" | "online" | "">("");
+  const [sessionType, setSessionType] = useState<"fizica" | "online" | "">(initialSessionType);
+  const [showConfirmation, setShowConfirmation] = useState(isConfirmed);
+
   const [weekStart, setWeekStart] = useState(() => {
+    if (isConfirmed && confirmedDate) {
+      try {
+        const d = parse(confirmedDate, "yyyy-MM-dd", new Date());
+        return startOfWeek(d, { weekStartsOn: 1 });
+      } catch { /* fall through */ }
+    }
     const now = new Date();
     const ws = startOfWeek(now, { weekStartsOn: 1 });
     return isBefore(addDays(ws, 4), now) ? addDays(ws, 7) : ws;
   });
+
+  useEffect(() => {
+    if (showConfirmation) {
+      const timer = setTimeout(() => setShowConfirmation(false), 8000);
+      return () => clearTimeout(timer);
+    }
+  }, [showConfirmation]);
 
   const { data: bookedSlots = {} } = useBookedSlots(selectedPsychologist);
   const timeSlots = useMemo(() => generateTimeSlots(), []);
@@ -96,7 +116,38 @@ const BookingPage = () => {
             </p>
           </div>
 
-          {/* Psychologist selector */}
+          {/* Success confirmation banner */}
+          {showConfirmation && confirmedDate && confirmedTime && (
+            <div className="max-w-2xl mx-auto mb-8 rounded-xl border-2 border-primary bg-primary/5 p-6 text-center animate-in fade-in slide-in-from-top-4 duration-500">
+              <CheckCircle2 className="h-10 w-10 text-primary mx-auto mb-3" />
+              <h2 className="font-display text-xl font-medium text-foreground mb-2">
+                Rezervare confirmată!
+              </h2>
+              <p className="font-body text-muted-foreground">
+                Ședința ta a fost rezervată cu succes pentru{" "}
+                <span className="font-semibold text-foreground">
+                  {(() => {
+                    try {
+                      const d = parse(confirmedDate, "yyyy-MM-dd", new Date());
+                      return format(d, "EEEE, d MMMM yyyy", { locale: ro });
+                    } catch {
+                      return confirmedDate;
+                    }
+                  })()}
+                </span>{" "}
+                la ora{" "}
+                <span className="font-semibold text-foreground">
+                  {confirmedTime} — {getSlotEnd(confirmedTime)}
+                </span>
+              </p>
+              <p className="font-body text-sm font-bold italic text-foreground mt-3">
+                Plata se va efectua după finalizarea ședinței!
+              </p>
+              <p className="font-body text-xs text-muted-foreground mt-2">
+                Vei primi un email de confirmare cu detaliile ședinței.
+              </p>
+            </div>
+          )}
           <div className="max-w-md mx-auto mb-6">
             <label className="font-body text-sm text-muted-foreground mb-2 block">
               Selectează psihologul

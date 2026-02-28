@@ -143,7 +143,7 @@ const BookingConfirmation = () => {
         return;
       }
 
-      navigate(`/rezervare/succes?serviciu=${serviceSlug}&data=${dateStr}&ora=${timeStr}&psiholog=${psychologistId}&tip=${sessionType}`);
+      navigate(`/rezervare?serviciu=${serviceSlug}&psiholog=${psychologistId}&tip=${sessionType}&confirmat=1&data=${dateStr}&ora=${timeStr}`);
     } catch {
       toast({
         title: "Eroare",
