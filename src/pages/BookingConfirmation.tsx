@@ -21,7 +21,8 @@ import {
 } from "@/components/ui/form";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { bookableServices, getSlotEnd, psychologists } from "@/data/services";
+import { getSlotEnd, psychologists } from "@/data/services";
+import { useServicePrices } from "@/hooks/use-service-prices";
 import { toast } from "@/hooks/use-toast";
 
 const confirmationSchema = z.object({
@@ -57,10 +58,11 @@ const BookingConfirmation = () => {
   const sessionType = searchParams.get("tip") || "fizica";
 
   const psychologist = psychologists.find((p) => p.id === psychologistId);
+  const { data: allServices = [] } = useServicePrices();
 
   const service = useMemo(
-    () => bookableServices.find((s) => s.slug === serviceSlug),
-    [serviceSlug]
+    () => allServices.find((s) => s.slug === serviceSlug),
+    [serviceSlug, allServices]
   );
 
   const dateObj = useMemo(() => {
@@ -382,8 +384,9 @@ const BookingConfirmation = () => {
                   <div className="rounded-lg bg-accent/50 p-4 font-body text-sm text-foreground">
                     <p className="font-medium mb-2">Date pentru transfer bancar:</p>
                     <p>Beneficiar: SCP de Psihologie Voica și Ciorean</p>
-                    <p>IBAN: RO00 XXXX 0000 0000 0000 0000</p>
-                    <p>Bancă: [Numele Băncii]</p>
+                    <p className="font-mono text-xs mt-1">IBAN: RO77 BTRL RONC RT0C X330 6301</p>
+                    <p>Bancă: Banca Transilvania</p>
+                    <p className="mt-2 font-medium text-primary">Sumă de transferat: {service.price} RON</p>
                     <p className="mt-2 text-muted-foreground text-xs">
                       * Vă rugăm să includeți numele și data ședinței în descrierea plății.
                     </p>
