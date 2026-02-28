@@ -303,7 +303,7 @@ const BookingConfirmation = () => {
                         <FormControl>
                           <Input
                             type="email"
-                            placeholder="maria@exemplu.ro"
+                            placeholder="denise@exemplu.ro"
                             {...field}
                             className="font-body"
                           />
