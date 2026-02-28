@@ -34,9 +34,7 @@ const confirmationSchema = z.object({
     .min(1, "Numărul de telefon este obligatoriu")
     .regex(/^(\+?4)?0[0-9]{9}$/, "Introduceți un număr de telefon valid"),
   email: z.string().trim().email("Introduceți o adresă de email validă").max(255),
-  paymentMethod: z.enum(["card", "transfer"], {
-    required_error: "Selectați metoda de plată",
-  }),
+  paymentMethod: z.literal("transfer"),
   gdprConsent: z.literal(true, {
     errorMap: () => ({ message: "Trebuie să acceptați politica de confidențialitate" }),
   }),
@@ -84,7 +82,7 @@ const BookingConfirmation = () => {
       firstName: "",
       phone: "",
       email: "",
-      paymentMethod: undefined,
+      paymentMethod: "transfer" as const,
       gdprConsent: undefined,
       termsConsent: undefined,
     },
@@ -320,78 +318,24 @@ const BookingConfirmation = () => {
                 <h2 className="font-display text-xl font-medium text-foreground">
                   Metodă de plată
                 </h2>
-                <FormField
-                  control={form.control}
-                  name="paymentMethod"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormControl>
-                        <RadioGroup
-                          onValueChange={field.onChange}
-                          value={field.value}
-                          className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-                        >
-                          <Label
-                            htmlFor="card"
-                            className={`flex items-center gap-4 rounded-xl border-2 p-5 cursor-pointer transition-all ${
-                              field.value === "card"
-                                ? "border-primary bg-primary/5"
-                                : "border-border hover:border-primary/40"
-                            }`}
-                          >
-                            <RadioGroupItem value="card" id="card" />
-                            <div className="flex items-center gap-3">
-                              <CreditCard className="h-5 w-5 text-primary" />
-                              <div>
-                                <p className="font-body font-medium text-foreground">
-                                  Card online
-                                </p>
-                                <p className="font-body text-xs text-muted-foreground">
-                                  Plată securizată cu cardul
-                                </p>
-                              </div>
-                            </div>
-                          </Label>
-                          <Label
-                            htmlFor="transfer"
-                            className={`flex items-center gap-4 rounded-xl border-2 p-5 cursor-pointer transition-all ${
-                              field.value === "transfer"
-                                ? "border-primary bg-primary/5"
-                                : "border-border hover:border-primary/40"
-                            }`}
-                          >
-                            <RadioGroupItem value="transfer" id="transfer" />
-                            <div className="flex items-center gap-3">
-                              <Building2 className="h-5 w-5 text-primary" />
-                              <div>
-                                <p className="font-body font-medium text-foreground">
-                                  Transfer bancar
-                                </p>
-                                <p className="font-body text-xs text-muted-foreground">
-                                  Plată prin ordin de plată
-                                </p>
-                              </div>
-                            </div>
-                          </Label>
-                        </RadioGroup>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                {form.watch("paymentMethod") === "transfer" && (
-                  <div className="rounded-lg bg-accent/50 p-4 font-body text-sm text-foreground">
-                    <p className="font-medium mb-2">Date pentru transfer bancar:</p>
-                    <p>Beneficiar: SCP de Psihologie Voica și Ciorean</p>
-                    <p className="font-mono text-xs mt-1">IBAN: RO77 BTRL RONC RT0C X330 6301</p>
-                    <p>Bancă: Banca Transilvania</p>
-                    <p className="mt-2 font-medium text-primary">Sumă de transferat: {service.price} RON</p>
-                    <p className="mt-2 text-muted-foreground text-xs">
-                      * Vă rugăm să includeți numele și data ședinței în descrierea plății.
-                    </p>
+                <div className="rounded-xl border-2 border-primary bg-primary/5 p-5 flex items-center gap-4">
+                  <Building2 className="h-5 w-5 text-primary shrink-0" />
+                  <div>
+                    <p className="font-body font-medium text-foreground">Transfer bancar</p>
+                    <p className="font-body text-xs text-muted-foreground">Plată prin ordin de plată</p>
                   </div>
-                )}
+                </div>
+
+                <div className="rounded-lg bg-accent/50 p-4 font-body text-sm text-foreground">
+                  <p className="font-medium mb-2">Date pentru transfer bancar:</p>
+                  <p>Beneficiar: SCP de Psihologie Voica și Ciorean</p>
+                  <p className="font-mono text-xs mt-1">IBAN: RO77 BTRL RONC RT0C X330 6301</p>
+                  <p>Bancă: Banca Transilvania</p>
+                  <p className="mt-2 font-medium text-primary">Sumă de transferat: {service.price} RON</p>
+                  <p className="mt-2 text-muted-foreground text-xs">
+                    * Vă rugăm să includeți numele și data ședinței în descrierea plății.
+                  </p>
+                </div>
               </div>
 
               {/* Consents */}
