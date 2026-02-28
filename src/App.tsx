@@ -10,6 +10,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const ServicePage = lazy(() => import("./pages/ServicePage"));
 const BookingPage = lazy(() => import("./pages/BookingPage"));
 const BookingConfirmation = lazy(() => import("./pages/BookingConfirmation"));
+const BookingSuccess = lazy(() => import("./pages/BookingSuccess"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsConditions = lazy(() => import("./pages/TermsConditions"));
@@ -40,6 +41,7 @@ const App = () => (
             <Route path="/servicii/:slug" element={<ServicePage />} />
             <Route path="/rezervare" element={<BookingPage />} />
             <Route path="/rezervare/confirmare" element={<BookingConfirmation />} />
+            <Route path="/rezervare/succes" element={<BookingSuccess />} />
             <Route path="/admin" element={<AdminPage />} />
             <Route path="/politica-confidentialitate" element={<PrivacyPolicy />} />
             <Route path="/termeni-si-conditii" element={<TermsConditions />} />
