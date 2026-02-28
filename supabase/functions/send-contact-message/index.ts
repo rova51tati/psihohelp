@@ -20,6 +20,13 @@ function isRateLimited(ip: string): boolean {
   return entry.count > RATE_LIMIT;
 }
 
+function escapeHtml(text: string): string {
+  const map: Record<string, string> = {
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;',
+  };
+  return text.replace(/[&<>"']/g, (char) => map[char] || char);
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -66,6 +73,11 @@ Deno.serve(async (req) => {
       );
     }
 
+    const safeName = escapeHtml(name);
+    const safePhone = phone ? escapeHtml(phone) : "";
+    const safeEmail = escapeHtml(email);
+    const safeMessage = escapeHtml(message);
+
     const htmlBody = `
       <div style="font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; padding: 32px; color: #3a3a3a;">
         <div style="text-align: center; margin-bottom: 32px;">
@@ -79,16 +91,16 @@ Deno.serve(async (req) => {
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
               <td style="font-size: 13px; color: #888; padding: 8px 0 4px 0; width: 100px; vertical-align: top;">Nume</td>
-              <td style="font-size: 15px; color: #3a3a3a; padding: 8px 0 4px 0; font-weight: 600;">${name}</td>
+              <td style="font-size: 15px; color: #3a3a3a; padding: 8px 0 4px 0; font-weight: 600;">${safeName}</td>
             </tr>
-            ${phone ? `<tr>
+            ${safePhone ? `<tr>
               <td style="font-size: 13px; color: #888; padding: 8px 0 4px 0; vertical-align: top;">Telefon</td>
-              <td style="font-size: 15px; color: #3a3a3a; padding: 8px 0 4px 0;">${phone}</td>
+              <td style="font-size: 15px; color: #3a3a3a; padding: 8px 0 4px 0;">${safePhone}</td>
             </tr>` : ""}
             <tr>
               <td style="font-size: 13px; color: #888; padding: 8px 0 4px 0; vertical-align: top;">Email</td>
               <td style="font-size: 15px; color: #3a3a3a; padding: 8px 0 4px 0;">
-                <a href="mailto:${email}" style="color: #5c6b5e;">${email}</a>
+                <a href="mailto:${safeEmail}" style="color: #5c6b5e;">${safeEmail}</a>
               </td>
             </tr>
           </table>
@@ -97,7 +109,7 @@ Deno.serve(async (req) => {
         <div style="margin-bottom: 24px;">
           <h3 style="font-size: 18px; font-weight: bold; color: #5c6b5e; margin: 0 0 12px 0;">Mesaj</h3>
           <div style="background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 20px;">
-            <p style="font-size: 15px; color: #4a4a4a; line-height: 1.7; margin: 0; white-space: pre-wrap;">${message}</p>
+            <p style="font-size: 15px; color: #4a4a4a; line-height: 1.7; margin: 0; white-space: pre-wrap;">${safeMessage}</p>
           </div>
         </div>
 
@@ -122,7 +134,7 @@ Deno.serve(async (req) => {
         from: "EVA Psihologie <noreply@evapsihologie.vip>",
         to: ["contact@evapsihologie.vip"],
         reply_to: email,
-        subject: `Mesaj nou de la ${name}`,
+        subject: `Mesaj nou de la ${safeName}`,
         html: htmlBody,
       }),
     });
