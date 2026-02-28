@@ -25,6 +25,13 @@ function isRateLimited(ip: string): boolean {
 
 const ADMIN_EMAIL = "teste@evapsihologie.vip";
 
+function escapeHtml(text: string): string {
+  const map: Record<string, string> = {
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;',
+  };
+  return text.replace(/[&<>"']/g, (char) => map[char] || char);
+}
+
 interface InterpretationContent {
   generalDescription: string;
   conclusions: string[];
@@ -246,8 +253,12 @@ serve(async (req) => {
         .replace(/\{\{score\}\}/g, String(score))
         .replace(/\{\{maxScore\}\}/g, String(maxScore));
 
-    const subject = replacePlaceholders(subjectTemplate);
-    const heading = replacePlaceholders(headingTemplate);
+    const subject = escapeHtml(replacePlaceholders(subjectTemplate));
+    const heading = escapeHtml(replacePlaceholders(headingTemplate));
+    const safeDisclaimer = escapeHtml(disclaimer);
+    const safeCtaText = escapeHtml(ctaText);
+    let safeCtaUrl = ctaUrl;
+    try { new URL(safeCtaUrl); } catch { safeCtaUrl = "https://evapsihologie.vip/rezervare"; }
 
     const bulletStyle = `style="font-size: 14px; color: #4a4a4a; margin: 0 0 8px 0; padding-left: 4px; line-height: 1.6;"`;
     const sectionTitleStyle = `style="font-size: 18px; font-weight: bold; color: #5c6b5e; margin: 24px 0 12px 0;"`;
@@ -323,15 +334,15 @@ serve(async (req) => {
         </div>
 
         <div style="text-align: center; margin: 32px 0;">
-          <a href="${ctaUrl}" 
+          <a href="${safeCtaUrl}" 
              style="display: inline-block; background: #5c6b5e; color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: 0.5px;">
-            ${ctaText}
+            ${safeCtaText}
           </a>
         </div>
 
         <div style="background: #fff9e6; border-left: 3px solid #d4a843; padding: 16px; border-radius: 0 8px 8px 0; margin-bottom: 24px;">
           <p style="font-size: 13px; color: #666; margin: 0; line-height: 1.6; font-style: italic; text-align: center;">
-            ${disclaimer}
+            ${safeDisclaimer}
           </p>
         </div>
 
@@ -382,7 +393,7 @@ serve(async (req) => {
         from: "EVA Psihologie <noreply@evapsihologie.vip>",
         to: [ADMIN_EMAIL],
         subject: `[Copie] ${subject} – ${clientEmail}`,
-        html: `<p><strong>Client:</strong> ${clientEmail}</p>${htmlBody}`,
+        html: `<p><strong>Client:</strong> ${escapeHtml(clientEmail)}</p>${htmlBody}`,
       }),
     });
 

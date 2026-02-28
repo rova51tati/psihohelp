@@ -166,6 +166,12 @@ Deno.serve(async (req) => {
 
     // Send confirmation email via Resend
     try {
+      function escapeHtml(text: string): string {
+        const map: Record<string, string> = {
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;',
+        };
+        return text.replace(/[&<>"']/g, (char) => map[char] || char);
+      }
       const RESEND_API_KEY = Deno.env.get("resend");
       if (!RESEND_API_KEY) {
         console.error("Resend API key not configured, skipping confirmation email");
@@ -198,6 +204,9 @@ Deno.serve(async (req) => {
         const endTime = `${String(Math.floor(totalMin / 60)).padStart(2, "0")}:${String(totalMin % 60).padStart(2, "0")}`;
 
         const logoUrl = "https://qytcatscrbvsoazfsvuw.supabase.co/storage/v1/object/public/email-assets/logo-eva.png";
+        const safeFirstName = escapeHtml(firstName.trim());
+        const safePName = escapeHtml(pName);
+        const safeSName = escapeHtml(sName);
 
         const emailHtml = `
 <!DOCTYPE html>
@@ -209,7 +218,7 @@ Deno.serve(async (req) => {
     <div style="text-align:center;margin-bottom:32px;">
       <img src="${logoUrl}" alt="EVA Psihologie" style="height:72px;width:auto;margin:0 auto 12px auto;display:block;" />
       <h1 style="font-size:22px;color:#5c6b5e;margin:0 0 4px 0;">Rezervare confirmată!</h1>
-      <p style="font-size:14px;color:#8a8a8a;margin:0;">Mulțumim, ${firstName.trim()}! Ședința ta a fost rezervată cu succes.</p>
+      <p style="font-size:14px;color:#8a8a8a;margin:0;">Mulțumim, ${safeFirstName}! Ședința ta a fost rezervată cu succes.</p>
     </div>
 
     <div style="background:#f8f7f4;border-radius:12px;padding:28px;margin-bottom:24px;">
@@ -217,11 +226,11 @@ Deno.serve(async (req) => {
       <table style="width:100%;border-collapse:collapse;">
         <tr>
           <td style="font-size:13px;color:#888;padding:8px 0 4px 0;width:120px;vertical-align:top;">Psiholog</td>
-          <td style="font-size:15px;color:#3a3a3a;padding:8px 0 4px 0;font-weight:600;">${pName}</td>
+          <td style="font-size:15px;color:#3a3a3a;padding:8px 0 4px 0;font-weight:600;">${safePName}</td>
         </tr>
         <tr>
           <td style="font-size:13px;color:#888;padding:8px 0 4px 0;vertical-align:top;">Serviciu</td>
-          <td style="font-size:15px;color:#3a3a3a;padding:8px 0 4px 0;font-weight:600;">${sName}</td>
+          <td style="font-size:15px;color:#3a3a3a;padding:8px 0 4px 0;font-weight:600;">${safeSName}</td>
         </tr>
         <tr>
           <td style="font-size:13px;color:#888;padding:8px 0 4px 0;vertical-align:top;">Tip ședință</td>
