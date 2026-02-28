@@ -143,10 +143,7 @@ const BookingConfirmation = () => {
         return;
       }
 
-      toast({
-        title: "Rezervare trimisă!",
-        description: `Ședința de ${service.title} a fost rezervată cu succes pentru ${format(dateObj, "d MMMM yyyy", { locale: ro })} la ora ${timeStr}.`,
-      });
+      navigate(`/rezervare/succes?serviciu=${serviceSlug}&data=${dateStr}&ora=${timeStr}&psiholog=${psychologistId}&tip=${sessionType}`);
     } catch {
       toast({
         title: "Eroare",
