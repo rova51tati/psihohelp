@@ -255,7 +255,7 @@ const BookingConfirmation = () => {
                       <FormItem>
                         <FormLabel className="font-body">Nume</FormLabel>
                         <FormControl>
-                          <Input placeholder="Popescu" {...field} className="font-body" />
+                          <Input placeholder="Ciorean" {...field} className="font-body" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -268,7 +268,7 @@ const BookingConfirmation = () => {
                       <FormItem>
                         <FormLabel className="font-body">Prenume</FormLabel>
                         <FormControl>
-                          <Input placeholder="Maria" {...field} className="font-body" />
+                          <Input placeholder="Denise" {...field} className="font-body" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
