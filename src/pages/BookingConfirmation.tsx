@@ -5,11 +5,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { format, parse } from "date-fns";
 import { ro } from "date-fns/locale";
-import { ArrowLeft, CreditCard, Building2, CalendarIcon, Clock, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CalendarIcon, Clock, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Form,
@@ -34,7 +34,6 @@ const confirmationSchema = z.object({
     .min(1, "Numărul de telefon este obligatoriu")
     .regex(/^(\+?4)?0[0-9]{9}$/, "Introduceți un număr de telefon valid"),
   email: z.string().trim().email("Introduceți o adresă de email validă").max(255),
-  paymentMethod: z.literal("transfer"),
   gdprConsent: z.literal(true, {
     errorMap: () => ({ message: "Trebuie să acceptați politica de confidențialitate" }),
   }),
@@ -82,7 +81,6 @@ const BookingConfirmation = () => {
       firstName: "",
       phone: "",
       email: "",
-      paymentMethod: "transfer" as const,
       gdprConsent: undefined,
       termsConsent: undefined,
     },
@@ -130,7 +128,7 @@ const BookingConfirmation = () => {
           firstName: formData.firstName,
           phone: formData.phone,
           email: formData.email,
-          paymentMethod: formData.paymentMethod,
+          paymentMethod: "transfer",
         }),
       });
 
@@ -228,7 +226,7 @@ const BookingConfirmation = () => {
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <CreditCard className="h-5 w-5 text-primary shrink-0" />
+                <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
                 <div>
                   <p className="text-muted-foreground">Preț</p>
                   <p className="font-medium text-foreground">{service.price} RON</p>
@@ -313,31 +311,6 @@ const BookingConfirmation = () => {
                 </div>
               </div>
 
-              {/* Payment method */}
-              <div className="space-y-4">
-                <h2 className="font-display text-xl font-medium text-foreground">
-                  Metodă de plată
-                </h2>
-                <div className="rounded-xl border-2 border-primary bg-primary/5 p-5 flex items-center gap-4">
-                  <Building2 className="h-5 w-5 text-primary shrink-0" />
-                  <div>
-                    <p className="font-body font-medium text-foreground">Transfer bancar</p>
-                    <p className="font-body text-xs text-muted-foreground">Plată prin ordin de plată</p>
-                  </div>
-                </div>
-
-                <div className="rounded-lg bg-accent/50 p-4 font-body text-sm text-foreground">
-                  <p className="font-medium mb-2">Date pentru transfer bancar:</p>
-                  <p>Beneficiar: SCP de Psihologie Voica și Ciorean</p>
-                  <p className="font-mono text-xs mt-1">IBAN: RO77 BTRL RONC RT0C X330 6301</p>
-                  <p>Bancă: Banca Transilvania</p>
-                  <p className="mt-2 font-medium text-primary">Sumă de transferat: {service.price} RON</p>
-                  <p className="mt-2 text-muted-foreground text-xs">
-                    * Vă rugăm să includeți numele și data ședinței în descrierea plății.
-                  </p>
-                </div>
-              </div>
-
               {/* Consents */}
               <div className="space-y-4">
                 <FormField
@@ -410,7 +383,7 @@ const BookingConfirmation = () => {
 
               {/* Submit */}
               <Button type="submit" size="lg" className="w-full font-body text-base" disabled={submitting}>
-                {submitting ? "Se trimite..." : `Confirmă rezervarea — ${service.price} RON`}
+                {submitting ? "Se trimite..." : "Confirmă rezervarea"}
               </Button>
 
               <p className="text-center text-xs text-muted-foreground font-body">
