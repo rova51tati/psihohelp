@@ -233,6 +233,9 @@ const BookingConfirmation = () => {
                 </div>
               </div>
             </div>
+            <p className="text-center font-bold italic text-foreground mt-4">
+              Plata se va efectua după finalizarea ședinței!
+            </p>
           </div>
 
           {/* Form */}
