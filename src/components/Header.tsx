@@ -2,17 +2,14 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 const navItems = [{
-  label: "Acasă",
-  href: "/acasa"
+  label: "Despre Noi",
+  href: "/despre"
 }, {
   label: "Servicii",
   href: "/servicii"
 }, {
   label: "Teste Psihologice",
   href: "/teste"
-}, {
-  label: "Despre Noi",
-  href: "/despre"
 }, {
   label: "Contact",
   href: "/contact"
