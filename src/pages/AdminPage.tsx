@@ -149,6 +149,41 @@ const AdminPage = () => {
 
   const { data: bookedSlots = {}, refetch: refetchSlots } = useBookedSlots(selectedPsychologist);
 
+  // Fetch full booking details for admin view
+  const [bookingDetails, setBookingDetails] = useState<Record<string, Record<string, { client_first_name: string; client_last_name: string; client_phone: string; client_email: string; service_slug: string; session_type: string }>>>({});
+
+  const fetchBookingDetails = useCallback(async () => {
+    if (!isAdmin) return;
+    const { data, error } = await supabase
+      .from("bookings")
+      .select("booking_date, booking_time, client_first_name, client_last_name, client_phone, client_email, service_slug, session_type")
+      .eq("psychologist_id", selectedPsychologist);
+    if (!error && data) {
+      const details: typeof bookingDetails = {};
+      for (const row of data) {
+        if (!details[row.booking_date]) details[row.booking_date] = {};
+        details[row.booking_date][row.booking_time] = {
+          client_first_name: row.client_first_name,
+          client_last_name: row.client_last_name,
+          client_phone: row.client_phone,
+          client_email: row.client_email,
+          service_slug: row.service_slug,
+          session_type: row.session_type,
+        };
+      }
+      setBookingDetails(details);
+    }
+  }, [isAdmin, selectedPsychologist]);
+
+  useEffect(() => {
+    fetchBookingDetails();
+  }, [fetchBookingDetails]);
+
+  const getBookingInfo = (date: Date, time: string) => {
+    const key = format(date, "yyyy-MM-dd");
+    return bookingDetails[key]?.[time] || null;
+  };
+
   const weekDays = useMemo(() => {
     const days: Date[] = [];
     for (let i = 0; i < 5; i++) days.push(addDays(weekStart, i));
@@ -170,7 +205,6 @@ const AdminPage = () => {
     const booked = isSlotBooked(date, time);
 
     if (booked) {
-      // Delete booking via admin client (RLS allows admin)
       const { error } = await supabase
         .from("bookings")
         .delete()
@@ -184,7 +218,6 @@ const AdminPage = () => {
       }
       toast({ title: "Programare ștearsă", description: `${dateStr} la ${time}` });
     } else {
-      // Insert booking via admin client (RLS allows admin)
       const { error } = await supabase
         .from("bookings")
         .insert({
@@ -207,6 +240,7 @@ const AdminPage = () => {
       toast({ title: "Programare adăugată", description: `${dateStr} la ${time}` });
     }
     refetchSlots();
+    fetchBookingDetails();
   };
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -566,21 +600,32 @@ const AdminPage = () => {
                     </div>
                     {weekDays.map((day) => {
                       const booked = isSlotBooked(day, time);
+                      const info = booked ? getBookingInfo(day, time) : null;
                       return (
                         <button
                           key={`${day.toISOString()}-${time}`}
                           onClick={() => handleToggleSlot(day, time)}
+                          title={info ? `${info.client_first_name} ${info.client_last_name}\n${info.client_phone}\n${info.client_email}\n${info.service_slug} (${info.session_type})` : undefined}
                           className={cn(
-                            "h-11 rounded-md text-xs font-body transition-all duration-200 cursor-pointer flex items-center justify-center gap-1",
+                            "rounded-md text-xs font-body transition-all duration-200 cursor-pointer flex flex-col items-center justify-center gap-0.5",
                             booked
-                              ? "bg-destructive/10 border border-destructive/30 text-destructive hover:bg-destructive/20"
-                              : "bg-primary/5 border border-primary/20 text-primary hover:bg-primary/15"
+                              ? "bg-destructive/10 border border-destructive/30 text-destructive hover:bg-destructive/20 h-16 py-1"
+                              : "bg-primary/5 border border-primary/20 text-primary hover:bg-primary/15 h-11"
                           )}
                         >
-                          {booked ? (
+                          {booked && info ? (
+                            <>
+                              <span className="font-semibold truncate max-w-full px-1">
+                                {info.client_first_name} {info.client_last_name}
+                              </span>
+                              <span className="text-[10px] opacity-70 truncate max-w-full px-1">
+                                {info.client_phone}
+                              </span>
+                            </>
+                          ) : booked ? (
                             <>
                               <Trash2 className="h-3 w-3" />
-                              Ocupat
+                              <span>Ocupat</span>
                             </>
                           ) : (
                             <>
