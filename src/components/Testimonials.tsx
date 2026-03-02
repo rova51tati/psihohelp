@@ -73,20 +73,37 @@ const Testimonials = () => {
     fetchReviews();
   }, []);
 
+  const scrollMetrics = useRef({ scrollWidth: 0, clientWidth: 0 });
+
+  const cacheMetrics = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    scrollMetrics.current.scrollWidth = el.scrollWidth;
+    scrollMetrics.current.clientWidth = el.clientWidth;
+  }, []);
+
   const updateScrollButtons = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 5);
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 5);
+    const sl = el.scrollLeft;
+    const { scrollWidth, clientWidth } = scrollMetrics.current;
+    setCanScrollLeft(sl > 5);
+    setCanScrollRight(sl < scrollWidth - clientWidth - 5);
   }, []);
 
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
-    el.addEventListener("scroll", updateScrollButtons);
+    cacheMetrics();
+    const ro = new ResizeObserver(() => cacheMetrics());
+    ro.observe(el);
+    el.addEventListener("scroll", updateScrollButtons, { passive: true });
     updateScrollButtons();
-    return () => el.removeEventListener("scroll", updateScrollButtons);
-  }, [reviews, updateScrollButtons]);
+    return () => {
+      el.removeEventListener("scroll", updateScrollButtons);
+      ro.disconnect();
+    };
+  }, [reviews, updateScrollButtons, cacheMetrics]);
 
   // Duplicate reviews for seamless infinite loop
   const displayReviews = reviews.length > 0 ? [...reviews, ...reviews] : [];
@@ -98,21 +115,30 @@ const Testimonials = () => {
     if (!el) return;
 
     let animationId: number;
-    const speed = 0.5; // pixels per frame
+    const speed = 0.5;
+    let cachedHalf = scrollMetrics.current.scrollWidth / 2;
+
+    // Refresh cached half on resize
+    const refreshHalf = () => {
+      cachedHalf = scrollMetrics.current.scrollWidth / 2;
+    };
+    const ro = new ResizeObserver(refreshHalf);
+    ro.observe(el);
 
     const animate = () => {
       const el = scrollRef.current;
       if (!el) return;
-      // Half the scroll width = one full set of reviews
-      const halfScroll = el.scrollWidth / 2;
-      if (el.scrollLeft >= halfScroll) {
-        el.scrollLeft -= halfScroll;
+      if (el.scrollLeft >= cachedHalf) {
+        el.scrollLeft -= cachedHalf;
       }
       el.scrollLeft += speed;
       animationId = requestAnimationFrame(animate);
     };
     animationId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animationId);
+    return () => {
+      cancelAnimationFrame(animationId);
+      ro.disconnect();
+    };
   }, [loading, isPaused, reviews]);
 
   const scroll = (direction: "left" | "right") => {
