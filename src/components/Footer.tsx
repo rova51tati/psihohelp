@@ -45,7 +45,6 @@ const Footer = () => {
             </h4>
             <ul className="space-y-3">
               {[
-                { label: "Acasă", href: "/acasa" },
                 { label: "Servicii", href: "/servicii" },
                 { label: "Teste Psihologice", href: "/teste" },
                 { label: "Despre Noi", href: "/despre" },
