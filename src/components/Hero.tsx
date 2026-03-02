@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import heroImage from "@/assets/hero-therapy.jpg";
+import heroImage from "@/assets/hero-therapy.webp";
 const Hero = () => {
   return <section id="acasa" className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Image */}

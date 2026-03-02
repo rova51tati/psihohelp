@@ -80,6 +80,9 @@ const Contact = () => {
                 src={logoEva} 
                 alt="" 
                 className="w-[80%] max-h-[90%] object-contain opacity-[0.05]"
+                width="510"
+                height="510"
+                loading="lazy"
               />
             </div>
             <p className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4">

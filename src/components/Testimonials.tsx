@@ -250,10 +250,13 @@ const Testimonials = () => {
                     <div className="flex items-center gap-3">
                       {review.photoUrl && (
                         <img
-                          src={review.photoUrl}
+                          src={review.photoUrl.replace(/=s\d+/, '=s70')}
                           alt={review.name}
                           className="w-10 h-10 rounded-full object-cover"
                           referrerPolicy="no-referrer"
+                          width="40"
+                          height="40"
+                          loading="lazy"
                         />
                       )}
                       <div>

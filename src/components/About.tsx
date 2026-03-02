@@ -1,6 +1,6 @@
 import { CheckCircle2, ChevronDown } from "lucide-react";
-import deniseImage from "@/assets/denise-portrait.jpeg";
-import vasileImage from "@/assets/vasile-portrait.jpeg";
+import deniseImage from "@/assets/denise-portrait.webp";
+import vasileImage from "@/assets/vasile-portrait.webp";
 import logoEva from "@/assets/logo-eva.png";
 import {
   Collapsible,
@@ -60,7 +60,7 @@ const About = () => {
       <div className="container mx-auto px-6">
         {/* Logo */}
         <div className="flex justify-center mb-8">
-          <img src={logoEva} alt="EVA Logo" className="h-24 md:h-32" />
+          <img src={logoEva} alt="EVA Logo" className="h-24 md:h-32" width="96" height="96" />
         </div>
 
         {/* Section Header */}
