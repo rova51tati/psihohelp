@@ -88,25 +88,32 @@ const Testimonials = () => {
     return () => el.removeEventListener("scroll", updateScrollButtons);
   }, [reviews, updateScrollButtons]);
 
-  // Continuous auto-scroll
+  // Duplicate reviews for seamless infinite loop
+  const displayReviews = reviews.length > 0 ? [...reviews, ...reviews] : [];
+
+  // Continuous auto-scroll with seamless loop
   useEffect(() => {
-    if (loading || isPaused) return;
+    if (loading || isPaused || reviews.length === 0) return;
+    const el = scrollRef.current;
+    if (!el) return;
+
     let animationId: number;
     const speed = 0.5; // pixels per frame
+
     const animate = () => {
       const el = scrollRef.current;
       if (!el) return;
-      const maxScroll = el.scrollWidth - el.clientWidth;
-      if (el.scrollLeft >= maxScroll) {
-        el.scrollLeft = 0;
-      } else {
-        el.scrollLeft += speed;
+      // Half the scroll width = one full set of reviews
+      const halfScroll = el.scrollWidth / 2;
+      if (el.scrollLeft >= halfScroll) {
+        el.scrollLeft -= halfScroll;
       }
+      el.scrollLeft += speed;
       animationId = requestAnimationFrame(animate);
     };
     animationId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animationId);
-  }, [loading, isPaused]);
+  }, [loading, isPaused, reviews]);
 
   const scroll = (direction: "left" | "right") => {
     const el = scrollRef.current;
@@ -193,7 +200,7 @@ const Testimonials = () => {
                     <Skeleton className="h-4 w-20" />
                   </div>
                 ))
-              : reviews.map((review, index) => (
+              : displayReviews.map((review, index) => (
                   <div
                     key={index}
                     className="bg-card p-6 sm:p-8 rounded-xl border border-border/50 shadow-soft hover:shadow-card transition-all duration-500 min-w-[280px] max-w-[calc(100vw-4rem)] sm:min-w-[320px] sm:max-w-[380px] flex-shrink-0"
