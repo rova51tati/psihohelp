@@ -60,7 +60,7 @@ const About = () => {
       <div className="container mx-auto px-6">
         {/* Logo */}
         <div className="flex justify-center mb-8">
-          <img src={logoEva} alt="EVA Logo" className="h-24 md:h-32" width="96" height="96" />
+          <img src={logoEva} alt="EVA Logo" className="h-24 md:h-32 w-auto" />
         </div>
 
         {/* Section Header */}
