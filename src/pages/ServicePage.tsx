@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useServicePosts } from "@/hooks/use-service-posts";
-import Footer from "@/components/Footer";
 import psihologieClinicaImage from "@/assets/psihologie-clinica.png";
 import ateliereDezvolareImage from "@/assets/ateliere-dezvoltare.png";
 import consiliere1la1Image from "@/assets/consiliere-1-la-1.png";
