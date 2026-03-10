@@ -1,8 +1,10 @@
 import { useParams, Link } from "react-router-dom";
 import { useEffect } from "react";
-import { Brain, Heart, Users, Sparkles, ShieldAlert, ArrowLeft } from "lucide-react";
+import { Brain, Heart, Users, Sparkles, ShieldAlert, ArrowLeft, BookOpen, FlaskConical, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { useServicePosts } from "@/hooks/use-service-posts";
 import Footer from "@/components/Footer";
 import psihologieClinicaImage from "@/assets/psihologie-clinica.png";
 import ateliereDezvolareImage from "@/assets/ateliere-dezvoltare.png";

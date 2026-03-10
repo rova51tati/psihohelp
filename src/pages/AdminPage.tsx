@@ -885,6 +885,13 @@ const AdminPage = () => {
               </div>
             </div>
           </TabsContent>
+
+          {/* Postări Tab */}
+          <TabsContent value="postari">
+            <Suspense fallback={<p className="font-body text-muted-foreground">Se încarcă...</p>}>
+              <AdminPosts />
+            </Suspense>
+          </TabsContent>
         </Tabs>
       </div>
     </div>
