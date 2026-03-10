@@ -174,6 +174,42 @@ const ServicePage = () => {
             </div>
           </div>
         </section>
+        {/* Posts Section */}
+        {posts.length > 0 && (
+          <section className="py-16 bg-secondary/20">
+            <div className="container mx-auto px-6">
+              <div className="max-w-3xl">
+                <h2 className="font-display text-2xl md:text-3xl font-medium text-foreground mb-8">
+                  Articole & Resurse
+                </h2>
+                <div className="space-y-6">
+                  {posts.map((post) => {
+                    const typeIcon = post.post_type === "study" ? FlaskConical : post.post_type === "case-study" ? FileText : BookOpen;
+                    const TypeIcon = typeIcon;
+                    const typeLabel = post.post_type === "study" ? "Studiu" : post.post_type === "case-study" ? "Studiu de caz" : "Articol";
+                    return (
+                      <article key={post.id} className="bg-card rounded-xl border border-border/50 p-6 hover:shadow-card transition-shadow">
+                        <div className="flex items-center gap-2 mb-3">
+                          <TypeIcon className="h-4 w-4 text-primary" />
+                          <span className="font-body text-xs uppercase tracking-wider text-primary">{typeLabel}</span>
+                          <span className="font-body text-xs text-muted-foreground ml-auto">
+                            {new Date(post.created_at).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" })}
+                          </span>
+                        </div>
+                        <h3 className="font-display text-lg font-medium text-foreground mb-3">{post.title}</h3>
+                        <div className="font-body text-muted-foreground leading-relaxed space-y-3">
+                          {post.content.split("\n\n").map((p, i) => (
+                            <p key={i}>{p}</p>
+                          ))}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
       </main>
       <Footer />
     </div>
