@@ -58,6 +58,7 @@ const servicesData: Record<string, {
 const ServicePage = () => {
   const { slug } = useParams<{ slug: string }>();
   const service = slug ? servicesData[slug] : null;
+  const { data: posts = [] } = useServicePosts(slug, true);
 
   // Scroll to top when page loads
   useEffect(() => {
