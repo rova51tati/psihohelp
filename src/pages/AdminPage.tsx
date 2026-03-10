@@ -510,6 +510,10 @@ const AdminPage = () => {
               <Mail className="h-4 w-4 mr-2" />
               Email Teste
             </TabsTrigger>
+            <TabsTrigger value="postari" className="font-body">
+              <FileText className="h-4 w-4 mr-2" />
+              Postări
+            </TabsTrigger>
           </TabsList>
 
           {/* Programari Tab */}
