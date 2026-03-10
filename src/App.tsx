@@ -23,6 +23,7 @@ const TipiTestPage = lazy(() => import("./pages/TipiTestPage"));
 const MiniIpipTestPage = lazy(() => import("./pages/MiniIpipTestPage"));
 const RelationalTestPage = lazy(() => import("./pages/RelationalTestPage"));
 const EmailPreview = lazy(() => import("./pages/EmailPreview"));
+const PostPage = lazy(() => import("./pages/PostPage"));
 
 const queryClient = new QueryClient();
 
@@ -40,6 +41,7 @@ const App = () => (
             <Route path="/contact" element={<Index />} />
             <Route path="/servicii" element={<Index />} />
             <Route path="/servicii/:slug" element={<ServicePage />} />
+            <Route path="/servicii/:slug/:postId" element={<PostPage />} />
             <Route path="/rezervare" element={<BookingPage />} />
             <Route path="/rezervare/confirmare" element={<BookingConfirmation />} />
             <Route path="/rezervare/succes" element={<BookingSuccess />} />
