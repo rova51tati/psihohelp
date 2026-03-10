@@ -187,22 +187,23 @@ const ServicePage = () => {
                     const typeIcon = post.post_type === "study" ? FlaskConical : post.post_type === "case-study" ? FileText : BookOpen;
                     const TypeIcon = typeIcon;
                     const typeLabel = post.post_type === "study" ? "Studiu" : post.post_type === "case-study" ? "Studiu de caz" : "Articol";
+                    const preview = post.content.split("\n\n")[0]?.slice(0, 200) || "";
                     return (
-                      <article key={post.id} className="bg-card rounded-xl border border-border/50 p-6 hover:shadow-card transition-shadow">
-                        <div className="flex items-center gap-2 mb-3">
-                          <TypeIcon className="h-4 w-4 text-primary" />
-                          <span className="font-body text-xs uppercase tracking-wider text-primary">{typeLabel}</span>
-                          <span className="font-body text-xs text-muted-foreground ml-auto">
-                            {new Date(post.created_at).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" })}
-                          </span>
-                        </div>
-                        <h3 className="font-display text-lg font-medium text-foreground mb-3">{post.title}</h3>
-                        <div className="font-body text-muted-foreground leading-relaxed space-y-3">
-                          {post.content.split("\n\n").map((p, i) => (
-                            <p key={i}>{p}</p>
-                          ))}
-                        </div>
-                      </article>
+                      <Link key={post.id} to={`/servicii/${slug}/${post.id}`} className="block">
+                        <article className="bg-card rounded-xl border border-border/50 p-6 hover:shadow-md transition-shadow cursor-pointer group">
+                          <div className="flex items-center gap-2 mb-3">
+                            <TypeIcon className="h-4 w-4 text-primary" />
+                            <span className="font-body text-xs uppercase tracking-wider text-primary">{typeLabel}</span>
+                            <span className="font-body text-xs text-muted-foreground ml-auto">
+                              {new Date(post.created_at).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" })}
+                            </span>
+                          </div>
+                          <h3 className="font-display text-lg font-medium text-foreground mb-2 group-hover:text-primary transition-colors">{post.title}</h3>
+                          <p className="font-body text-muted-foreground leading-relaxed line-clamp-2">
+                            {preview}{preview.length >= 200 ? "…" : ""}
+                          </p>
+                        </article>
+                      </Link>
                     );
                   })}
                 </div>
