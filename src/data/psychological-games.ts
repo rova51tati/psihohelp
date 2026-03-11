@@ -188,7 +188,7 @@ export const games: PsychologicalGame[] = [
       "Se discută: Ce obstacole ar putea apărea? Cum le depășim?",
     ],
     competence: "Planificare strategică, motivație, auto-eficacitate",
-    description: "Participanții aleg un obiectiv și construiesc o „scară" cu pași concreți pentru a-l atinge.",
+    description: 'Participanții aleg un obiectiv și construiesc o „scară" cu pași concreți pentru a-l atinge.',
   },
   {
     id: 9,
