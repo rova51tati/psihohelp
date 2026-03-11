@@ -202,7 +202,7 @@ export const games: PsychologicalGame[] = [
     instructions: [
       'Se explică conceptul: „Imaginează-te peste 5-10 ani, într-o versiune care și-a atins obiectivele".',
       "Participanții se împart în perechi.",
-      "Unul joacă rolul „sinelui din viitor", celălalt este „jurnalistul" care pune întrebări.",
+      'Unul joacă rolul „sinelui din viitor", celălalt este „jurnalistul" care pune întrebări.',
       "Jurnalistul folosește întrebările ghid: Cum arată viața ta? Ce ai realizat? Ce sfat i-ai da sinelui din prezent?",
       "Interviul durează 7-10 minute.",
       "Se inversează rolurile.",
