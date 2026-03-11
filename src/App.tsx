@@ -24,6 +24,7 @@ const MiniIpipTestPage = lazy(() => import("./pages/MiniIpipTestPage"));
 const RelationalTestPage = lazy(() => import("./pages/RelationalTestPage"));
 const EmailPreview = lazy(() => import("./pages/EmailPreview"));
 const PostPage = lazy(() => import("./pages/PostPage"));
+const JocuriPsihologicePage = lazy(() => import("./pages/JocuriPsihologicePage"));
 
 const queryClient = new QueryClient();
 
@@ -57,6 +58,7 @@ const App = () => (
             <Route path="/teste/mini-ipip" element={<MiniIpipTestPage />} />
             <Route path="/teste/scala-relationala" element={<RelationalTestPage />} />
             <Route path="/admin/email-preview" element={<EmailPreview />} />
+            <Route path="/jocuri-psihologice" element={<JocuriPsihologicePage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
