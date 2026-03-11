@@ -119,7 +119,7 @@ export const games: PsychologicalGame[] = [
       "Fiecare grup primește un scenariu social complex (ex: Un coleg este exclus din grupul de prieteni).",
       "Echipa trebuie să identifice: Ce emoții sunt implicate? Ale cui sunt? Care sunt cauzele?",
       "Se completează tabelul de analiză cu emoțiile descoperite.",
-      "Fiecare echipă prezintă „cazul" și soluțiile propuse.",
+      'Fiecare echipă prezintă „cazul" și soluțiile propuse.',
       "Se discută în grup mare: Cum putem recunoaște emoțiile celorlalți?",
     ],
     competence: "Inteligență emoțională, empatie, gândire analitică",
