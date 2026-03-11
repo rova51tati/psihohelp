@@ -31,7 +31,7 @@ export const games: PsychologicalGame[] = [
     materials: ["Bilete cu mesaje emoționale pregătite", "Spațiu suficient pentru a sta în cerc"],
     instructions: [
       "Participanții se așază în cerc.",
-      "Facilitatorul scrie un mesaj emoțional pe un bilet (ex: „Sunt trist pentru că prietenul meu s-a mutat în alt oraș").",
+      'Facilitatorul scrie un mesaj emoțional pe un bilet (ex: „Sunt trist pentru că prietenul meu s-a mutat în alt oraș").',
       "Primul participant citește mesajul și îl transmite prin șoaptă celui de lângă el.",
       "Fiecare participant transmite mai departe ce a auzit, tot prin șoaptă.",
       "Ultimul participant spune mesajul cu voce tare.",
