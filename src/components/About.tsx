@@ -34,7 +34,7 @@ De asemenea, în fiecare zi încerc să mă dezvolt continuu, să învăț și s
   image: vasileImage,
   imagePosition: "center 15%",
   imageScale: 1,
-  experience: "1+",
+  experience: getExperienceYears(),
   credentials: ["Licență în Psihologie Clinică", "Master în Psihologie Clinică și Tehnici de Intervenție prin Consiliere și Psihoterapie", "Membru al Colegiului Psihologilor din România", "Curs Intensiv de Consiliere Psihologică: structură, metode eclectice, strategie de intervenție", "Curs Intervenţia Psihoterapeutică în Dependenţele de Substanţe şi Comportamente Autodistructive", "Formare Adicții și Adolescenți"],
   bio: `Psiholog Clinician și Consilier în Dezvoltare Personală.
 Sunt o persoană creativă, ambițioasă, îmi place să ajut oamenii, am putea spune că uneori chiar depășind așteptările acestora.
