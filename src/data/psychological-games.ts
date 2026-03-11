@@ -96,7 +96,7 @@ export const games: PsychologicalGame[] = [
     materials: ["Fișe cu situații pregătite", "Termometru desenat pe tablă sau poster (scara 1–10)", "Stickere sau markere colorate"],
     instructions: [
       "Se prezintă termometrul emoțiilor pe tablă (1 = emoție foarte slabă, 10 = emoție foarte puternică).",
-      "Facilitatorul citește o situație (ex: „Prietenul tău te ignoră la școală").",
+      'Facilitatorul citește o situație (ex: „Prietenul tău te ignoră la școală").',
       "Fiecare copil indică nivelul emoțional pe scara de la 1 la 10.",
       "Se discută: Ce emoție simți? De ce ai ales acest nivel?",
       "Se repetă cu alte 4-5 situații.",
