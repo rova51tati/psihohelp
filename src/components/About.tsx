@@ -9,13 +9,16 @@ import {
 } from "@/components/ui/collapsible";
 import { useState } from "react";
 
+const START_YEAR = 2025;
+const getExperienceYears = () => `${new Date().getFullYear() - START_YEAR}+`;
+
 const teamMembers = [{
   name: "Psiholog Clinician Voica Denise",
   title: "Psihoterapeut & Psiholog Clinician",
   image: deniseImage,
   imagePosition: "top center",
   imageScale: 1,
-  experience: "1+",
+  experience: getExperienceYears(),
   credentials: ["Licență în Psihologie Clinică", "Master în Psihologie Clinică și Tehnici de Intervenție prin Consiliere și Psihoterapie", "Membru al Colegiului Psihologilor din România", "Curs Intensiv de Consiliere Psihologică: structură, metode eclectice, strategie de intervenție", "Tehnici Creative în Consilierea Copiilor"],
   bio: `Psiholog Clinician și Consilier în Dezvoltare Personală.
 Sunt pasionată de tot ce înseamnă evoluție umană și îmi dedic carierei mele sprijinirea celor care își doresc să se cunoască mai bine și să își atingă potențialul maxim.
