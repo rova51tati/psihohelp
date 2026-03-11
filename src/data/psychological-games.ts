@@ -159,7 +159,7 @@ export const games: PsychologicalGame[] = [
     instructions: [
       'Facilitatorul prezintă „comoara" – o cutie specială unde se păstrează obiectivele valoroase.',
       "Fiecare copil primește 2-3 bilete colorate.",
-      "Pe fiecare bilet scrie un obiectiv personal (ex: „Vreau să citesc o carte pe lună").",
+      'Pe fiecare bilet scrie un obiectiv personal (ex: „Vreau să citesc o carte pe lună").',
       "Pentru fiecare obiectiv, se notează pe verso 2-3 pași concreți.",
       "Biletele se pun în cutia comorii.",
       "Fiecare copil extrage un bilet (nu pe al său) și citește obiectivul cu voce tare.",
