@@ -157,7 +157,7 @@ export const games: PsychologicalGame[] = [
     duration: "25–35 minute",
     materials: ["Bilete colorate", "O cutie decorată (comoara)", "Pixuri și markere", "Stickere motivaționale"],
     instructions: [
-      "Facilitatorul prezintă „comoara" – o cutie specială unde se păstrează obiectivele valoroase.",
+      'Facilitatorul prezintă „comoara" – o cutie specială unde se păstrează obiectivele valoroase.',
       "Fiecare copil primește 2-3 bilete colorate.",
       "Pe fiecare bilet scrie un obiectiv personal (ex: „Vreau să citesc o carte pe lună").",
       "Pentru fiecare obiectiv, se notează pe verso 2-3 pași concreți.",
