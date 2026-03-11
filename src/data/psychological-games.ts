@@ -76,7 +76,7 @@ export const games: PsychologicalGame[] = [
       "Se stabilește cine vorbește primul (Persoana A) și cine ascultă (Persoana B).",
       "Persoana A vorbește timp de 3 minute despre o experiență personală semnificativă.",
       "Persoana B ascultă în tăcere, fără a întrerupe, doar oferind contact vizual și semnale non-verbale.",
-      "După cele 3 minute, Persoana B reformulează ce a auzit: „Am înțeles că..."",
+      'După cele 3 minute, Persoana B reformulează ce a auzit: „Am înțeles că..."',
       "Persoana A confirmă sau corectează.",
       "Se inversează rolurile.",
       "La final, grupul discută: Cum a fost să fii ascultat? Ce a fost dificil?",
