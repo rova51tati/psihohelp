@@ -115,7 +115,7 @@ export const games: PsychologicalGame[] = [
     duration: "30–40 minute",
     materials: ["Fișe cu scenarii sociale complexe", "Tabel de analiză (emoție, cauză, reacție, alternativă)", "Pixuri"],
     instructions: [
-      "Se formează echipe de „detectivi emoționali" (grupuri de 4).",
+      'Se formează echipe de „detectivi emoționali" (grupuri de 4).',
       "Fiecare grup primește un scenariu social complex (ex: Un coleg este exclus din grupul de prieteni).",
       "Echipa trebuie să identifice: Ce emoții sunt implicate? Ale cui sunt? Care sunt cauzele?",
       "Se completează tabelul de analiză cu emoțiile descoperite.",
