@@ -24,6 +24,7 @@ const MiniIpipTestPage = lazy(() => import("./pages/MiniIpipTestPage"));
 const RelationalTestPage = lazy(() => import("./pages/RelationalTestPage"));
 const EmailPreview = lazy(() => import("./pages/EmailPreview"));
 const PostPage = lazy(() => import("./pages/PostPage"));
+const JocuriPsihologicePage = lazy(() => import("./pages/JocuriPsihologicePage"));
 
 const queryClient = new QueryClient();
 
