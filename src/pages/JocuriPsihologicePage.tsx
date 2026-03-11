@@ -255,7 +255,7 @@ export default function JocuriPsihologicePage() {
           return (
             <section
               key={theme.id}
-              ref={(el) => { sectionRefs.current[theme.id] = el; }}
+              ref={(el: HTMLDivElement | null) => { sectionRefs.current[theme.id] = el; }}
               className="scroll-mt-36"
             >
               {/* Section Header */}

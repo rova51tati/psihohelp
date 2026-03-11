@@ -58,6 +58,7 @@ const App = () => (
             <Route path="/teste/mini-ipip" element={<MiniIpipTestPage />} />
             <Route path="/teste/scala-relationala" element={<RelationalTestPage />} />
             <Route path="/admin/email-preview" element={<EmailPreview />} />
+            <Route path="/jocuri-psihologice" element={<JocuriPsihologicePage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
