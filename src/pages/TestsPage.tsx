@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ReportFlag from "@/components/ReportFlag";
 import { Button } from "@/components/ui/button";
 import { ClipboardList, Heart, Zap, Wine, Users, Brain, HeartHandshake } from "lucide-react";
 
@@ -112,7 +113,8 @@ const TestsPage = () => {
                     {test.icon}
                   </div>
                   <div className="flex-1">
-                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-display text-xl font-semibold text-foreground">
                         {test.title}
                       </h2>
@@ -121,6 +123,8 @@ const TestsPage = () => {
                           Instrument Necomercial
                         </span>
                       )}
+                      </div>
+                      <ReportFlag itemTitle={test.title} itemType="test" />
                     </div>
                     <p className="font-body text-sm text-muted-foreground leading-relaxed mb-1">
                       {test.subtitle}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ReportFlag from "@/components/ReportFlag";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -82,6 +83,7 @@ const Gad7TestPage = () => {
             <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground border border-border">
               Instrument Necomercial
             </span>
+            <div className="ml-auto"><ReportFlag itemTitle="GAD-7" itemType="test" /></div>
           </div>
           <p className="font-body text-muted-foreground mb-6 text-sm leading-relaxed">
             Chestionar pentru Tulburarea de Anxietate Generalizată

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ReportFlag from "@/components/ReportFlag";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -79,9 +80,12 @@ const QidsTestPage = () => {
             Înapoi la teste
           </Link>
 
-          <h1 className="font-display text-2xl md:text-3xl font-semibold text-foreground mb-2">
-            QIDS-SR16
-          </h1>
+          <div className="flex items-center justify-between mb-2">
+            <h1 className="font-display text-2xl md:text-3xl font-semibold text-foreground">
+              QIDS-SR16
+            </h1>
+            <ReportFlag itemTitle="QIDS-SR16" itemType="test" />
+          </div>
           <p className="font-body text-muted-foreground mb-6 text-sm leading-relaxed">
             Inventar rapid de autoevaluare a simptomatologiei depresive
           </p>

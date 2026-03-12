@@ -11,6 +11,9 @@ const navItems = [{
   label: "Teste Psihologice",
   href: "/teste"
 }, {
+  label: "Jocuri Psihologice",
+  href: "/jocuri-psihologice"
+}, {
   label: "Contact",
   href: "/contact"
 }];

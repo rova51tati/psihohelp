@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ReportFlag from "@/components/ReportFlag";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -82,9 +83,12 @@ const RosenbergTestPage = () => {
             Înapoi la teste
           </Link>
 
-          <h1 className="font-display text-2xl md:text-3xl font-semibold text-foreground mb-2">
-            Scala Rosenberg
-          </h1>
+          <div className="flex items-center justify-between mb-2">
+            <h1 className="font-display text-2xl md:text-3xl font-semibold text-foreground">
+              Scala Rosenberg
+            </h1>
+            <ReportFlag itemTitle="Scala Rosenberg" itemType="test" />
+          </div>
           <p className="font-body text-muted-foreground mb-6 text-sm leading-relaxed">
             Scala de autoevaluare a stimei de sine
           </p>
