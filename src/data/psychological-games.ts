@@ -57,11 +57,11 @@ export const games: PsychologicalGame[] = [
     purpose: "Dezvoltarea empatiei și înțelegerea modului în care perspectiva influențează comunicarea",
     participants: "4–16 participanți (grupuri de 4)",
     duration: "30–40 minute",
-    materials: ["Fișe cu scenarii scurte", "Pixuri și hârtie", "Cartonașe cu roluri: observator, cel direct implicat, cel care relatează"],
+    materials: ["Fișe cu scenarii scurte", "Pixuri și hârtie", "Cartonașe cu roluri: martorul, protagonistul, reporterul"],
     instructions: [
       "Se formează grupuri de câte 4 persoane.",
       "Un participant spune o scurtă întâmplare reală din viața lui.",
-      "Ceilalți trei primesc fiecare un rol: observator neutru, cel direct implicat, cel care relatează obiectiv.",
+      "Ceilalți trei primesc fiecare un rol: martorul (cel care a văzut tot), protagonistul (cel care a trăit situația), reporterul (cel care povestește obiectiv).",
       "Fiecare repovestește întâmplarea din perspectiva rolului primit.",
       "Grupul ascultă toate cele trei versiuni.",
       "Se discută diferențele: Ce s-a schimbat? Ce detalii au fost omise sau amplificate?",
