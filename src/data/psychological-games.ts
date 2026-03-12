@@ -36,7 +36,7 @@ export const games: PsychologicalGame[] = [
     ],
     instructions: [
       "Participanții se așază în cerc.",
-      "Facilitatorul scrie un mesaj pe un bilet, care conține 3 informații cheie (ex: „Mihai te roagă să-i aduci caietul albastru de matematică de pe banca a treia").",
+      "Facilitatorul scrie un mesaj pe un bilet, care conține 3 informații cheie (ex: 'Mihai te roagă să-i aduci caietul albastru de matematică de pe banca a treia').",
       "Primul participant citește mesajul în gând, apoi îl transmite prin șoaptă celui de lângă el, o singură dată.",
       "Fiecare participant transmite mai departe ce a înțeles, fără să ceară repetare.",
       "Ultimul participant spune cu voce tare ce a auzit.",
