@@ -102,9 +102,12 @@ function GameCard({ game }: {game: PsychologicalGame;}) {
       <div className="p-5 md:p-6">
         <div className="flex items-start justify-between gap-3 mb-3">
           <h3 className="text-xl md:text-2xl font-semibold text-foreground font-serif">{game.title}</h3>
-          <Button variant="ghost" size="icon" onClick={handlePrint} className="shrink-0 hover:bg-white/60" title="Tipărește acest joc">
-            <Printer className="h-4 w-4 text-muted-foreground" />
-          </Button>
+          <div className="flex items-center gap-1 shrink-0">
+            <ReportFlag itemTitle={game.title} itemType="joc" />
+            <Button variant="ghost" size="icon" onClick={handlePrint} className="hover:bg-white/60" title="Tipărește acest joc">
+              <Printer className="h-4 w-4 text-muted-foreground" />
+            </Button>
+          </div>
         </div>
 
         <div className="flex flex-wrap gap-2 mb-4">
