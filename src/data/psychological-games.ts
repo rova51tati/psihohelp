@@ -25,7 +25,7 @@ export const games: PsychologicalGame[] = [
     title: "Mesajul Pierdut",
     theme: "comunicare",
     ageGroup: "10–14 ani",
-    purpose: "Să descopere cum se pierde esența unui mesaj atunci când nu este transmis clar și să învețe să comunice asertiv — direct, respectuos și complet",
+    purpose: "Să învețe de ce mesajele se modifică atunci când nu vorbim clar și cum pot comunica asertiv — direct, respectuos și complet",
     participants: "8–20 participanți",
     duration: "25–35 minute",
     materials: [
