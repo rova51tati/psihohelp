@@ -17,7 +17,7 @@ const Footer = () => {
             <div>
               <a href="/" className="flex items-center gap-2 mb-2">
                 <span className="font-display text-2xl font-semibold text-background tracking-wide">EVA</span>
-                <span className="font-display text-lg text-primary">Psihologie</span>
+                <span className="font-display text-lg text-[hsl(270,70%,70%)]">Psihologie</span>
               </a>
               <p className="font-body text-background/60 leading-relaxed max-w-sm mb-4">
                 Un spațiu sigur pentru vindecare, creștere personală și descoperirea 
@@ -82,17 +82,17 @@ const Footer = () => {
 
         {/* Bottom */}
         <div className="pt-8 border-t border-background/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="font-body text-sm text-background/40">
+          <p className="font-body text-sm text-background/60">
             © {new Date().getFullYear()} EVA Psihologie. Toate drepturile rezervate.
           </p>
           <div className="flex gap-6">
-            <a href="/politica-confidentialitate" className="font-body text-sm text-background/40 hover:text-primary transition-colors">
+            <a href="/politica-confidentialitate" className="font-body text-sm text-background/60 hover:text-primary transition-colors">
               Politica de confidențialitate
             </a>
-            <a href="/termeni-si-conditii" className="font-body text-sm text-background/40 hover:text-primary transition-colors">
+            <a href="/termeni-si-conditii" className="font-body text-sm text-background/60 hover:text-primary transition-colors">
               Termeni și Condiții
             </a>
-            <a href="/politica-confidentialitate#gdpr" className="font-body text-sm text-background/40 hover:text-primary transition-colors">
+            <a href="/politica-confidentialitate#gdpr" className="font-body text-sm text-background/60 hover:text-primary transition-colors">
               GDPR
             </a>
           </div>
