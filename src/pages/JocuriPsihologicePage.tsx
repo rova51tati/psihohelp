@@ -208,9 +208,9 @@ export default function JocuriPsihologicePage() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-serif text-foreground mb-5 leading-tight">
             Jocuri Psihologice pentru<br className="hidden sm:block" /> Dezvoltare Personală
           </h1>
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-8">
-            9 activități interactive pentru dezvoltarea comunicării,
-inteligenței emoționale și motivației.
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-8 whitespace-pre-line">
+            9 activități interactive pentru dezvoltarea{"\n"}
+            comunicării, inteligenței emoționale și motivației.
           </p>
           <Button onClick={scrollToGames} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 gap-2 text-base shadow-lg shadow-primary/20">
             Explorează jocurile
