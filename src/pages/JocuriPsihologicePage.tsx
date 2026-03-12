@@ -3,8 +3,8 @@ import { games, themes, type PsychologicalGame } from "@/data/psychological-game
 import {
   MessageCircle, Heart, Target, ChevronDown, ChevronUp, Printer,
   Users, Clock, Package, Brain, Sparkles, BookOpen, ArrowDown,
-  Handshake, Eye, Flame, SmilePlus
-} from "lucide-react";
+  Handshake, Eye, Flame, SmilePlus } from
+"lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -12,7 +12,7 @@ import Footer from "@/components/Footer";
 const themeIcons = {
   comunicare: MessageCircle,
   emotii: Heart,
-  motivatie: Target,
+  motivatie: Target
 };
 
 const themeStyles = {
@@ -24,7 +24,7 @@ const themeStyles = {
     gradient: "from-[hsl(210_60%_97%)] to-[hsl(200_50%_96%)]",
     headerGradient: "from-[hsl(210_60%_50%)] to-[hsl(200_55%_55%)]",
     ring: "ring-[hsl(210_60%_80%)]",
-    dotBg: "bg-[hsl(210_60%_50%)]",
+    dotBg: "bg-[hsl(210_60%_50%)]"
   },
   emotii: {
     border: "border-[hsl(145_45%_80%)]",
@@ -34,7 +34,7 @@ const themeStyles = {
     gradient: "from-[hsl(145_45%_96%)] to-[hsl(150_40%_95%)]",
     headerGradient: "from-[hsl(145_50%_42%)] to-[hsl(150_45%_50%)]",
     ring: "ring-[hsl(145_45%_75%)]",
-    dotBg: "bg-[hsl(145_50%_42%)]",
+    dotBg: "bg-[hsl(145_50%_42%)]"
   },
   motivatie: {
     border: "border-[hsl(30_70%_82%)]",
@@ -44,24 +44,24 @@ const themeStyles = {
     gradient: "from-[hsl(30_70%_97%)] to-[hsl(25_60%_95%)]",
     headerGradient: "from-[hsl(30_65%_55%)] to-[hsl(25_60%_60%)]",
     ring: "ring-[hsl(30_70%_78%)]",
-    dotBg: "bg-[hsl(30_65%_55%)]",
-  },
+    dotBg: "bg-[hsl(30_65%_55%)]"
+  }
 };
 
 const ageBadgeColors: Record<string, string> = {
   "10–14 ani": "bg-[hsl(160_45%_90%)] text-[hsl(160_50%_28%)]",
   "14–18 ani": "bg-[hsl(270_40%_92%)] text-[hsl(270_45%_35%)]",
-  "18+": "bg-[hsl(220_15%_90%)] text-[hsl(220_15%_35%)]",
+  "18+": "bg-[hsl(220_15%_90%)] text-[hsl(220_15%_35%)]"
 };
 
 const ageFilters = [
-  { value: "all", label: "Toate vârstele" },
-  { value: "10–14 ani", label: "10–14 ani" },
-  { value: "14–18 ani", label: "14–18 ani" },
-  { value: "18+", label: "18+" },
-];
+{ value: "all", label: "Toate vârstele" },
+{ value: "10–14 ani", label: "10–14 ani" },
+{ value: "14–18 ani", label: "14–18 ani" },
+{ value: "18+", label: "18+" }];
 
-function GameCard({ game }: { game: PsychologicalGame }) {
+
+function GameCard({ game }: {game: PsychologicalGame;}) {
   const [expanded, setExpanded] = useState(false);
   const colors = themeStyles[game.theme];
 
@@ -87,8 +87,8 @@ function GameCard({ game }: { game: PsychologicalGame }) {
       </div>
       <h2>Scop psihologic</h2><p>${game.purpose}</p>
       <h2>Descriere</h2><p>${game.description}</p>
-      <h2>Materiale necesare</h2><ul>${game.materials.map(m => `<li>${m}</li>`).join("")}</ul>
-      <h2>Instrucțiuni pas cu pas</h2><ol>${game.instructions.map(i => `<li>${i}</li>`).join("")}</ol>
+      <h2>Materiale necesare</h2><ul>${game.materials.map((m) => `<li>${m}</li>`).join("")}</ul>
+      <h2>Instrucțiuni pas cu pas</h2><ol>${game.instructions.map((i) => `<li>${i}</li>`).join("")}</ol>
       <h2>Competență dezvoltată</h2><p>${game.competence}</p>
       </body></html>
     `);
@@ -133,8 +133,8 @@ function GameCard({ game }: { game: PsychologicalGame }) {
         <Button
           variant="ghost"
           onClick={() => setExpanded(!expanded)}
-          className={`w-full justify-between text-sm font-medium ${colors.text} hover:bg-white/50 mb-1`}
-        >
+          className={`w-full justify-between text-sm font-medium ${colors.text} hover:bg-white/50 mb-1`}>
+          
           <span className="flex items-center gap-2">
             <BookOpen className="h-4 w-4" />
             {expanded ? "Ascunde instrucțiunile" : "Vezi instrucțiunile"}
@@ -143,19 +143,19 @@ function GameCard({ game }: { game: PsychologicalGame }) {
         </Button>
       </div>
 
-      {expanded && (
-        <div className="px-5 md:px-6 pb-5 md:pb-6 animate-fade-up">
+      {expanded &&
+      <div className="px-5 md:px-6 pb-5 md:pb-6 animate-fade-up">
           <div className="mb-4">
             <h4 className="text-sm font-semibold text-foreground/80 mb-2 flex items-center gap-2">
               <Package className="h-4 w-4" /> Materiale necesare
             </h4>
             <ul className="space-y-1">
-              {game.materials.map((m, i) => (
-                <li key={i} className="text-sm text-foreground/70 flex items-start gap-2">
+              {game.materials.map((m, i) =>
+            <li key={i} className="text-sm text-foreground/70 flex items-start gap-2">
                   <span className={`mt-1.5 h-1.5 w-1.5 rounded-full shrink-0 ${colors.dotBg}`} />
                   {m}
                 </li>
-              ))}
+            )}
             </ul>
           </div>
           <div>
@@ -163,18 +163,18 @@ function GameCard({ game }: { game: PsychologicalGame }) {
               <BookOpen className="h-4 w-4" /> Instrucțiuni pas cu pas
             </h4>
             <ol className="space-y-2">
-              {game.instructions.map((step, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-foreground/70">
+              {game.instructions.map((step, i) =>
+            <li key={i} className="flex items-start gap-3 text-sm text-foreground/70">
                   <span className={`flex items-center justify-center h-6 w-6 rounded-full text-xs font-bold shrink-0 ${colors.badge}`}>{i + 1}</span>
                   <span className="pt-0.5">{step}</span>
                 </li>
-              ))}
+            )}
             </ol>
           </div>
         </div>
-      )}
-    </div>
-  );
+      }
+    </div>);
+
 }
 
 export default function JocuriPsihologicePage() {
@@ -190,7 +190,7 @@ export default function JocuriPsihologicePage() {
     gamesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const filteredGames = ageFilter === "all" ? games : games.filter(g => g.ageGroup === ageFilter);
+  const filteredGames = ageFilter === "all" ? games : games.filter((g) => g.ageGroup === ageFilter);
 
   return (
     <div className="min-h-screen bg-background">
@@ -209,7 +209,8 @@ export default function JocuriPsihologicePage() {
             Jocuri Psihologice pentru<br className="hidden sm:block" /> Dezvoltare Personală
           </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-8">
-            9 activități interactive pentru dezvoltarea comunicării, inteligenței emoționale și motivației.
+            9 activități interactive pentru dezvoltarea comunicării,
+inteligenței emoționale și motivației.
           </p>
           <Button onClick={scrollToGames} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 gap-2 text-base shadow-lg shadow-primary/20">
             Explorează jocurile
@@ -230,20 +231,19 @@ export default function JocuriPsihologicePage() {
             și construirea motivației intrinseci.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              { icon: MessageCircle, title: "Comunicare", desc: "Dezvoltă ascultarea activă, claritatea în exprimare și dialogul constructiv." },
-              { icon: Eye, title: "Conștientizare emoțională", desc: "Stimulează recunoașterea, vocabularul și reglarea emoțională." },
-              { icon: Flame, title: "Motivație personală", desc: "Întărește stabilirea obiectivelor, planificarea și auto-eficacitatea." },
-              { icon: Handshake, title: "Empatie și cooperare", desc: "Facilitează înțelegerea perspectivelor celorlalți și colaborarea." },
-            ].map(({ icon: I, title, desc }) => (
-              <div key={title} className="bg-background rounded-xl p-5 border border-border/60 hover:shadow-md transition-shadow">
+            {[{ icon: MessageCircle, title: "Comunicare", desc: "Dezvoltă ascultarea activă, claritatea în exprimare și dialogul constructiv." },
+            { icon: Eye, title: "Conștientizare emoțională", desc: "Stimulează recunoașterea, vocabularul și reglarea emoțională." },
+            { icon: Flame, title: "Motivație personală", desc: "Întărește stabilirea obiectivelor, planificarea și auto-eficacitatea." },
+            { icon: Handshake, title: "Empatie și cooperare", desc: "Facilitează înțelegerea perspectivelor celorlalți și colaborarea." }].
+            map(({ icon: I, title, desc }) =>
+            <div key={title} className="bg-background rounded-xl p-5 border border-border/60 hover:shadow-md transition-shadow">
                 <div className="h-10 w-10 rounded-xl bg-accent flex items-center justify-center mb-3">
                   <I className="h-5 w-5 text-accent-foreground" />
                 </div>
                 <h3 className="font-semibold text-foreground text-sm mb-1.5">{title}</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">{desc}</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -259,28 +259,28 @@ export default function JocuriPsihologicePage() {
                 <button
                   key={t.id}
                   onClick={() => scrollTo(t.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${colors.badge} hover:ring-2 ${colors.ring} cursor-pointer`}
-                >
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${colors.badge} hover:ring-2 ${colors.ring} cursor-pointer`}>
+                  
                   <Icon className="h-4 w-4" />
                   <span className="hidden sm:inline">{t.label}</span>
-                </button>
-              );
+                </button>);
+
             })}
           </div>
           <div className="flex gap-1.5">
-            {ageFilters.map((f) => (
-              <button
-                key={f.value}
-                onClick={() => setAgeFilter(f.value)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                  ageFilter === f.value
-                    ? "bg-foreground text-background shadow-sm"
-                    : "bg-muted/50 text-muted-foreground hover:bg-muted"
-                }`}
-              >
+            {ageFilters.map((f) =>
+            <button
+              key={f.value}
+              onClick={() => setAgeFilter(f.value)}
+              className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+              ageFilter === f.value ?
+              "bg-foreground text-background shadow-sm" :
+              "bg-muted/50 text-muted-foreground hover:bg-muted"}`
+              }>
+              
                 {f.label}
               </button>
-            ))}
+            )}
           </div>
         </div>
       </nav>
@@ -297,9 +297,9 @@ export default function JocuriPsihologicePage() {
           return (
             <section
               key={theme.id}
-              ref={(el: HTMLDivElement | null) => { sectionRefs.current[theme.id] = el; }}
-              className="scroll-mt-36"
-            >
+              ref={(el: HTMLDivElement | null) => {sectionRefs.current[theme.id] = el;}}
+              className="scroll-mt-36">
+              
               <div className="flex items-center gap-3 mb-8">
                 <div className={`p-3 rounded-2xl bg-gradient-to-br ${colors.headerGradient} text-white`}>
                   <Icon className="h-6 w-6" />
@@ -310,23 +310,23 @@ export default function JocuriPsihologicePage() {
                 </div>
               </div>
               <div className="grid gap-6 md:gap-8">
-                {themeGames.map((game) => (
-                  <GameCard key={game.id} game={game} />
-                ))}
+                {themeGames.map((game) =>
+                <GameCard key={game.id} game={game} />
+                )}
               </div>
-            </section>
-          );
+            </section>);
+
         })}
 
-        {filteredGames.length === 0 && (
-          <div className="text-center py-16">
+        {filteredGames.length === 0 &&
+        <div className="text-center py-16">
             <SmilePlus className="h-12 w-12 text-muted-foreground/30 mx-auto mb-4" />
             <p className="text-muted-foreground">Nu există jocuri pentru acest filtru.</p>
           </div>
-        )}
+        }
       </main>
 
       <Footer />
-    </div>
-  );
+    </div>);
+
 }
