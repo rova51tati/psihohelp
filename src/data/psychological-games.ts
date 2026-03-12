@@ -151,15 +151,15 @@ export const games: PsychologicalGame[] = [
     materials: ["Coli mari de hârtie (A3 sau flipchart)", "Markere colorate, creioane, carioci", "Stickere sau post-it-uri colorate", "Muzică ambientală liniștitoare (opțional)"],
     instructions: [
       "Fiecare participant primește o coală mare de hârtie.",
-      "Se desenează o linie a timpului (de la naștere până în prezent).",
-      "Pe linia timpului, participanții marchează 5-7 momente importante din viața lor.",
-      "Lângă fiecare moment, se notează emoția dominantă și se colorează cu o culoare care o reprezintă.",
+      "Fiecare participant desenează o hartă a momentelor importante din viața sa.",
+      "Pe hartă, participanții marchează 5-7 momente importante din viața lor.",
+      "Lângă fiecare moment, se notează emoția principală și se colorează cu o culoare care o reprezintă.",
       "Se adaugă un scurt text explicativ pentru fiecare moment.",
       "Cei care doresc pot prezenta harta lor grupului.",
       "Se discută: Ce pattern-uri observi? Cum te-au format aceste experiențe?",
     ],
     competence: "Autocunoaștere, procesare emoțională, reziliență",
-    description: "Participanții desenează o hartă a momentelor importante din viața lor și marchează emoțiile dominante asociate fiecărui moment.",
+    description: "Participanții desenează o hartă a momentelor importante din viața lor și marchează emoțiile principale asociate fiecărui moment.",
   },
   // MOTIVAȚIE
   {
