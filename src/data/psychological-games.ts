@@ -47,7 +47,7 @@ export const games: PsychologicalGame[] = [
       "Discuție finală: Ce ne ajută să transmitem un mesaj complet? Cum putem spune lucrurile clar, fără să pierdem ce e important? Ce înseamnă să comunici asertiv?",
     ],
     competence: "Comunicare asertivă, ascultare atentă, claritate în exprimare, verificarea înțelegerii",
-    description: "Copiii transmit un mesaj din om în om și descoperă cum se pierde esența lui pe drum. Apoi repetă jocul cu o regulă nouă — pot pune o întrebare de clarificare — și văd diferența. Învață ce înseamnă să comunici clar, complet și asertiv.",
+    description: "Descoperă cum un mesaj se schimbă pe drum când îl transmitem din om în om. Apoi repetă cu o regulă nouă — pot pune o întrebare de clarificare — și văd diferența. Învață ce înseamnă să comunice clar, complet și asertiv.",
   },
   {
     id: 2,
