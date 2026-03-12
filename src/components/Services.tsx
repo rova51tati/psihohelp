@@ -39,7 +39,7 @@ const Services = () => {
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4">
+          <p className="font-body text-sm uppercase tracking-[0.3em] text-accent-foreground mb-4">
             Servicii
           </p>
           <h2 className="font-display text-4xl md:text-5xl font-medium text-foreground mb-6">Cum te putem ajuta</h2>
