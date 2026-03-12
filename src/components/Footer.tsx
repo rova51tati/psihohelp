@@ -47,6 +47,7 @@ const Footer = () => {
               {[
                 { label: "Servicii", href: "/servicii" },
                 { label: "Teste Psihologice", href: "/teste" },
+                { label: "Jocuri Psihologice", href: "/jocuri-psihologice" },
                 { label: "Despre Noi", href: "/despre" },
                 { label: "Contact", href: "/contact" }
               ].map(item => <li key={item.label}>
