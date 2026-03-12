@@ -89,7 +89,7 @@ const Footer = () => {
             <a href="/politica-confidentialitate" className="font-body text-sm text-background/60 hover:text-primary transition-colors">
               Politica de confidențialitate
             </a>
-            <a href="/termeni-si-conditii" className="font-body text-sm text-background/40 hover:text-primary transition-colors">
+            <a href="/termeni-si-conditii" className="font-body text-sm text-background/60 hover:text-primary transition-colors">
               Termeni și Condiții
             </a>
             <a href="/politica-confidentialitate#gdpr" className="font-body text-sm text-background/40 hover:text-primary transition-colors">
