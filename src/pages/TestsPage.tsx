@@ -128,6 +128,7 @@ const TestsPage = () => {
                     </div>
                     <p className="font-body text-sm text-muted-foreground leading-relaxed mb-1">
                       {test.subtitle}
+                    </p>
                     <p className="font-body text-sm text-muted-foreground/70 leading-relaxed mb-1">
                       {test.description}
                     </p>
