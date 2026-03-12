@@ -17,7 +17,7 @@ const Footer = () => {
             <div>
               <a href="/" className="flex items-center gap-2 mb-2">
                 <span className="font-display text-2xl font-semibold text-background tracking-wide">EVA</span>
-                <span className="font-display text-lg text-primary">Psihologie</span>
+                <span className="font-display text-lg text-[hsl(270,70%,70%)]">Psihologie</span>
               </a>
               <p className="font-body text-background/60 leading-relaxed max-w-sm mb-4">
                 Un spațiu sigur pentru vindecare, creștere personală și descoperirea 
