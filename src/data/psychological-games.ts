@@ -68,7 +68,7 @@ export const games: PsychologicalGame[] = [
       "Reflecție: Cum influențează perspectiva noastră modul în care comunicăm?",
     ],
     competence: "Empatie, gândire critică, comunicare perspectivistă",
-    description: "Un participant spune o scurtă întâmplare. Alți trei participanți o povestesc din perspective diferite (observator, persoană implicată, jurnalist). Grupul discută cum perspectiva influențează comunicarea.",
+    description: "Un participant spune o scurtă întâmplare reală. Alți trei participanți o povestesc din perspective diferite (martorul, protagonistul, reporterul). Grupul discută cum perspectiva influențează comunicarea.",
   },
   {
     id: 3,
