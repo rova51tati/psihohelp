@@ -86,7 +86,7 @@ const Footer = () => {
             © {new Date().getFullYear()} EVA Psihologie. Toate drepturile rezervate.
           </p>
           <div className="flex gap-6">
-            <a href="/politica-confidentialitate" className="font-body text-sm text-background/40 hover:text-primary transition-colors">
+            <a href="/politica-confidentialitate" className="font-body text-sm text-background/60 hover:text-primary transition-colors">
               Politica de confidențialitate
             </a>
             <a href="/termeni-si-conditii" className="font-body text-sm text-background/40 hover:text-primary transition-colors">
