@@ -1,0 +1,54 @@
+{
+  "exported_at": "2026-03-12",
+  "tables": {
+    "service_prices": [
+      { "slug": "grupuri-suport-adulti", "title": "Grupuri Suport Adulți", "price": 100, "duration": 50 },
+      { "slug": "ateliere-dezvoltare-personala", "title": "Ateliere de dezvoltare personală", "price": 70, "duration": 50 },
+      { "slug": "consiliere-1-la-1", "title": "Consiliere 1 la 1", "price": 120, "duration": 50 },
+      { "slug": "consiliere-dependente", "title": "Consiliere în dependențe", "price": 120, "duration": 50 },
+      { "slug": "psihologie-clinica", "title": "Psihologie clinică", "price": 120, "duration": 50 }
+    ],
+    "service_posts": [
+      {
+        "id": "b9b08d0e-28bf-4391-93d8-c775026edf85",
+        "title": "Importanța evaluării psihologice periodice",
+        "service_slug": "psihologie-clinica",
+        "post_type": "article",
+        "published": true,
+        "content": "Evaluarea psihologică periodică este un instrument esențial pentru menținerea sănătății mentale. La fel cum mergem la control medical anual, o evaluare psihologică ne poate ajuta să identificăm din timp eventualele dificultăți emoționale sau cognitive.\n\nStudiile recente arată că persoanele care beneficiază de evaluări psihologice regulate au o probabilitate cu 40% mai mare de a identifica și gestiona eficient stresul, anxietatea și alte provocări emoționale.\n\nLa cabinetul nostru, folosim instrumente validate științific care oferă o imagine clară asupra stării tale psihologice actuale. Fiecare evaluare este urmată de o discuție detaliată și de recomandări personalizate.",
+        "created_at": "2026-03-10T16:48:59.584718+00:00"
+      }
+    ],
+    "email_templates": [
+      {
+        "id": "test-results",
+        "subject": "Rezultat {{testName}}",
+        "heading": "Rezultat {{testName}}",
+        "body_html": "",
+        "cta_text": "Rezervă o ședință",
+        "cta_url": "https://evapsihologie.vip/rezervare",
+        "disclaimer": "Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic și nu pot substitui o evaluare clinică sau o consultație realizată de un specialist în sănătate mintală (psiholog, psihoterapeut sau psihiatru).\nPentru o evaluare adecvată vă rugăm să ne contactați sau să faceti o rezervare."
+      }
+    ],
+    "user_roles": [
+      {
+        "id": "0f557c4a-283f-4971-ae7b-8e18e937534b",
+        "user_id": "9456e349-9087-49a2-9096-3728ca410bf9",
+        "role": "admin"
+      }
+    ],
+    "edge_functions": [
+      "create-booking",
+      "get-booked-slots",
+      "get-google-reviews",
+      "send-contact-message",
+      "send-report",
+      "send-test-results",
+      "update-service-price"
+    ],
+    "secrets_needed": [
+      "google_maps",
+      "resend"
+    ]
+  }
+}
