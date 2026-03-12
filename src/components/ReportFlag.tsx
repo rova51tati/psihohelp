@@ -28,10 +28,9 @@ interface ReportFlagProps {
 }
 
 const reportCategories = [
-  { value: "exprimare", label: "Exprimare necorespunzătoare" },
-  { value: "eroare", label: "Eroare de conținut" },
-  { value: "recomandare", label: "Recomandare / sugestie" },
-  { value: "altele", label: "Altele" },
+  { value: "eroare", label: "Informație incorectă" },
+  { value: "exprimare", label: "Formulare neclară" },
+  { value: "sugestie", label: "Sugestie de îmbunătățire" },
 ];
 
 export default function ReportFlag({ itemTitle, itemType }: ReportFlagProps) {

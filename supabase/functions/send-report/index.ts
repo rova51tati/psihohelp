@@ -27,10 +27,9 @@ function escapeHtml(text: string): string {
 }
 
 const categoryLabels: Record<string, string> = {
-  exprimare: "Exprimare necorespunzătoare",
-  eroare: "Eroare de conținut",
-  recomandare: "Recomandare / sugestie",
-  altele: "Altele",
+  eroare: "Informație incorectă",
+  exprimare: "Formulare neclară",
+  sugestie: "Sugestie de îmbunătățire",
 };
 
 Deno.serve(async (req) => {
