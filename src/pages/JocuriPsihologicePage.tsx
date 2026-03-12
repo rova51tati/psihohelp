@@ -6,6 +6,7 @@ import {
   Handshake, Eye, Flame, SmilePlus } from
 "lucide-react";
 import { Button } from "@/components/ui/button";
+import ReportFlag from "@/components/ReportFlag";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
