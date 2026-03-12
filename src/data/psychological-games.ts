@@ -101,27 +101,33 @@ export const games: PsychologicalGame[] = [
     purpose: "Dezvoltarea vocabularului emoțional și a conștientizării intensității emoțiilor",
     participants: "5–25 participanți",
     duration: "20–30 minute",
-    materials: ["Fișe cu situații pregătite", "Termometru desenat pe tablă sau poster (scara 1–10)", "Stickere sau markere colorate"],
+    materials: ["Fișe cu situații pregătite", "Termometru desenat pe tablă sau poster (scara 1–5)", "Stickere sau markere colorate"],
     instructions: [
-      "Se prezintă termometrul emoțiilor pe tablă (1 = emoție foarte slabă, 10 = emoție foarte puternică).",
+      "Se prezintă termometrul emoțiilor pe tablă (1 = emoție foarte slabă, 5 = emoție foarte puternică).",
       'Facilitatorul citește o situație (ex: „Prietenul tău te ignoră la școală").',
-      "Fiecare copil indică nivelul emoțional pe scara de la 1 la 10.",
+      "Fiecare copil indică nivelul emoțional pe scara de la 1 la 5.",
       "Se discută: Ce emoție simți? De ce ai ales acest nivel?",
       "Se repetă cu alte 4-5 situații.",
       "La final se discută: Este normal ca oameni diferiți să simtă la nivele diferite?",
     ],
     competence: "Conștientizare emoțională, vocabular emoțional, autoreglare",
-    description: "Copiii primesc situații și trebuie să indice nivelul emoțional pe o scară de la 1 la 10 și să explice ce simt.",
+    description:
+      "Copiii primesc situații și trebuie să indice nivelul emoțional pe o scară de la 1 la 5 și să explice ce simt.",
   },
   {
     id: 5,
     title: "Detectivul Emoțiilor",
     theme: "emotii",
     ageGroup: "14–18 ani",
-    purpose: "Identificarea și analiza emoțiilor complexe în context social",
+    purpose:
+      "Identificarea și analiza emoțiilor complexe în context social, înțelegerea cum emoțiile ascunse influențează comportamentele și cum să recunoști semnalele non-verbale ale emoțiilor",
     participants: "4–20 participanți (grupuri de 4)",
     duration: "30–40 minute",
-    materials: ["Fișe cu scenarii sociale complexe", "Tabel de analiză (emoție, cauză, reacție, alternativă)", "Pixuri"],
+    materials: [
+      "Fișe cu scenarii sociale complexe",
+      "Tabel de analiză (emoție, cauză, reacție, alternativă)",
+      "Pixuri",
+    ],
     instructions: [
       'Se formează echipe de „detectivi emoționali" (grupuri de 4).',
       "Fiecare grup primește un scenariu social complex (ex: Un coleg este exclus din grupul de prieteni).",
@@ -131,7 +137,8 @@ export const games: PsychologicalGame[] = [
       "Se discută în grup mare: Cum putem recunoaște emoțiile celorlalți?",
     ],
     competence: "Inteligență emoțională, empatie, gândire analitică",
-    description: "Participanții primesc scenarii sociale și trebuie să identifice emoțiile implicate și cauzele lor.",
+    description:
+      "Participanții primesc scenarii sociale și trebuie să identifice emoțiile implicate, cauzele lor, semnalele non-verbale asociate și să propună modalități constructive de gestionare. Învață să citească emoțiile ascunse din spatele comportamentelor.",
   },
   {
     id: 6,
@@ -208,8 +215,8 @@ export const games: PsychologicalGame[] = [
     duration: "35–50 minute",
     materials: ["Fișe cu întrebări ghid", "Pixuri", "Spațiu liniștit pentru lucru în perechi", "Cronometru"],
     instructions: [
-      'Se explică conceptul: „Imaginează-te peste 5-10 ani, într-o versiune care și-a atins obiectivele".',
-      "Participanții se împart în perechi.",
+      'Se explică conceptul: „Imaginează-te peste 5-10 ani, într-o versiune care și-a atins obiectivele".'
+,      "Participanții se împart în perechi.",
       'Unul joacă rolul „sinelui din viitor", celălalt este „jurnalistul" care pune întrebări.',
       "Jurnalistul folosește întrebările ghid: Cum arată viața ta? Ce ai realizat? Ce sfat i-ai da sinelui din prezent?",
       "Interviul durează 7-10 minute.",
