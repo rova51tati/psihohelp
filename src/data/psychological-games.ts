@@ -25,7 +25,7 @@ export const games: PsychologicalGame[] = [
     title: "Mesajul Pierdut",
     theme: "comunicare",
     ageGroup: "10–14 ani",
-    purpose: "Să descopere cum se pierde esența unui mesaj atunci când nu este transmis clar și să învețe să comunice asertiv — direct, respectuos și complet",
+    purpose: "Să învețe de ce mesajele se modifică atunci când nu vorbim clar și cum pot comunica asertiv — direct, respectuos și complet",
     participants: "8–20 participanți",
     duration: "25–35 minute",
     materials: [
@@ -47,7 +47,7 @@ export const games: PsychologicalGame[] = [
       "Discuție finală: Ce ne ajută să transmitem un mesaj complet? Cum putem spune lucrurile clar, fără să pierdem ce e important? Ce înseamnă să comunici asertiv?",
     ],
     competence: "Comunicare asertivă, ascultare atentă, claritate în exprimare, verificarea înțelegerii",
-    description: "Copiii transmit un mesaj din om în om și descoperă cum se pierde esența lui pe drum. Apoi repetă jocul cu o regulă nouă — pot pune o întrebare de clarificare — și văd diferența. Învață ce înseamnă să comunici clar, complet și asertiv.",
+    description: "Descoperă cum un mesaj se schimbă pe drum când îl transmitem din om în om. Apoi repetă cu o regulă nouă — pot pune o întrebare de clarificare — și văd diferența. Învață ce înseamnă să comunice clar, complet și asertiv.",
   },
   {
     id: 2,
@@ -57,11 +57,11 @@ export const games: PsychologicalGame[] = [
     purpose: "Dezvoltarea empatiei și înțelegerea modului în care perspectiva influențează comunicarea",
     participants: "4–16 participanți (grupuri de 4)",
     duration: "30–40 minute",
-    materials: ["Fișe cu scenarii scurte", "Pixuri și hârtie", "Cartonașe cu roluri: observator, persoană implicată, jurnalist"],
+    materials: ["Fișe cu scenarii scurte", "Pixuri și hârtie", "Cartonașe cu roluri: observator, cel direct implicat, cel care relatează"],
     instructions: [
       "Se formează grupuri de câte 4 persoane.",
-      "Un participant spune o scurtă întâmplare (reală sau inventată).",
-      "Ceilalți trei primesc fiecare un rol: observator neutru, persoană implicată emoțional, jurnalist obiectiv.",
+      "Un participant spune o scurtă întâmplare reală din viața lui.",
+      "Ceilalți trei primesc fiecare un rol: observator neutru, cel direct implicat, cel care relatează obiectiv.",
       "Fiecare repovestește întâmplarea din perspectiva rolului primit.",
       "Grupul ascultă toate cele trei versiuni.",
       "Se discută diferențele: Ce s-a schimbat? Ce detalii au fost omise sau amplificate?",
