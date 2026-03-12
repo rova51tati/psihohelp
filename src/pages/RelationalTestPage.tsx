@@ -86,6 +86,7 @@ const RelationalTestPage = () => {
             <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground border border-border">
               Instrument Necomercial
             </span>
+            <div className="ml-auto"><ReportFlag itemTitle="Scala Relațională" itemType="test" /></div>
           </div>
           <p className="font-body text-muted-foreground mb-6 text-sm leading-relaxed">
             Satisfacția în relație & Limbajele Iubirii

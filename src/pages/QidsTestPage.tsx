@@ -80,9 +80,12 @@ const QidsTestPage = () => {
             Înapoi la teste
           </Link>
 
-          <h1 className="font-display text-2xl md:text-3xl font-semibold text-foreground mb-2">
-            QIDS-SR16
-          </h1>
+          <div className="flex items-center justify-between mb-2">
+            <h1 className="font-display text-2xl md:text-3xl font-semibold text-foreground">
+              QIDS-SR16
+            </h1>
+            <ReportFlag itemTitle="QIDS-SR16" itemType="test" />
+          </div>
           <p className="font-body text-muted-foreground mb-6 text-sm leading-relaxed">
             Inventar rapid de autoevaluare a simptomatologiei depresive
           </p>
