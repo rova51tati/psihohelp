@@ -1,48 +1,14 @@
 import { useSearchParams, Link, useNavigate } from "react-router-dom";
-import { useEffect, useMemo, useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { useEffect, useMemo } from "react";
 import { format, parse } from "date-fns";
 import { ro } from "date-fns/locale";
 import { ArrowLeft, CalendarIcon, Clock, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getSlotEnd, psychologists } from "@/data/services";
-import { useServicePrices } from "@/hooks/use-service-prices";
-import { toast } from "@/hooks/use-toast";
-
-const confirmationSchema = z.object({
-  lastName: z.string().trim().min(1, "Numele este obligatoriu").max(100),
-  firstName: z.string().trim().min(1, "Prenumele este obligatoriu").max(100),
-  phone: z
-    .string()
-    .trim()
-    .min(1, "Numărul de telefon este obligatoriu")
-    .regex(/^(\+?4)?0[0-9]{9}$/, "Introduceți un număr de telefon valid"),
-  email: z.string().trim().email("Introduceți o adresă de email validă").max(255),
-  gdprConsent: z.literal(true, {
-    errorMap: () => ({ message: "Trebuie să acceptați politica de confidențialitate" }),
-  }),
-  termsConsent: z.literal(true, {
-    errorMap: () => ({ message: "Trebuie să acceptați termenii și condițiile" }),
-  }),
-});
-
-type ConfirmationForm = z.infer<typeof confirmationSchema>;
+import { useDemoServices } from "@/hooks/use-demo-services";
 
 const BookingConfirmation = () => {
   const [searchParams] = useSearchParams();
@@ -55,7 +21,7 @@ const BookingConfirmation = () => {
   const sessionType = searchParams.get("tip") || "fizica";
 
   const psychologist = psychologists.find((p) => p.id === psychologistId);
-  const { data: allServices = [] } = useServicePrices();
+  const { data: allServices = [] } = useDemoServices();
 
   const service = useMemo(
     () => allServices.find((s) => s.slug === serviceSlug),
@@ -73,20 +39,6 @@ const BookingConfirmation = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
-
-  const form = useForm<ConfirmationForm>({
-    resolver: zodResolver(confirmationSchema),
-    defaultValues: {
-      lastName: "",
-      firstName: "",
-      phone: "",
-      email: "",
-      gdprConsent: undefined,
-      termsConsent: undefined,
-    },
-  });
-
-  const [submitting, setSubmitting] = useState(false);
 
   if (!service || !dateObj || !timeStr) {
     return (
@@ -108,52 +60,6 @@ const BookingConfirmation = () => {
   }
 
 
-  const onSubmit = async (formData: ConfirmationForm) => {
-    setSubmitting(true);
-    try {
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/create-booking`;
-      const response = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-        },
-        body: JSON.stringify({
-          psychologistId,
-          bookingDate: dateStr,
-          bookingTime: timeStr,
-          serviceSlug,
-          sessionType,
-          lastName: formData.lastName,
-          firstName: formData.firstName,
-          phone: formData.phone,
-          email: formData.email,
-          paymentMethod: "transfer",
-        }),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        toast({
-          title: "Eroare",
-          description: result.error || "Nu s-a putut salva rezervarea",
-          variant: "destructive",
-        });
-        return;
-      }
-
-      navigate(`/rezervare?serviciu=${serviceSlug}&psiholog=${psychologistId}&tip=${sessionType}&confirmat=1&data=${dateStr}&ora=${timeStr}`);
-    } catch {
-      toast({
-        title: "Eroare",
-        description: "Eroare de rețea. Vă rugăm încercați din nou.",
-        variant: "destructive",
-      });
-    } finally {
-      setSubmitting(false);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -231,166 +137,16 @@ const BookingConfirmation = () => {
               </div>
             </div>
             <p className="text-center font-bold italic text-foreground mt-4">
-              Plata se va efectua după finalizarea ședinței!
+              Demonstrație — nu se efectuează nicio plată.
             </p>
           </div>
 
-          {/* Form */}
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-              {/* Personal info */}
-              <div className="space-y-6">
-                <h2 className="font-display text-xl font-medium text-foreground">
-                  Date personale
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="lastName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="font-body">Nume</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Ciorean" {...field} className="font-body" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="firstName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="font-body">Prenume</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Denise" {...field} className="font-body" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="phone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="font-body">Telefon</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="tel"
-                            placeholder="07XX XXX XXX"
-                            {...field}
-                            className="font-body"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="font-body">Email</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="email"
-                            placeholder="denise@exemplu.ro"
-                            {...field}
-                            className="font-body"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-              </div>
+          <div className="bg-card rounded-xl border border-border p-6 text-center space-y-5">
+            <h2 className="font-display text-xl">Confirmare demonstrativă</h2>
+            <p className="font-body text-muted-foreground">Nu introduci date personale. Ora va fi evidențiată doar în calendarul acestei demonstrații; nu se creează o programare reală, nu se efectuează plăți și nu se trimite email.</p>
+            <Button onClick={() => navigate(`/rezervare?serviciu=${serviceSlug}&psiholog=${psychologistId}&tip=${sessionType}&confirmat=1&data=${dateStr}&ora=${timeStr}`)}>Confirmă demonstrația</Button>
+          </div>
 
-              {/* Consents */}
-              <div className="space-y-4">
-                <FormField
-                  control={form.control}
-                  name="gdprConsent"
-                  render={({ field }) => (
-                    <FormItem className="flex items-start gap-3">
-                      <FormControl>
-                        <Checkbox
-                          checked={field.value}
-                          onCheckedChange={field.onChange}
-                          className="mt-1"
-                        />
-                      </FormControl>
-                      <div className="leading-relaxed">
-                        <FormLabel className="font-body text-sm text-foreground">
-                          Am citit și sunt de acord cu{" "}
-                          <Link
-                            to="/politica-confidentialitate"
-                            target="_blank"
-                            className="text-primary underline hover:text-primary/80"
-                          >
-                            Politica de confidențialitate
-                          </Link>{" "}
-                          și prelucrarea datelor conform{" "}
-                          <Link
-                            to="/politica-confidentialitate#gdpr"
-                            target="_blank"
-                            className="text-primary underline hover:text-primary/80"
-                          >
-                            GDPR
-                          </Link>
-                          .
-                        </FormLabel>
-                        <FormMessage />
-                      </div>
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="termsConsent"
-                  render={({ field }) => (
-                    <FormItem className="flex items-start gap-3">
-                      <FormControl>
-                        <Checkbox
-                          checked={field.value}
-                          onCheckedChange={field.onChange}
-                          className="mt-1"
-                        />
-                      </FormControl>
-                      <div className="leading-relaxed">
-                        <FormLabel className="font-body text-sm text-foreground">
-                          Am citit și sunt de acord cu{" "}
-                          <Link
-                            to="/termeni-si-conditii"
-                            target="_blank"
-                            className="text-primary underline hover:text-primary/80"
-                          >
-                            Termenii și condițiile
-                          </Link>
-                          .
-                        </FormLabel>
-                        <FormMessage />
-                      </div>
-                    </FormItem>
-                  )}
-                />
-              </div>
-
-              {/* Submit */}
-              <Button type="submit" size="lg" className="w-full font-body text-base" disabled={submitting}>
-                {submitting ? "Se trimite..." : "Confirmă rezervarea"}
-              </Button>
-
-              <p className="text-center text-xs text-muted-foreground font-body">
-                Factura va fi trimisă pe adresa de email introdusă.
-              </p>
-            </form>
-          </Form>
         </div>
       </main>
       <Footer />

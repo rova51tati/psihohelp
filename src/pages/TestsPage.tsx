@@ -169,7 +169,7 @@ const TestsPage = () => {
             </h2>
             <div className="font-body text-sm text-muted-foreground leading-relaxed space-y-3">
               <p>
-                Pe platforma EVA Psihologie poți completa gratuit următoarele teste validate științific:
+                Pe platforma PsihoHelp poți completa gratuit următoarele teste validate științific:
               </p>
               <ul className="list-disc pl-5 space-y-2">
                 <li><strong className="text-foreground">AUDIT</strong> <span className="text-muted-foreground/60 text-xs">(Instrument Necomercial)</span> — Identificarea consumului problematic de alcool, 10 itemi, scor 0–40, dezvoltat de OMS.</li>

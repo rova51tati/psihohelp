@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -19,7 +18,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 interface ReportFlagProps {
@@ -37,7 +35,6 @@ export default function ReportFlag({ itemTitle, itemType }: ReportFlagProps) {
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState("");
   const [message, setMessage] = useState("");
-  const [email, setEmail] = useState("");
   const [sending, setSending] = useState(false);
 
   const handleSubmit = async () => {
@@ -46,29 +43,10 @@ export default function ReportFlag({ itemTitle, itemType }: ReportFlagProps) {
       return;
     }
 
-    setSending(true);
-    try {
-      const { error } = await supabase.functions.invoke("send-report", {
-        body: {
-          itemTitle,
-          itemType,
-          category,
-          message: message.trim(),
-          email: email.trim() || undefined,
-        },
-      });
-      if (error) throw error;
-
-      toast.success("Raportul a fost trimis. Mulțumim!");
-      setOpen(false);
-      setCategory("");
-      setMessage("");
-      setEmail("");
-    } catch {
-      toast.error("Nu s-a putut trimite raportul. Încearcă din nou.");
-    } finally {
-      setSending(false);
-    }
+    toast.success("Demonstrație: raportul nu a fost trimis sau salvat.");
+    setOpen(false);
+    setCategory("");
+    setMessage("");
   };
 
   return (
@@ -120,17 +98,7 @@ export default function ReportFlag({ itemTitle, itemType }: ReportFlagProps) {
             />
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="report-email">Email (opțional)</Label>
-            <Input
-              id="report-email"
-              type="email"
-              placeholder="Pentru a primi un răspuns"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              maxLength={255}
-            />
-          </div>
+          <p className="text-sm text-muted-foreground">Demonstrație: nu introduce date personale. Raportul nu se salvează și nu se trimite.</p>
 
           <Button
             onClick={handleSubmit}
@@ -145,7 +113,7 @@ export default function ReportFlag({ itemTitle, itemType }: ReportFlagProps) {
             ) : (
               <>
                 <Send className="h-4 w-4" />
-                Trimite raportul
+                Simulează raportarea
               </>
             )}
           </Button>

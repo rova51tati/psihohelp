@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getSlotEnd, psychologists } from "@/data/services";
-import { useServicePrices } from "@/hooks/use-service-prices";
+import { useDemoServices } from "@/hooks/use-demo-services";
 
 const BookingSuccess = () => {
   const [searchParams] = useSearchParams();
@@ -19,7 +19,7 @@ const BookingSuccess = () => {
   const sessionType = searchParams.get("tip") || "fizica";
 
   const psychologist = psychologists.find((p) => p.id === psychologistId);
-  const { data: allServices = [] } = useServicePrices();
+  const { data: allServices = [] } = useDemoServices();
 
   const service = useMemo(
     () => allServices.find((s) => s.slug === serviceSlug),
@@ -63,10 +63,10 @@ const BookingSuccess = () => {
           </div>
 
           <h1 className="font-display text-3xl md:text-4xl font-medium text-foreground mb-4">
-            Rezervare confirmată!
+            Demonstrație confirmată!
           </h1>
           <p className="font-body text-muted-foreground mb-10">
-            Ședința ta a fost rezervată cu succes. Mai jos găsești detaliile.
+            Ai explorat selectarea unei ședințe. Nu s-a creat o programare reală.
           </p>
 
           <div className="rounded-xl border border-border bg-card p-6 mb-8 shadow-sm text-left">
@@ -126,7 +126,7 @@ const BookingSuccess = () => {
               </div>
             </div>
             <p className="text-center font-bold italic text-foreground mt-4">
-              Plata se va efectua după finalizarea ședinței!
+              Nu se efectuează plăți și nu se trimit emailuri.
             </p>
           </div>
 

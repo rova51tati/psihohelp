@@ -1,3 +1,4 @@
+import DemoTestResult from "@/components/DemoTestResult";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
@@ -11,16 +12,12 @@ import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, ArrowRight, RotateCcw, CheckCircle2, Loader2 } from "lucide-react";
 import { gad7Questions, gad7Options, calculateGad7Score } from "@/data/gad7-test";
 import { cn } from "@/lib/utils";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
 
 const TOTAL_QUESTIONS = gad7Questions.length;
 
 const Gad7TestPage = () => {
   const [answers, setAnswers] = useState<Record<number, number>>({});
-  const [step, setStep] = useState<"test" | "email" | "sent">("test");
-  const [clientEmail, setClientEmail] = useState("");
-  const [sending, setSending] = useState(false);
+  const [step, setStep] = useState<"test" | "sent">("test");
 
   const answeredCount = Object.keys(answers).length;
   const allAnswered = answeredCount === TOTAL_QUESTIONS;
@@ -31,42 +28,16 @@ const Gad7TestPage = () => {
   };
 
   const handleSubmitTest = () => {
-    setStep("email");
+    setStep("sent");
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handleSendEmail = async () => {
-    setSending(true);
-    try {
-      const result = calculateGad7Score(answers);
-      const { error } = await supabase.functions.invoke("send-test-results", {
-        body: {
-          clientEmail,
-          testName: "GAD-7",
-          score: result.total,
-          maxScore: 21,
-          interpretation: result.interpretation,
-          nonCommercial: true,
-        },
-      });
-      if (error) throw error;
-      setStep("sent");
-    } catch (err) {
-      console.error("Send email error:", err);
-      toast.error("Nu am putut trimite emailul. Te rugăm să încerci din nou.");
-    } finally {
-      setSending(false);
-    }
   };
 
   const handleReset = () => {
     setAnswers({});
     setStep("test");
-    setClientEmail("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail.trim());
 
   return (
     <div className="min-h-screen bg-background">
@@ -148,65 +119,8 @@ const Gad7TestPage = () => {
             </>
           )}
 
-          {step === "email" && (
-            <div className="space-y-6 animate-fade-up">
-              <div className="rounded-xl border border-border bg-card p-6 md:p-8">
-                <p className="font-body text-sm text-primary leading-relaxed mb-6">
-                  Felicitări! Testul tău a fost analizat și rezultatele personalizate sunt gata. Introdu adresa ta de email mai jos pentru a le primi imediat.
-                </p>
-                <div className="space-y-4">
-                  <div>
-                    <Label htmlFor="client-email" className="font-body text-sm font-semibold text-foreground mb-1.5 block">Email</Label>
-                    <Input id="client-email" type="email" placeholder="adresa@email.com" value={clientEmail} onChange={(e) => setClientEmail(e.target.value)} />
-                  </div>
-                  <p className="font-body text-sm text-primary/70 italic leading-relaxed text-center">
-                    Datele tale vor fi păstrate doar de EVA Psihologie<br />
-                    100% Confidențial, fără spam.
-                  </p>
-                  <div className="flex gap-4 pt-2">
-                    <Button variant="default" onClick={() => { setStep("test"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="flex-1">Pasul precedent</Button>
-                    <Button variant="default" onClick={handleSendEmail} disabled={!isValidEmail || sending} className="flex-1">
-                      {sending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
-                      Trimite-mi rezultatele
-                    </Button>
-                  </div>
-                </div>
-              </div>
-              <div className="text-center">
-                <p className="font-body text-xs text-muted-foreground leading-relaxed italic">
-                  Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic și nu pot substitui o evaluare clinică sau o consultație realizată de un specialist în sănătate mintală. Pentru o evaluare adecvată vă rugăm să ne <Link to="/contact" className="underline hover:text-primary">contactați</Link> sau să faceți o <Link to="/rezervare" className="underline hover:text-primary">rezervare</Link>.
-                </p>
-              </div>
-            </div>
-          )}
+          {step === "sent" && <DemoTestResult result={calculateGad7Score(answers)} onReset={handleReset} />}
 
-          {step === "sent" && (
-            <div className="space-y-6 animate-fade-up">
-              <div className="rounded-xl border border-border bg-card p-6 md:p-8 text-center">
-                <div className="flex justify-center mb-4">
-                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center animate-scale-in">
-                    <CheckCircle2 className="w-8 h-8 text-primary animate-fade-in" />
-                  </div>
-                </div>
-                <p className="font-body text-sm text-primary leading-relaxed mb-4">
-                  Rezultatele au fost trimise la <strong>{clientEmail}</strong>.<br />
-                  Asigură-te că verifici și folderul de spam dacă nu vezi emailul în câteva minute.
-                </p>
-                <p className="font-body text-sm text-primary/70 italic leading-relaxed mb-6 text-center">
-                  Datele tale vor fi păstrate doar de EVA Psihologie<br />
-                  100% Confidențial, fără spam.
-                </p>
-                <Button variant="outline" onClick={handleReset} className="gap-2">
-                  <RotateCcw className="w-4 h-4" /> Reia testul
-                </Button>
-              </div>
-              <div className="text-center">
-                <p className="font-body text-xs text-muted-foreground leading-relaxed italic">
-                  Acest test are un rol strict informativ și educațional. Rezultatele obținute nu reprezintă un diagnostic psihologic și nu pot substitui o evaluare clinică sau o consultație realizată de un specialist în sănătate mintală. Pentru o evaluare adecvată vă rugăm să ne <Link to="/contact" className="underline hover:text-primary">contactați</Link> sau să faceți o <Link to="/rezervare" className="underline hover:text-primary">rezervare</Link>.
-                </p>
-              </div>
-            </div>
-          )}
         </div>
       </main>
       <Footer />

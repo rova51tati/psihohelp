@@ -202,47 +202,8 @@ const AdminPage = () => {
     [bookedSlots]
   );
 
-  const handleToggleSlot = async (date: Date, time: string) => {
-    const dateStr = format(date, "yyyy-MM-dd");
-    const booked = isSlotBooked(date, time);
-
-    if (booked) {
-      const { error } = await supabase
-        .from("bookings")
-        .delete()
-        .eq("psychologist_id", selectedPsychologist)
-        .eq("booking_date", dateStr)
-        .eq("booking_time", time);
-
-      if (error) {
-        toast({ title: "Eroare", description: "Nu s-a putut șterge programarea", variant: "destructive" });
-        return;
-      }
-      toast({ title: "Programare ștearsă", description: `${dateStr} la ${time}` });
-    } else {
-      const { error } = await supabase
-        .from("bookings")
-        .insert({
-          psychologist_id: selectedPsychologist,
-          booking_date: dateStr,
-          booking_time: time,
-          service_slug: "manual",
-          session_type: "fizica",
-          client_last_name: "Admin",
-          client_first_name: "Manual",
-          client_phone: "0000000000",
-          client_email: "admin@manual.local",
-          payment_method: "card",
-        });
-
-      if (error) {
-        toast({ title: "Eroare", description: "Nu s-a putut adăuga programarea", variant: "destructive" });
-        return;
-      }
-      toast({ title: "Programare adăugată", description: `${dateStr} la ${time}` });
-    }
-    refetchSlots();
-    fetchBookingDetails();
+  const handleToggleSlot = async (_date: Date, _time: string) => {
+    toast({ title: "Calendar demonstrativ", description: "Programările reale nu sunt salvate sau modificate în acest proiect." });
   };
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -769,7 +730,7 @@ const AdminPage = () => {
                   <div style={{ fontFamily: "Georgia, serif", maxWidth: 600, margin: "0 auto", padding: 32, color: "#3a3a3a" }}>
                     {/* Header */}
                     <div style={{ textAlign: "center", marginBottom: 32 }}>
-                      <h1 style={{ fontSize: 24, color: "#5c6b5e", margin: 0 }}>EVA Psihologie</h1>
+                      <h1 style={{ fontSize: 24, color: "#5c6b5e", margin: 0 }}>PsihoHelp</h1>
                       <p style={{ fontSize: 14, color: "#8a8a8a", marginTop: 4 }}>Servicii profesionale de psihologie</p>
                     </div>
 
@@ -872,13 +833,13 @@ const AdminPage = () => {
                     {/* Signature */}
                     <hr style={{ border: "none", borderTop: "1px solid #e5e5e5", margin: "32px 0 16px 0" }} />
                     <div style={{ textAlign: "center", marginBottom: 16 }}>
-                      <img src="https://qytcatscrbvsoazfsvuw.supabase.co/storage/v1/object/public/email-assets/logo-eva.png" alt="EVA Psihologie" style={{ height: 72, width: "auto", margin: "0 auto 12px auto", display: "block" }} />
+                      <img src="https://eva-mind-playground.lovable.app/__l5e/assets-v1/e4cb845e-c824-4d7a-8b48-c11cd35cf8c6/logo-psihohelp.png" alt="PsihoHelp" style={{ height: 72, width: "auto", margin: "0 auto 12px auto", display: "block" }} />
                       <p style={{ fontSize: 13, color: "#5c6b5e", margin: "0 0 4px 0", fontWeight: 600 }}>Cu drag,</p>
-                      <p style={{ fontSize: 13, color: "#5c6b5e", margin: "0 0 2px 0" }}>Echipa EVA Psihologie</p>
+                      <p style={{ fontSize: 13, color: "#5c6b5e", margin: "0 0 2px 0" }}>Echipa PsihoHelp</p>
                       <p style={{ fontSize: 12, color: "#8a8a8a", margin: 0, fontStyle: "italic" }}>Servicii profesionale de psihologie</p>
                     </div>
                     <p style={{ fontSize: 11, color: "#aaa", textAlign: "center", margin: 0 }}>
-                      © EVA Psihologie • contact@evapsihologie.vip
+                      © PsihoHelp • 0784703645
                     </p>
                   </div>
                 </div>

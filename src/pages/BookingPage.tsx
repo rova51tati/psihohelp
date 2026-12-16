@@ -20,12 +20,12 @@ import {
   generateTimeSlots,
   getSlotEnd,
   psychologists,
+  getMockBookedSlots,
 } from "@/data/services";
-import { useBookedSlots } from "@/hooks/use-booked-slots";
-import { useServicePrices } from "@/hooks/use-service-prices";
+import { useDemoServices } from "@/hooks/use-demo-services";
 
 const BookingPage = () => {
-  const { data: bookableServices = [] } = useServicePrices();
+  const { data: bookableServices = [] } = useDemoServices();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialService = searchParams.get("serviciu") || "";
@@ -59,7 +59,7 @@ const BookingPage = () => {
     }
   }, [showConfirmation]);
 
-  const { data: bookedSlots = {} } = useBookedSlots(selectedPsychologist);
+  const bookedSlots = useMemo(() => getMockBookedSlots(selectedPsychologist), [selectedPsychologist]);
   const timeSlots = useMemo(() => generateTimeSlots(), []);
   const allSelected = selectedPsychologist && selectedService && sessionType;
 
@@ -105,6 +105,7 @@ const BookingPage = () => {
       <Header />
       <main className="flex-1 pt-24 pb-16">
         <div className="container mx-auto px-4 md:px-6">
+          <p className="text-center font-body text-sm text-muted-foreground mb-6">Calendar demonstrativ — selecțiile nu creează programări reale.</p>
 
           {isConfirmed ? (
             <>
@@ -112,10 +113,10 @@ const BookingPage = () => {
               <div className="max-w-2xl mx-auto mb-10 rounded-xl border-2 border-primary bg-primary/5 p-6 text-center animate-in fade-in slide-in-from-top-4 duration-500">
                 <CheckCircle2 className="h-10 w-10 text-primary mx-auto mb-3" />
                 <h2 className="font-display text-2xl font-medium text-foreground mb-2">
-                  Rezervare confirmată!
+                  Demonstrație confirmată!
                 </h2>
                 <p className="font-body text-muted-foreground">
-                  Ședința ta a fost rezervată cu succes pentru{" "}
+                  Ai selectat în calendarul demonstrativ{" "}
                   <span className="font-semibold text-foreground">
                     {(() => {
                       try {
@@ -132,10 +133,10 @@ const BookingPage = () => {
                   </span>
                 </p>
                 <p className="font-body text-sm font-bold italic text-foreground mt-3">
-                  Plata se va efectua după finalizarea ședinței!
+                  Nu este o programare reală și nu se efectuează plăți.
                 </p>
                 <p className="font-body text-xs text-muted-foreground mt-2">
-                  Vei primi un email de confirmare cu detaliile ședinței.
+                  Nu se salvează date personale și nu se trimit emailuri.
                 </p>
               </div>
 

@@ -43,7 +43,7 @@ const Services = () => {
             Servicii
           </p>
           <h2 className="font-display text-4xl md:text-5xl font-medium text-foreground mb-6">Cum te putem ajuta</h2>
-          <p className="font-body text-muted-foreground leading-relaxed text-center">La EVA, fiecare persoană care ne trece pragul este unică și întâmpinată cu respect, considerație autentică și atenția rezervată unei persoane cu adevărat importantă.
+          <p className="font-body text-muted-foreground leading-relaxed text-center">La PsihoHelp, fiecare persoană care ne trece pragul este unică și întâmpinată cu respect, considerație autentică și atenția rezervată unei persoane cu adevărat importantă.
 Într-un mediu confidențial, sigur, cald, te susținem să-ți descoperi resursele interioare, să depășești provocările vieții și să te vindeci cu mai multă claritate și încredere.
 Lucrăm cu grijă, răbdare și profesionalism, față de ritmul fiecăruia. Credem că fiecare persoană are nevoie, la un moment dat, de un loc unde să fie ascultată cu adevărat, fără judecată, cu empatie și profesionalism.</p>
         </div>

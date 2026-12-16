@@ -12,7 +12,7 @@
 
 @layer base {
   :root {
-    /* EVA Psihologie - Purple-inspired calming palette */
+    /* PsihoHelp - Purple-inspired calming palette */
     --background: 270 15% 97%;
     --foreground: 270 20% 15%;
 
@@ -22,7 +22,7 @@
     --popover: 270 10% 95%;
     --popover-foreground: 270 20% 15%;
 
-    /* Primary - EVA Logo Purple */
+    /* Primary - PsihoHelp Purple */
     --primary: 270 65% 55%;
     --primary-foreground: 0 0% 100%;
 

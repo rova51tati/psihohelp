@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/BrandLogo";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
@@ -24,8 +25,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <a href="/" className="flex items-center gap-2">
-            <span className="font-display text-2xl font-semibold text-foreground tracking-wide">EVA</span>
-            <span className="font-display text-lg text-primary">Psihologie</span>
+            <BrandLogo />
           </a>
 
           {/* Desktop Navigation */}
@@ -60,6 +60,7 @@ const Header = () => {
             </nav>
           </div>}
       </div>
+      <p className="bg-secondary text-secondary-foreground text-center font-body text-xs py-1.5 px-4">PsihoHelp — proiect educațional demonstrativ. Nu oferă programări reale.</p>
     </header>;
 };
 export default Header;

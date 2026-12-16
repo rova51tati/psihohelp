@@ -11,8 +11,8 @@ export interface PsychologistInfo {
 }
 
 export const psychologists: PsychologistInfo[] = [
-  { id: "voica-denise", name: "Psiholog Voica Denise" },
-  { id: "ciorean-vasile", name: "Psiholog Ciorean Vasile" },
+  { id: "voica-denise", name: "Psihologul nostru · Calendar 1" },
+  { id: "ciorean-vasile", name: "Psihologul nostru · Calendar 2" },
 ];
 
 export const bookableServices: ServiceInfo[] = [
