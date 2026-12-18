@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import heroImage from "@/assets/hero-therapy.webp";
+import heroImage from "@/assets/psihohelp-calm-path.webp.asset.json";
 const Hero = () => {
   return <section id="acasa" className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
-        <img src={heroImage} alt="Cabinet de psihoterapie" className="w-full h-full object-cover" />
+        <img src={heroImage.url} alt="Cărare luminoasă prin natură, simbol al echilibrului și dezvoltării personale" width="1792" height="1008" fetchPriority="high" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-transparent" />
       </div>
 

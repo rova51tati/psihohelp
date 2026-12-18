@@ -51,7 +51,7 @@ const themeStyles = {
 
 const ageBadgeColors: Record<string, string> = {
   "10–14 ani": "bg-[hsl(160_45%_90%)] text-[hsl(160_50%_28%)]",
-  "14–18 ani": "bg-[hsl(270_40%_92%)] text-[hsl(270_45%_35%)]",
+  "14–18 ani": "bg-[hsl(174_30%_92%)] text-[hsl(174_45%_28%)]",
   "18+": "bg-[hsl(220_15%_90%)] text-[hsl(220_15%_35%)]"
 };
 
@@ -203,7 +203,7 @@ export default function JocuriPsihologicePage() {
       {/* Hero Section */}
       <section className="relative pt-28 pb-16 md:pt-40 md:pb-24 px-4 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[hsl(210_50%_95%)] via-[hsl(145_30%_96%)] to-[hsl(30_40%_96%)] opacity-60" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,hsl(270_40%_92%/0.4),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,hsl(174_30%_92%/0.4),transparent_60%)]" />
         <div className="relative max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-white/60 backdrop-blur-sm border border-border/50 rounded-full px-4 py-1.5 mb-6 text-xs font-medium text-muted-foreground">
             <Sparkles className="h-3.5 w-3.5 text-primary" />

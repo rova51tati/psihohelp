@@ -12,37 +12,37 @@
 
 @layer base {
   :root {
-    /* PsihoHelp - Purple-inspired calming palette */
-    --background: 270 15% 97%;
-    --foreground: 270 20% 15%;
+    /* PsihoHelp - Nature-inspired calming palette */
+    --background: 45 30% 97%;
+    --foreground: 174 20% 15%;
 
-    --card: 270 10% 99%;
-    --card-foreground: 270 20% 15%;
+    --card: 45 25% 99%;
+    --card-foreground: 174 20% 15%;
 
-    --popover: 270 10% 95%;
-    --popover-foreground: 270 20% 15%;
+    --popover: 174 10% 95%;
+    --popover-foreground: 174 20% 15%;
 
-    /* Primary - PsihoHelp Purple */
-    --primary: 270 65% 55%;
+    /* Primary - PsihoHelp Teal */
+    --primary: 174 55% 28%;
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary - Soft purple-gray */
-    --secondary: 270 10% 40%;
-    --secondary-foreground: 0 0% 98%;
+    /* Secondary - Soft sage */
+    --secondary: 155 22% 88%;
+    --secondary-foreground: 174 30% 20%;
 
-    /* Accent - Light lavender */
-    --accent: 270 40% 95%;
-    --accent-foreground: 270 65% 45%;
+    /* Accent - Pale mint */
+    --accent: 174 40% 95%;
+    --accent-foreground: 174 55% 26%;
 
-    --muted: 270 10% 85%;
-    --muted-foreground: 270 20% 28%;
+    --muted: 174 10% 85%;
+    --muted-foreground: 174 20% 28%;
 
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 85% 97%;
 
-    --border: 270 15% 85%;
-    --input: 270 15% 85%;
-    --ring: 270 65% 55%;
+    --border: 174 15% 85%;
+    --input: 174 15% 85%;
+    --ring: 174 55% 28%;
 
     --radius: 0.5rem;
 
@@ -53,88 +53,88 @@
     --font-display: 'Cormorant Garamond', serif;
     --font-body: 'Inter', sans-serif;
 
-    /* Gradients - Purple themed */
-    --gradient-hero: linear-gradient(135deg, hsl(270 30% 95% / 0.8) 0%, hsl(270 20% 90% / 0.4) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(270 15% 99%) 0%, hsl(270 10% 96%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(270 65% 55%) 0%, hsl(280 70% 45%) 100%);
+    /* Gradients - Teal themed */
+    --gradient-hero: linear-gradient(135deg, hsl(174 30% 95% / 0.8) 0%, hsl(174 20% 90% / 0.4) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(174 15% 99%) 0%, hsl(174 10% 96%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(174 55% 28%) 0%, hsl(160 40% 38%) 100%);
 
-    /* Shadows - Purple tinted */
-    --shadow-soft: 0 4px 20px -4px hsl(270 30% 30% / 0.08);
-    --shadow-card: 0 8px 30px -8px hsl(270 30% 30% / 0.1);
-    --shadow-elevated: 0 20px 50px -15px hsl(270 30% 30% / 0.15);
+    /* Shadows - Teal tinted */
+    --shadow-soft: 0 4px 20px -4px hsl(174 30% 30% / 0.08);
+    --shadow-card: 0 8px 30px -8px hsl(174 30% 30% / 0.1);
+    --shadow-elevated: 0 20px 50px -15px hsl(174 30% 30% / 0.15);
 
-    --sidebar-background: 270 15% 98%;
-    --sidebar-foreground: 270 20% 15%;
-    --sidebar-primary: 270 65% 55%;
+    --sidebar-background: 174 15% 98%;
+    --sidebar-foreground: 174 20% 15%;
+    --sidebar-primary: 174 55% 28%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 270 10% 40%;
+    --sidebar-accent: 174 10% 40%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 270 15% 85%;
-    --sidebar-ring: 270 65% 55%;
-    --chart-1: 270 70% 70%;
-    --chart-2: 280 65% 65%;
-    --chart-3: 260 60% 60%;
-    --chart-4: 270 65% 55%;
-    --chart-5: 270 15% 50%;
-    --sidebar: 270 10% 99%;
+    --sidebar-border: 174 15% 85%;
+    --sidebar-ring: 174 55% 28%;
+    --chart-1: 174 70% 70%;
+    --chart-2: 160 65% 65%;
+    --chart-3: 190 60% 60%;
+    --chart-4: 174 65% 55%;
+    --chart-5: 174 15% 50%;
+    --sidebar: 174 10% 99%;
     --font-sans: 'Montserrat', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
     --font-serif: 'Cormorant Garamond', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-    --shadow-2xs: 0 1px 3px 0px hsl(270 20% 20% / 0.05);
-    --shadow-xs: 0 1px 3px 0px hsl(270 20% 20% / 0.05);
-    --shadow-sm: 0 1px 3px 0px hsl(270 20% 20% / 0.1), 0 1px 2px -1px hsl(270 20% 20% / 0.1);
-    --shadow: 0 1px 3px 0px hsl(270 20% 20% / 0.1), 0 1px 2px -1px hsl(270 20% 20% / 0.1);
-    --shadow-md: 0 1px 3px 0px hsl(270 20% 20% / 0.1), 0 2px 4px -1px hsl(270 20% 20% / 0.1);
-    --shadow-lg: 0 1px 3px 0px hsl(270 20% 20% / 0.1), 0 4px 6px -1px hsl(270 20% 20% / 0.1);
-    --shadow-xl: 0 1px 3px 0px hsl(270 20% 20% / 0.1), 0 8px 10px -1px hsl(270 20% 20% / 0.1);
-    --shadow-2xl: 0 1px 3px 0px hsl(270 20% 20% / 0.25);
+    --shadow-2xs: 0 1px 3px 0px hsl(174 20% 20% / 0.05);
+    --shadow-xs: 0 1px 3px 0px hsl(174 20% 20% / 0.05);
+    --shadow-sm: 0 1px 3px 0px hsl(174 20% 20% / 0.1), 0 1px 2px -1px hsl(174 20% 20% / 0.1);
+    --shadow: 0 1px 3px 0px hsl(174 20% 20% / 0.1), 0 1px 2px -1px hsl(174 20% 20% / 0.1);
+    --shadow-md: 0 1px 3px 0px hsl(174 20% 20% / 0.1), 0 2px 4px -1px hsl(174 20% 20% / 0.1);
+    --shadow-lg: 0 1px 3px 0px hsl(174 20% 20% / 0.1), 0 4px 6px -1px hsl(174 20% 20% / 0.1);
+    --shadow-xl: 0 1px 3px 0px hsl(174 20% 20% / 0.1), 0 8px 10px -1px hsl(174 20% 20% / 0.1);
+    --shadow-2xl: 0 1px 3px 0px hsl(174 20% 20% / 0.25);
     --tracking-normal: 0em;
     --spacing: 0.25rem;
   }
 
   .dark {
-    --background: 270 15% 10%;
+    --background: 174 15% 10%;
     --foreground: 0 0% 98%;
 
-    --card: 270 10% 15%;
+    --card: 174 10% 15%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 270 10% 20%;
+    --popover: 174 10% 20%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 270 70% 70%;
-    --primary-foreground: 270 80% 15%;
+    --primary: 174 70% 70%;
+    --primary-foreground: 174 80% 15%;
 
-    --secondary: 270 10% 45%;
+    --secondary: 174 10% 45%;
     --secondary-foreground: 0 0% 98%;
 
-    --accent: 270 40% 25%;
-    --accent-foreground: 270 60% 80%;
+    --accent: 174 40% 25%;
+    --accent-foreground: 174 60% 80%;
 
-    --muted: 270 10% 30%;
-    --muted-foreground: 270 10% 70%;
+    --muted: 174 10% 30%;
+    --muted-foreground: 174 10% 70%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 85% 97%;
 
-    --border: 270 15% 25%;
-    --input: 270 15% 25%;
-    --ring: 270 70% 70%;
+    --border: 174 15% 25%;
+    --input: 174 15% 25%;
+    --ring: 174 70% 70%;
 
-    --sidebar-background: 270 15% 12%;
+    --sidebar-background: 174 15% 12%;
     --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 270 70% 70%;
-    --sidebar-primary-foreground: 270 80% 15%;
-    --sidebar-accent: 270 60% 80%;
-    --sidebar-accent-foreground: 270 40% 25%;
-    --sidebar-border: 270 15% 25%;
-    --sidebar-ring: 270 70% 70%;
-    --chart-1: 270 75% 80%;
-    --chart-2: 280 70% 75%;
-    --chart-3: 260 65% 70%;
-    --chart-4: 270 70% 70%;
-    --chart-5: 270 15% 55%;
-    --sidebar: 270 10% 15%;
+    --sidebar-primary: 174 70% 70%;
+    --sidebar-primary-foreground: 174 80% 15%;
+    --sidebar-accent: 174 60% 80%;
+    --sidebar-accent-foreground: 174 40% 25%;
+    --sidebar-border: 174 15% 25%;
+    --sidebar-ring: 174 70% 70%;
+    --chart-1: 174 75% 80%;
+    --chart-2: 160 70% 75%;
+    --chart-3: 190 65% 70%;
+    --chart-4: 174 70% 70%;
+    --chart-5: 174 15% 55%;
+    --sidebar: 174 10% 15%;
     --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
     --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
     --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);

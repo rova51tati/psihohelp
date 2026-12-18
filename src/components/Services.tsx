@@ -1,34 +1,34 @@
-import { Brain, Heart, Users, Sparkles, ShieldAlert, MessageCircle } from "lucide-react";
+import { BrainCircuit, MessagesSquare, Sprout, HandHeart, ShieldCheck, Video } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const services = [{
-  icon: Brain,
+  icon: BrainCircuit,
   title: "Psihologie clinică",
   slug: "psihologie-clinica",
   description: "Evaluare și testare psihologică cu teste validate științific."
 }, {
-  icon: Users,
+  icon: MessagesSquare,
   title: "Consiliere 1 la 1",
   slug: "consiliere-1-la-1",
   description: "Explorează și înțelege tiparele de gândire, emoțiile, comportamentele și conflictele interioare. Dezvoltă relații sănătoase. Autocunoaștere..."
 }, {
-  icon: Heart,
+  icon: Sprout,
   title: "Ateliere de dezvoltare personală",
   slug: "ateliere-dezvoltare-personala",
   description: "Îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine, organizarea timpului, pentru copii și adolescenți."
 }, {
-  icon: Sparkles,
+  icon: HandHeart,
   title: "Grupuri Suport Adulți",
   slug: "grupuri-suport-adulti",
   description: "Comunicare. Gestionarea timpului și a emoțiilor. Dezvoltarea de relații sănătoase. Găsirea vocației profesionale."
 }, {
-  icon: ShieldAlert,
+  icon: ShieldCheck,
   title: "Consiliere în dependențe",
   slug: "consiliere-dependente",
   description: "Consiliere în dependențele de substanțe și comportamente autodistructive."
 }, {
-  icon: MessageCircle,
+  icon: Video,
   title: "Ședințe Online",
   slug: null,
   description: "Consiliere accesibilă de oriunde, cu aceeași calitate și confidențialitate."
@@ -57,7 +57,7 @@ Lucrăm cu grijă, răbdare și profesionalism, față de ritmul fiecăruia. Cre
           }}>
                 <CardHeader className="pb-4">
                   <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors duration-300">
-                    <service.icon className="w-7 h-7 text-primary" />
+                    <service.icon aria-hidden="true" strokeWidth={1.7} className="w-7 h-7 text-primary" />
                   </div>
                   <CardTitle className="font-display text-xl font-medium text-foreground group-hover:text-primary transition-colors">
                     {service.title}

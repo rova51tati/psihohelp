@@ -64,7 +64,7 @@ const Footer = () => {
           <p className="font-body text-sm text-background/60">
             © {new Date().getFullYear()} PsihoHelp. Toate drepturile rezervate.
           </p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-6">
             <a href="/politica-confidentialitate" className="font-body text-sm text-background/60 hover:text-primary transition-colors">
               Politica de confidențialitate
             </a>
@@ -73,6 +73,9 @@ const Footer = () => {
             </a>
             <a href="/politica-confidentialitate#gdpr" className="font-body text-sm text-background/60 hover:text-primary transition-colors">
               GDPR
+            </a>
+            <a href="/licenses/" className="font-body text-sm text-background/60 hover:text-background transition-colors">
+              Licențe icoane
             </a>
           </div>
         </div>

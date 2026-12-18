@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { useEffect } from "react";
-import { Brain, Heart, Users, Sparkles, ShieldAlert, ArrowLeft, BookOpen, FlaskConical, FileText } from "lucide-react";
+import { BrainCircuit, MessagesSquare, Sprout, HandHeart, ShieldCheck, ArrowLeft, BookOpen, FlaskConical, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -12,42 +12,42 @@ import grupuriSuportImage from "@/assets/grupuri-suport.png";
 import consiliereDependenteImage from "@/assets/consiliere-dependente.png";
 
 const servicesData: Record<string, {
-  icon: typeof Brain;
+  icon: typeof BrainCircuit;
   title: string;
   description: string;
   fullDescription: string;
   image?: string;
 }> = {
   "psihologie-clinica": {
-    icon: Brain,
+    icon: BrainCircuit,
     title: "Psihologie clinică",
     description: "Evaluare și testare psihologică cu teste validate științific.",
     fullDescription: "Oferim servicii complete de evaluare și testare psihologică, utilizând instrumente validate științific pentru a înțelege mai bine nevoile tale.\n\nEvaluarea psihologică clinică ajută la identificarea dificultăților emoționale, cognitive și comportamentale, oferind o bază solidă pentru un plan de intervenție personalizat.\n\nPoți parcurge testele de autoevaluare din pagina {TESTE_LINK} sau ne poți contacta pentru o evaluare completă.",
     image: psihologieClinicaImage
   },
   "consiliere-1-la-1": {
-    icon: Users,
+    icon: MessagesSquare,
     title: "Consiliere 1 la 1",
     description: "Explorează și înțelege tiparele de gândire, emoțiile, comportamentele și conflictele interioare.",
     fullDescription: "Consilierea individuală îți oferă un spațiu sigur și confidențial pentru a explora tiparele de gândire, emoțiile și comportamentele care îți influențează viața.\n\nÎmpreună, vom lucra la dezvoltarea relațiilor sănătoase, autocunoaștere și rezolvarea conflictelor interioare, într-un ritm care ți se potrivește.",
     image: consiliere1la1Image
   },
   "ateliere-dezvoltare-personala": {
-    icon: Heart,
+    icon: Sprout,
     title: "Ateliere de dezvoltare personală",
     description: "Îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine.",
     fullDescription: "Atelierele noastre de dezvoltare personală sunt concepute pentru copii și adolescenți, oferind instrumente practice pentru îmbunătățirea comunicării, înțelegerea și gestionarea emoțiilor, creșterea stimei de sine și organizarea timpului.\n\nÎntr-un mediu interactiv și suportiv, participanții învață abilități esențiale pentru viață.",
     image: ateliereDezvolareImage
   },
   "grupuri-suport-adulti": {
-    icon: Sparkles,
+    icon: HandHeart,
     title: "Grupuri Suport Adulți",
     description: "Comunicare. Gestionarea timpului și a emoțiilor. Dezvoltarea de relații sănătoase.",
     fullDescription: "Grupurile de suport pentru adulți oferă un spațiu de conectare cu alți oameni care trec prin experiențe similare.\n\nTemele abordate includ comunicarea eficientă, gestionarea timpului și a emoțiilor, dezvoltarea de relații sănătoase și găsirea vocației profesionale.\n\nBeneficiezi de puterea comunității și de suportul grupului.",
     image: grupuriSuportImage
   },
   "consiliere-dependente": {
-    icon: ShieldAlert,
+    icon: ShieldCheck,
     title: "Consiliere în dependențe",
     description: "Consiliere în dependențele de substanțe și comportamente autodistructive.",
     fullDescription: "Oferim consiliere specializată pentru persoanele care se confruntă cu dependențe de substanțe sau comportamente autodistructive.\n\nAbordarea noastră este empatică și fără judecată, concentrându-se pe înțelegerea cauzelor profunde și dezvoltarea strategiilor de recuperare și menținere a unui stil de viață sănătos.",
@@ -119,7 +119,7 @@ const ServicePage = () => {
             
             <div className="max-w-3xl">
               <div className="w-20 h-20 rounded-2xl bg-primary/10 backdrop-blur-sm flex items-center justify-center mb-8">
-                <IconComponent className="w-10 h-10 text-primary" />
+                <IconComponent aria-hidden="true" strokeWidth={1.7} className="w-10 h-10 text-primary" />
               </div>
               
               <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-medium text-foreground mb-6">
